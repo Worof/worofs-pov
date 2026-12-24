@@ -22,11 +22,10 @@ test("the light switch brings the sunset, and it stays that way", async ({ page,
 
 test("every link in the menu goes where it says", async ({ page, isMobile }) => {
   await page.goto("/");
-  for (const name of ["About", "Work", "Creative", "Life", "Tools", "Blog", "Newsletter", "Home"]) {
+  for (const name of ["About", "Work", "Creative", "Life", "Tools", "Blog", "Home"]) {
     if (isMobile) await page.getByRole("button", { name: "Menu" }).tap();
     const link = page.getByRole("navigation", { name: "Main", includeHidden: true }).getByRole("link", { name, exact: true, includeHidden: true });
     const href = await link.getAttribute("href");
-    if (!href?.startsWith("/")) continue; // the newsletter opens Brevo in a new tab
     await link.click();
     await expect(page).toHaveURL(new RegExp(`:\\d+${href}$`));
     await expect(link).toHaveAttribute("aria-current", "page");
