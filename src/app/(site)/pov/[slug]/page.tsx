@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { IssueView } from "@/features/pov/IssueView";
 import { readSlug } from "@/lib/text";
 import { issueRepository, profileRepository } from "@/repositories";
@@ -15,5 +15,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function IssuePage({ params }: Props) {
   const [issue, settings] = await Promise.all([issueRepository.bySlug(readSlug((await params).slug)), profileRepository.settings()]);
   if (!issue) notFound();
+  if (issue.elsewhere) redirect(issue.elsewhere);
   return <IssueView issue={issue} linkedin={settings.linkedin} />;
 }

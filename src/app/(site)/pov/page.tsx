@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Intro } from "@/components/ui/Intro";
 import { PixelIcon } from "@/components/ui/PixelIcon";
 import { SPRITES, type Sprite } from "@/components/ui/sprites";
@@ -5,11 +6,10 @@ import { arrange, type Issue } from "@/domain/issue";
 import { Subscribe } from "@/features/newsletter/Subscribe";
 import { withoutNames } from "@/features/newsletter/email";
 import styles from "@/features/pov/shelves.module.css";
-import { ProjectCard } from "@/features/projects/ProjectCard";
 import { Sections } from "@/features/sections/Sections";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import { isArabic } from "@/lib/text";
-import { issueRepository, profileRepository, projectRepository } from "@/repositories";
+import { issueRepository, profileRepository } from "@/repositories";
 import { newsletterRepository } from "@/repositories/newsletters";
 import { builtInPage, metadataFor } from "@/repositories/page";
 
@@ -18,22 +18,22 @@ export const generateMetadata = () => metadataFor("pov");
 const iconOf = (name: string): Sprite => (name in SPRITES ? (name as Sprite) : "book");
 
 function PostCard({ post: i }: { post: Issue }) {
-  return (
-    <ShutterLink href={`/pov/${i.slug}`} className={styles.post} lang={i.lang} dir={i.lang === "ar" ? "rtl" : "ltr"}>
-      {i.number > 0 && <b className={styles.no}>{i.number.toLocaleString(i.lang === "ar" ? "ar-EG" : "en")}</b>}
-      <span><h3 lang={i.lang}>{i.title}</h3><p>{i.excerpt}</p>{i.lang === "ar" && i.titleEn && <p lang="en" dir="ltr" className={styles.en}>{i.titleEn}</p>}</span>
-    </ShutterLink>
+  const look = { className: styles.post, lang: i.lang, dir: i.lang === "ar" ? "rtl" : "ltr", "data-picture": i.image && !i.number ? true : undefined } as const;
+  const inside = (
+    <>
+      {i.number > 0 ? <b className={styles.no}>{i.number.toLocaleString(i.lang === "ar" ? "ar-EG" : "en")}</b> : i.image && <Image src={i.image.src} alt="" width={i.image.width} height={i.image.height} sizes="(max-width: 560px) 86vw, 260px" />}
+      <span><h3 lang={i.lang}>{i.title}</h3><p>{i.excerpt}</p>{i.lang === "ar" && i.titleEn && <p lang="en" dir="ltr" className={styles.en}>{i.titleEn}</p>}{i.elsewhere && <p className={styles.en}>On {new URL(i.elsewhere).hostname.replace(/^www\./, "")}</p>}</span>
+    </>
   );
+  return i.elsewhere ? <a href={i.elsewhere} {...look}>{inside}</a> : <ShutterLink href={`/pov/${i.slug}`} {...look}>{inside}</ShutterLink>;
 }
 
 /** The blog as shelves. Each one, its order and its words come from the studio. */
 export default async function PovPage() {
-  const [page, posts, shelves, projects, letters, settings] = await Promise.all([builtInPage("pov"), issueRepository.all(), issueRepository.shelves(), projectRepository.all(), newsletterRepository.all(), profileRepository.settings()]);
+  const [page, posts, shelves, letters, settings] = await Promise.all([builtInPage("pov"), issueRepository.all(), issueRepository.shelves(), newsletterRepository.all(), profileRepository.settings()]);
   const { on, loose } = arrange(shelves, posts);
   const titles = new Set(posts.map((p) => p.title.trim()));
-  const full = shelves
-    .map((s) => ({ ...s, posts: on.get(s.slug) ?? [], work: s.projects.flatMap((slug) => projects.find((p) => p.slug === slug) ?? []), letters: s.newsletter ? letters.filter((l) => !titles.has(withoutNames(l.subject).trim())) : [] }))
-    .filter((s) => s.posts.length + s.work.length + s.letters.length > 0);
+  const full = shelves.map((s) => ({ ...s, posts: on.get(s.slug) ?? [], letters: s.newsletter ? letters.filter((l) => !titles.has(withoutNames(l.subject).trim())) : [] }));
   return (
     <>
       <Intro page={page} />
@@ -47,7 +47,7 @@ export default async function PovPage() {
               {s.posts.map((p) => <PostCard key={p.slug} post={p} />)}
             </div>
           )}
-          {s.work.length > 0 && <div className={styles.work}>{s.work.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>}
+          {s.posts.length + s.letters.length === 0 && <p className={styles.empty}>Nothing on this shelf yet.</p>}
           {s.newsletter && <div className={styles.join}><Subscribe title={settings.newsletterTitle} text={settings.newsletterText} /></div>}
         </section>
       ))}

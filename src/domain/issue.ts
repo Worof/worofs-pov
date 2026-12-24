@@ -19,6 +19,8 @@ export interface Issue {
   shelf: string;
   file?: Paper;
   paperLink: string;
+  /** Where it was published, if not here. */
+  elsewhere: string;
   image?: Shot;
   body: string;
   question: string;
@@ -32,7 +34,6 @@ export interface Shelf {
   text: string;
   icon: string;
   newsletter: boolean;
-  projects: readonly string[];
 }
 
 /** Which posts stand on which shelf. A post whose shelf was deleted is never lost: it goes to the end. */

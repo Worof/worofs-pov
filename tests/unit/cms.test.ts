@@ -87,7 +87,7 @@ describe("order", () => {
 });
 
 describe("blog sections", () => {
-  const shelf = (slug: string, newsletter = false) => ({ slug, newsletter, title: slug, text: "", icon: "book", projects: [] });
+  const shelf = (slug: string, newsletter = false) => ({ slug, newsletter, title: slug, text: "", icon: "book" });
   it("puts numbered issues with the newsletter, and never loses a post whose section was deleted", () => {
     const posts = [{ shelf: "", number: 3 }, { shelf: "proof", number: 0 }, { shelf: "deleted", number: 0 }, { shelf: "proof", number: 4 }];
     const { on, loose } = arrange([shelf("letters", true), shelf("proof")], posts);
