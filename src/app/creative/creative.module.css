@@ -1,0 +1,4 @@
+.sheet { display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(28px, 6vw, 90px); align-items: center; padding-block: 30px clamp(80px, 11vw, 150px); }
+.sheet h2, .h { font-size: clamp(2.2rem, 4.4vw, 3.8rem); } .sheet p { margin: 14px 0 26px; } .h { margin-bottom: 36px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 56px 34px; }
+@media (max-width: 860px) { .sheet { grid-template-columns: 1fr; } }

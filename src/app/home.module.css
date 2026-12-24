@@ -1,0 +1,21 @@
+.story { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 6vw, 100px); padding-block: clamp(80px, 12vw, 170px); align-items: end; }
+.story h2 { font-size: clamp(2.6rem, 6vw, 5.4rem); }
+.story div { display: grid; gap: 18px; justify-items: start; font-size: 1.125rem; max-width: 34em; }
+.story :global(.btn) { margin-top: 10px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 32px; }
+.head h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+.picked { display: grid; grid-template-columns: repeat(6, 1fr); gap: 56px 34px; }
+.picked > * { grid-column: span 2; }
+.picked > :nth-child(1) { grid-column: span 4; }
+.picked > :nth-child(1) > div:first-child { aspect-ratio: auto; height: clamp(260px, 31vw, 440px); }
+.picked > :nth-child(2) { align-self: end; }
+.film { margin-block: clamp(80px, 11vw, 150px); transform: rotate(-1.2deg); margin-inline: -12px; }
+.issue { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 6vw, 90px); align-items: center; }
+.issue h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+.issue div p { margin: 14px 0 26px; max-width: 30em; }
+.paper { display: block; background: #fffdf8; color: #101f31; border: 3px solid #101f31; padding: clamp(26px, 4vw, 56px); text-decoration: none; rotate: 1.4deg; transition: rotate 0.35s var(--ease); }
+.paper:hover { rotate: 0deg; }
+.paper small { font-size: 0.9375rem; color: #b63a24; font-weight: 600; }
+.paper h3 { font-size: clamp(2rem, 4vw, 3.4rem); margin: 8px 0 14px; }
+@media (max-width: 860px) { .story, .issue { grid-template-columns: 1fr; } .picked { grid-template-columns: 1fr 1fr; } .picked > * { grid-column: span 1; } .picked > :nth-child(1) { grid-column: span 2; } }
+@media (max-width: 560px) { .picked { grid-template-columns: 1fr; gap: 40px; } .picked > * , .picked > :nth-child(1) { grid-column: 1; } }
