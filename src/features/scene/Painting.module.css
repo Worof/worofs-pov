@@ -1,0 +1,8 @@
+.painting, .painting > img:first-child, .painting canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.painting canvas { pointer-events: none; }
+.lid { position: absolute; max-width: none; opacity: 0; animation: blink 6.1s steps(1) infinite; }
+.steam { position: absolute; fill: none; stroke: #fffaf0; stroke-width: 5; stroke-linecap: round; opacity: 0.6; filter: blur(2px); }
+.steam path { stroke-dasharray: 34 90; animation: rise 4s linear infinite; }
+.steam path:nth-child(2) { animation-delay: -1.9s; }
+@keyframes blink { 0%, 97.6%, 100% { opacity: 0; } 97.7%, 99.7% { opacity: 1; } }
+@keyframes rise { from { stroke-dashoffset: 36; } to { stroke-dashoffset: -90; } }

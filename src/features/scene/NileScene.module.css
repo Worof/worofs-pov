@@ -1,0 +1,58 @@
+/* The painting covers the stage like object-fit: cover, but as a real box, so the hotspots inside it always line up.
+   When the window is narrower than the painting, --keep decides how much of the cropped part comes off the left. */
+.stage { position: relative; height: 100svh; min-height: 560px; max-height: 1300px; container-type: size; overflow: clip; isolation: isolate; background: linear-gradient(#c5cedb, #d6d1d3 27%); color: #141b2b; }
+.world { --w: max(100cqw, 177.7cqh); --keep: 0.2; position: absolute; width: var(--w); aspect-ratio: 1672 / 941; left: calc((100cqw - var(--w)) * var(--keep)); bottom: min(0px, calc((100cqh - var(--w) / 1.7768) * 0.45)); transition: filter 1s; }
+.stage::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1s; background: linear-gradient(#17295ce0, #4a5296b0 46%, #38447f90 72%, #232c5ea8); mix-blend-mode: multiply; }
+:global([data-light="night"]) .stage { color: #fff3e2; }
+:global([data-light="night"]) .stage::after { opacity: 1; }
+:global([data-light="night"]) .world { filter: brightness(0.97) saturate(1.05); }
+
+.title { position: absolute; z-index: 2; left: 56.5%; top: 22.8cqh; width: 35.3cqw; pointer-events: none; }
+.title h1 svg { width: 100%; }
+.tag { display: block; width: 46.5%; margin: -1% 0 0 47%; }
+
+.birds { position: absolute; z-index: 2; left: 46.4%; top: 16cqh; width: 10cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: 0.75; animation: glide 26s ease-in-out infinite alternate; }
+.birds path { transform-box: fill-box; transform-origin: center; animation: flap 1.1s ease-in-out infinite alternate; }
+.birds path:nth-child(2) { animation-duration: 0.9s; } .birds path:nth-child(3) { animation-duration: 0.8s; }
+@keyframes glide { from { transform: translate(-30%, 12%); } to { transform: translate(70%, -26%); } }
+@keyframes flap { from { transform: scaleY(1.3); } to { transform: scaleY(0.35); } }
+
+.down { position: absolute; z-index: 2; right: 2.7%; bottom: 5.5cqh; width: 54px; height: 54px; display: grid; place-items: center; border: 2.5px solid #fff3e2; border-radius: 50%; color: #fff3e2; transition: background-color 0.2s, color 0.2s; }
+.down:hover { background: #ff765e; border-color: #ff765e; color: #141b2b; }
+.down svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(4px); } }
+
+.spot { position: absolute; display: block; cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+
+.finder { position: absolute; z-index: 4; pointer-events: none; }
+.finder i { position: absolute; width: 26px; height: 26px; max-width: 34%; max-height: 34%; border: solid #ff765e; border-width: 5px 0 0 5px; filter: drop-shadow(0 0 1px #101f31); }
+.finder i:nth-child(1) { left: 0; top: 0; }
+.finder i:nth-child(2) { right: 0; top: 0; transform: scaleX(-1); }
+.finder i:nth-child(3) { left: 0; bottom: 0; transform: scaleY(-1); }
+.finder i:nth-child(4) { right: 0; bottom: 0; transform: scale(-1); }
+.finder span { position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); white-space: nowrap; background: #101f31; color: #f3f0e9; padding: 5px 12px; font-size: 0.875rem; border-radius: 3px; }
+
+.peek { position: absolute; z-index: 5; left: 0; top: 0; translate: var(--x, 0) var(--y, 0); width: 330px; padding: 18px 20px 16px; background: #fffdf8; color: #101f31; border: 3px solid #101f31; border-radius: 5px 16px 6px 14px; animation: pop 0.3s cubic-bezier(0.2, 1.3, 0.4, 1); }
+.peek h2 { font-size: 1.7rem; margin-bottom: 8px; }
+.peek ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 10px; }
+.peek li { flex: 1 1 100%; border-top: 1.5px solid #101f3130; }
+.peek li[data-image] { flex: 1 1 40%; border: 0; }
+.peek li img { width: 100%; height: 96px; object-fit: cover; margin: 4px 0 2px; }
+.peek li a { display: block; padding: 9px 0; text-decoration: none; line-height: 1.35; }
+.peek li b { display: block; font-weight: 600; font-size: 1rem; }
+.peek li[data-image] b { font-weight: 400; font-size: 0.875rem; }
+.peek li span { display: block; font-size: 0.875rem; color: #4b5866; }
+.peek li a:hover b { color: #b63a24; }
+.all { display: inline-block; margin-top: 6px; font-weight: 600; min-height: 32px; }
+@keyframes pop { from { scale: 0.92; opacity: 0; } }
+
+/* Phones and tall screens: the painting takes the lower part, its sky continues upwards, and the title sits in it. */
+@media (max-aspect-ratio: 4 / 5) {
+  .world { --w: max(100cqw, 128cqh); --keep: 0.045; bottom: 0; mask-image: linear-gradient(#0000, #000 11%); }
+  .title { left: var(--gutter); right: var(--gutter); top: 88px; width: auto; max-width: 620px; }
+  .birds { left: 60%; top: 36cqh; width: 90px; }
+  .down { display: none; }
+  .peek { position: fixed; translate: none; inset: auto 12px 12px; width: auto; top: auto; z-index: 40; animation-name: sheet; }
+  .peek li img { height: 120px; }
+}
+@keyframes sheet { from { transform: translateY(30px); opacity: 0; } }

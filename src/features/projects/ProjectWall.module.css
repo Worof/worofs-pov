@@ -1,0 +1,7 @@
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 48px; }
+.filters button { min-height: 46px; padding: 6px 18px; background: transparent; border: 2px solid var(--line); border-radius: 4px 14px 5px 12px; font-weight: 500; }
+.filters button:nth-child(even) { border-radius: 13px 5px 14px 4px; }
+.filters button[aria-pressed="true"] { background: var(--coral); color: #101f31; border-color: #101f31; }
+.filters button:hover:not([aria-pressed="true"]) { background: var(--raise); }
+.filters small { font-size: 0.8125rem; opacity: 0.75; margin-left: 4px; }
+.grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 56px 34px; }
