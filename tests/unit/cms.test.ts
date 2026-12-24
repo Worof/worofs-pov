@@ -4,7 +4,6 @@ import { clean, problems, safeUrl, slugify } from "@/cms/clean";
 import type { Entry } from "@/cms/fields";
 import { parseInline, parseMarkdown } from "@/cms/markdown";
 import { TYPES, typeOf } from "@/cms/schema";
-import { readEmail, toCsv } from "@/domain/subscriber";
 import { freeSlug, moved, positionFor } from "@/features/studio/order";
 import type { Row } from "@/features/studio/store";
 import { BundledSource, SupabaseSource, WithBackup } from "@/repositories/sources";
@@ -66,14 +65,6 @@ describe("content sources", () => {
     expect(String(url)).toContain("status=eq.published");
     expect(init!.headers).toEqual({ apikey: "key" });
   });
-});
-
-describe("subscribers", () => {
-  it("accepts addresses and refuses typos", () => {
-    expect(readEmail(" Reader@Example.com ")).toBe("reader@example.com");
-    for (const bad of ["", "a@b", "a b@c.com", "a@b..", "a@b.com,c@d.com", null, 5]) expect(readEmail(bad)).toBeNull();
-  });
-  it("exports a list that no spreadsheet will run as a formula", () => expect(toCsv([{ id: "1", email: "=1+1@x.co", name: 'Mona "M"', status: "active", page: "/", created_at: "2026-12-24T01:00:00Z", unsubscribed_at: null, tags: ["vip", "reader"] }])).toBe('"email","name","status","subscribed","from","tags"\r\n"\'=1+1@x.co","Mona ""M""","active","2026-12-24","/","vip, reader"'));
 });
 
 describe("order", () => {

@@ -9,7 +9,6 @@ const CAST = {
   life: { sprite: "coffee", act: "sip", prop: "heart" },
   tools: { sprite: "pencil", act: "write", prop: "gem" },
   pov: { sprite: "book", act: "float", prop: "heart" },
-  newsletter: { sprite: "letter", act: "fly", prop: "star" },
   lost: { sprite: "ghost", act: "float", prop: "star" },
 } as const satisfies Record<string, { sprite: Sprite; act: string; prop: Sprite }>;
 

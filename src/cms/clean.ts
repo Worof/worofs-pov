@@ -26,7 +26,7 @@ function clip(v: unknown) {
 
 function value(field: Field, v: unknown): unknown {
   switch (field.kind) {
-    case "text": case "moment": case "long": case "markdown": case "ref": return text(v);
+    case "text": case "long": case "markdown": case "ref": return text(v);
     case "url": return safeUrl(v);
     case "number": return Number.isFinite(Number(v)) ? Number(v) : 0;
     case "toggle": return v === true;

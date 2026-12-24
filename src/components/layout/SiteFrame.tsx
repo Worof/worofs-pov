@@ -7,7 +7,8 @@ import { Header } from "./Header";
 
 /** The header, footer and page transition around every public page. */
 export async function SiteFrame({ children }: { children: React.ReactNode }) {
-  const [s, menu] = await Promise.all([profileRepository.settings(), pageRepository.menu()]);
+  const [s, pages] = await Promise.all([profileRepository.settings(), pageRepository.menu()]);
+  const menu = s.newsletterLink ? [...pages, { href: s.newsletterLink, label: "Newsletter" }] : pages;
   const person = { "@context": "https://schema.org", "@type": "Person", name: s.name, url: site.url, jobTitle: s.jobTitle, sameAs: [s.linkedin, s.github, s.instagram, s.blog].filter(Boolean) };
   return (
     <>

@@ -26,13 +26,14 @@ test("every link in the menu goes where it says", async ({ page, isMobile }) => 
     if (isMobile) await page.getByRole("button", { name: "Menu" }).tap();
     const link = page.getByRole("navigation", { name: "Main", includeHidden: true }).getByRole("link", { name, exact: true, includeHidden: true });
     const href = await link.getAttribute("href");
+    if (!href?.startsWith("/")) continue; // the newsletter opens Brevo in a new tab
     await link.click();
     await expect(page).toHaveURL(new RegExp(`:\\d+${href}$`));
     await expect(link).toHaveAttribute("aria-current", "page");
   }
 });
 
-for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/newsletter", "/unsubscribe", "/work/kwefi", "/work/apexstallion", "/about"]) {
+for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/work/kwefi", "/work/apexstallion", "/about"]) {
   test(`${path} loads without errors or sideways scrolling`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -57,7 +58,7 @@ for (const [width, height] of [[320, 568], [375, 667], [844, 390], [820, 1180], 
   test(`nothing is cut off or overlapping at ${width} × ${height}`, async ({ browser, isMobile }) => {
     test.skip(isMobile, "sets its own sizes");
     const page = await (await browser.newContext({ viewport: { width, height }, hasTouch: width < 1000 })).newPage();
-    for (const path of ["/", "/about", "/work", "/work/gulf-arabic", "/creative", "/life", "/tools", "/pov", "/pov/ai-wont-fix-your-workflow", "/newsletter", "/unsubscribe", "/work/kwefi", "/work/apexstallion"]) {
+    for (const path of ["/", "/about", "/work", "/work/gulf-arabic", "/creative", "/life", "/tools", "/pov", "/pov/ai-wont-fix-your-workflow", "/work/kwefi", "/work/apexstallion"]) {
       await page.goto(path);
       const cut = await page.evaluate(() => {
         const wide = document.documentElement.clientWidth;
@@ -104,4 +105,16 @@ test("works with reduced motion", async ({ browser }) => {
   await expect(page.getByRole("heading", { name: "How I got here" })).toHaveCSS("opacity", "1");
   await page.goto("/");
   for (const canvas of await page.locator("main canvas").all()) await expect(canvas).toHaveCSS("opacity", "0");
+});
+
+test("every newsletter button opens the Brevo form", async ({ page, request }) => {
+  const form = /^https:\/\/622a8f3e\.sibforms\.com\/serve\//;
+  for (const [path, name] of [["/", "Subscribe"], ["/pov", "Subscribe"], ["/pov/market-before-product", "اشترك"]] as const) {
+    await page.goto(path);
+    await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute("href", form);
+    await expect(page.locator("footer").getByRole("link", { name: "Newsletter" })).toHaveAttribute("href", form);
+  }
+  const old = await request.get("/newsletter", { maxRedirects: 0 });
+  expect(old.status()).toBe(307);
+  expect(old.headers().location).toMatch(form);
 });

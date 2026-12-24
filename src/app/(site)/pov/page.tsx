@@ -4,13 +4,11 @@ import { PixelIcon } from "@/components/ui/PixelIcon";
 import { SPRITES, type Sprite } from "@/components/ui/sprites";
 import { arrange, type Issue } from "@/domain/issue";
 import { Subscribe } from "@/features/newsletter/Subscribe";
-import { withoutNames } from "@/features/newsletter/email";
 import styles from "@/features/pov/shelves.module.css";
 import { Sections } from "@/features/sections/Sections";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import { isArabic } from "@/lib/text";
 import { issueRepository, profileRepository } from "@/repositories";
-import { newsletterRepository } from "@/repositories/newsletters";
 import { builtInPage, metadataFor } from "@/repositories/page";
 
 export const generateMetadata = () => metadataFor("pov");
@@ -30,10 +28,9 @@ function PostCard({ post: i }: { post: Issue }) {
 
 /** The blog as shelves. Each one, its order and its words come from the studio. */
 export default async function PovPage() {
-  const [page, posts, shelves, letters, settings] = await Promise.all([builtInPage("pov"), issueRepository.all(), issueRepository.shelves(), newsletterRepository.all(), profileRepository.settings()]);
+  const [page, posts, shelves, settings] = await Promise.all([builtInPage("pov"), issueRepository.all(), issueRepository.shelves(), profileRepository.settings()]);
   const { on, loose } = arrange(shelves, posts);
-  const titles = new Set(posts.map((p) => p.title.trim()));
-  const full = shelves.map((s) => ({ ...s, posts: on.get(s.slug) ?? [], letters: s.newsletter ? letters.filter((l) => !titles.has(withoutNames(l.subject).trim())) : [] }));
+  const full = shelves.map((s) => ({ ...s, posts: on.get(s.slug) ?? [] }));
   return (
     <>
       <Intro page={page} />
@@ -41,18 +38,17 @@ export default async function PovPage() {
       {full.map((s) => (
         <section key={s.slug} id={s.slug} className={`wrap ${styles.shelf}`} aria-labelledby={`${s.slug}-title`}>
           <header data-fx="hop"><PixelIcon name={iconOf(s.icon)} /><div><h2 id={`${s.slug}-title`} lang={isArabic(s.title) ? "ar" : undefined}>{s.title}</h2>{s.text && <p>{s.text}</p>}</div></header>
-          {s.posts.length + s.letters.length > 0 && (
+          {s.posts.length > 0 && (
             <div className={styles.posts}>
-              {s.letters.map((l) => <ShutterLink key={l.slug} href={`/newsletter/${l.slug}`} className={styles.post} lang={l.lang} dir={l.lang === "ar" ? "rtl" : "ltr"}><span><h3 lang={l.lang}>{withoutNames(l.subject)}</h3><p>{withoutNames(l.preheader)}</p></span></ShutterLink>)}
               {s.posts.map((p) => <PostCard key={p.slug} post={p} />)}
             </div>
           )}
-          {s.posts.length + s.letters.length === 0 && <p className={styles.empty}>Nothing on this shelf yet.</p>}
-          {s.newsletter && <div className={styles.join}><Subscribe title={settings.newsletterTitle} text={settings.newsletterText} /></div>}
+          {s.posts.length === 0 && <p className={styles.empty}>Nothing on this shelf yet.</p>}
+          {s.newsletter && <div className={styles.join}><Subscribe title={settings.newsletterTitle} text={settings.newsletterText} link={settings.newsletterLink} /></div>}
         </section>
       ))}
       {loose.length > 0 && <section className={`wrap ${styles.shelf}`} aria-label={full.length ? "More posts" : "Posts"}>{full.length > 0 && <header><PixelIcon name="page" /><div><h2>Loose pages</h2></div></header>}<div className={styles.posts}>{loose.map((p) => <PostCard key={p.slug} post={p} />)}</div></section>}
-      {!full.some((s) => s.newsletter) && <div className={`wrap ${styles.shelf}`}><Subscribe title={settings.newsletterTitle} text={settings.newsletterText} /></div>}
+      {!full.some((s) => s.newsletter) && <div className={`wrap ${styles.shelf}`}><Subscribe title={settings.newsletterTitle} text={settings.newsletterText} link={settings.newsletterLink} /></div>}
       <Sections page="pov" />
     </>
   );

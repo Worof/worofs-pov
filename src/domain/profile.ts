@@ -66,4 +66,6 @@ export interface Settings {
   footerLine: string;
   newsletterTitle: string;
   newsletterText: string;
+  /** The sign-up form at Brevo. */
+  newsletterLink: string;
 }

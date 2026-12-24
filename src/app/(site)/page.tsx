@@ -81,7 +81,7 @@ export default async function Home() {
           </ShutterLink>
         </section>
       )}
-      <div className={`wrap ${styles.join}`}><Subscribe title={settings.newsletterTitle} text={settings.newsletterText} /></div>
+      <div className={`wrap ${styles.join}`}><Subscribe title={settings.newsletterTitle} text={settings.newsletterText} link={settings.newsletterLink} /></div>
       <Sections page="home" />
     </>
   );

@@ -11,7 +11,7 @@ const WORDS = {
 } as const;
 
 /** One post, in its own language and direction. The studio's preview draws the same thing. */
-export function IssueView({ issue, linkedin }: { issue: Issue; linkedin: string }) {
+export function IssueView({ issue, linkedin, newsletter }: { issue: Issue; linkedin: string; newsletter: string }) {
   const { lang } = issue;
   const t = WORDS[lang];
   return (
@@ -25,7 +25,7 @@ export function IssueView({ issue, linkedin }: { issue: Issue; linkedin: string 
         {issue.sources.length > 0 && <><h2>{t.sources}</h2><ul className={styles.sources}>{issue.sources.map((s) => <li key={s.url}><a href={s.url} dir="auto">{s.title}</a><span>{s.note}</span></li>)}</ul></>}
         <p><ShutterLink href="/pov">{t.all}</ShutterLink></p>
       </div>
-      <div className={styles.end}><Subscribe lang={lang} title={t.join} text={t.joinText} /></div>
+      <div className={styles.end}><Subscribe lang={lang} title={t.join} text={t.joinText} link={newsletter} /></div>
     </article>
   );
 }

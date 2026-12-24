@@ -33,8 +33,8 @@ export const profileRepository: ProfileReader = {
   settings: async () => {
     const own = (await fallback.list<Settings>("settings"))[0]!;
     const saved = (await library.list<Settings>("settings"))[0];
-    // Details saved before the newsletter form existed don't have its title yet.
-    return saved ? { ...saved, newsletterTitle: saved.newsletterTitle || own.newsletterTitle, newsletterText: saved.newsletterText || own.newsletterText } : own;
+    // Details saved before the newsletter box existed don't have its words yet.
+    return saved ? { ...saved, newsletterTitle: saved.newsletterTitle || own.newsletterTitle, newsletterText: saved.newsletterText || own.newsletterText, newsletterLink: saved.newsletterLink ?? own.newsletterLink } : own;
   },
   roles: async () => {
     const [roles, brands] = await Promise.all([library.list<Omit<Role, "brand"> & { brand: string }>("role"), library.brands()]);

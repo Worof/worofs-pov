@@ -57,7 +57,7 @@ export const TYPES: readonly EntryType[] = [
       title,
       { name: "text", label: "What it’s about", kind: "long", help: "One or two lines under the title." },
       { name: "icon", label: "Icon", kind: "select", options: [["book", "Book"], ["letter", "Letter"], ["coffee", "Coffee"], ["heart", "Heart"], ["camera", "Camera"], ["bolt", "Lightning"], ["chip", "Chip"], ["laptop", "Laptop"], ["robots", "Robots"], ["brain", "Brain"], ["megaphone", "Megaphone"], ["target", "Target"], ["storyboard", "Storyboard"], ["search", "Magnifier"], ["graph", "Graph"], ["page", "Page"], ["star", "Star"], ["gem", "Gem"], ["boat", "Boat"], ["pencil", "Pencil"]].map(([value, label]) => ({ value: value!, label: label! })) },
-      { name: "newsletter", label: "Collect the newsletter issues here", kind: "toggle", help: "Posts with an issue number, and issues sent from the Newsletter area." },
+      { name: "newsletter", label: "Collect the newsletter issues here", kind: "toggle", help: "Posts with an issue number." },
     ],
   },
   {
@@ -131,6 +131,7 @@ export const TYPES: readonly EntryType[] = [
       { name: "footerLine", label: "Footer headline", kind: "text" },
       { name: "newsletterTitle", label: "Newsletter sign-up title", kind: "text" },
       { name: "newsletterText", label: "Newsletter sign-up text", kind: "long" },
+      { name: "newsletterLink", label: "Newsletter sign-up link", kind: "url", help: "Your Brevo form. Empty hides the newsletter box and the menu link." },
       { name: "linkedin", label: "LinkedIn", kind: "url" },
       { name: "github", label: "GitHub", kind: "url" },
       { name: "instagram", label: "Instagram", kind: "url" },

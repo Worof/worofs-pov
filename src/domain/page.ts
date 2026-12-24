@@ -31,8 +31,8 @@ export interface NavItem {
 }
 
 /** Pages with their own design. Their words can change; their addresses can’t. */
-export const BUILT_IN = ["home", "about", "work", "creative", "life", "tools", "pov", "newsletter"] as const;
+export const BUILT_IN = ["home", "about", "work", "creative", "life", "tools", "pov"] as const;
 /** Addresses a new page can’t take. */
-export const RESERVED: readonly string[] = [...BUILT_IN, "studio", "api", "unsubscribe"];
+export const RESERVED: readonly string[] = [...BUILT_IN, "studio", "api", "newsletter"];
 
 export const hrefOf = (slug: string) => (slug === "home" ? "/" : `/${slug}`);

@@ -22,7 +22,7 @@ export function Footer({ settings: s, menu }: { settings: Settings; menu: readon
         <a className={styles.mail} href={`mailto:${s.email}`}>{s.email}</a>
         <div className={styles.cols}>
           <ul>{elsewhere.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>
-          <ul>{menu.map((n) => <li key={n.href}><ShutterLink href={n.href}>{n.label}</ShutterLink></li>)}</ul>
+          <ul>{menu.map((n) => <li key={n.href}>{n.href.startsWith("/") ? <ShutterLink href={n.href}>{n.label}</ShutterLink> : <a href={n.href} target="_blank" rel="noopener">{n.label}</a>}</li>)}</ul>
           <div className={styles.sign}><Wordmark /><p>{s.tagline}</p></div>
         </div>
       </div>
