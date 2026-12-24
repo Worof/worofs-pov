@@ -1,4 +1,4 @@
-import type { Shot } from "./media";
+import type { Paper, Shot } from "./media";
 
 export interface IssueSource {
   title: string;
@@ -15,8 +15,31 @@ export interface Issue {
   titleEn: string;
   excerpt: string;
   topic: string;
+  /** The section of the Blog page it stands in. */
+  shelf: string;
+  file?: Paper;
+  paperLink: string;
   image?: Shot;
   body: string;
   question: string;
   sources: readonly IssueSource[];
+}
+
+/** One section of the Blog page. */
+export interface Shelf {
+  slug: string;
+  title: string;
+  text: string;
+  icon: string;
+  newsletter: boolean;
+  projects: readonly string[];
+}
+
+/** Which posts stand on which shelf. A post whose shelf was deleted is never lost: it goes to the end. */
+export function arrange<P extends Pick<Issue, "shelf" | "number">>(shelves: readonly Shelf[], posts: readonly P[]): { on: Map<string, P[]>; loose: P[] } {
+  const on = new Map(shelves.map((s) => [s.slug, [] as P[]]));
+  const letters = shelves.find((s) => s.newsletter)?.slug ?? "";
+  const loose: P[] = [];
+  for (const p of posts) (on.get(p.shelf) ?? (p.number > 0 ? on.get(letters) : undefined) ?? loose).push(p);
+  return { on, loose };
 }

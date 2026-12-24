@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- small previews of files that may have been uploaded a second ago */
 import { useId, useRef, useState } from "react";
 import type { Field, Option } from "@/cms/fields";
-import type { Clip, Shot } from "@/domain/media";
+import type { Clip, Paper, Shot } from "@/domain/media";
 import { StudioError, type Uploader, type VideoUploader } from "./store";
 import styles from "./studio.module.css";
 
@@ -10,6 +10,7 @@ type Json = Record<string, unknown>;
 export interface Tools {
   upload: Uploader;
   uploadVideo: VideoUploader;
+  uploadFile(file: File): Promise<Paper>;
   options(type: string): readonly Option[];
 }
 /** A new value, or a function of the current one. Uploads use the function, so typing meanwhile is never overwritten. */
@@ -44,6 +45,8 @@ function Control({ field: f, value, onChange, tools }: Props & { field: Field })
       return group(<ImageInput value={value as Shot | undefined} onChange={onChange as Change<Shot | undefined>} tools={tools} />);
     case "images":
       return group(<ImagesInput value={arr<Shot>(value)} onChange={onChange as Change<Shot[]>} tools={tools} />);
+    case "file":
+      return group(<FileInput value={value as Paper | undefined} onChange={onChange as Change<Paper | undefined>} tools={tools} />);
     case "videos":
       return group(<VideosInput value={arr<Clip>(value)} onChange={onChange as Change<Clip[]>} tools={tools} />);
     case "refs": {
@@ -150,6 +153,29 @@ function ImagesInput({ value: shots, onChange, tools }: Props<Shot[]>) {
         </div>
       ))}
       <Picker label="Upload images" multiple busy={busy} onFiles={async (files) => { const done = await run(files); if (done.length) onChange((now) => [...arr<Shot>(now), ...done]); }} />
+      {error && <p role="alert" className={styles.error}>{error}</p>}
+    </>
+  );
+}
+
+function FileInput({ value, onChange, tools }: Props<Paper | undefined>) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const add = async ([file]: File[]) => {
+    setBusy(true);
+    setError("");
+    try {
+      const paper = await tools.uploadFile(file!);
+      onChange(() => paper);
+    } catch (e) {
+      setError(e instanceof StudioError ? e.message : "The file didn’t upload. Try again.");
+    }
+    setBusy(false);
+  };
+  return (
+    <>
+      {value?.src && <p><a href={value.src} target="_blank" rel="noreferrer" dir="auto">{value.name || "Open the file"}</a></p>}
+      <div className={styles.tools}><Picker label={value?.src ? "Replace the PDF" : "Upload a PDF"} accept="application/pdf" busy={busy} onFiles={add} />{value?.src && <button type="button" onClick={() => onChange(undefined)}>Remove</button>}</div>
       {error && <p role="alert" className={styles.error}>{error}</p>}
     </>
   );

@@ -33,18 +33,31 @@ export const TYPES: readonly EntryType[] = [
     ],
   },
   {
-    id: "post", name: "Blog posts", one: "post", about: "The newsletter and blog, in Arabic or English.", addressed: "/pov/", addTo: "start",
+    id: "post", name: "Blog posts", one: "post", about: "Everything on the Blog page: newsletter issues, articles and research, in Arabic or English.", addressed: "/pov/", addTo: "start",
     fields: [
       title,
       { name: "titleEn", label: "Title in English", kind: "text", help: "Shown under Arabic posts in the list." },
       { name: "lang", label: "Language", kind: "select", options: [{ value: "ar", label: "Arabic" }, { value: "en", label: "English" }] },
-      { name: "number", label: "Issue number", kind: "number" },
+      { name: "shelf", label: "Blog section", kind: "ref", to: "shelf", help: "Where it stands on the Blog page. Add or rename sections under Blog sections." },
+      { name: "number", label: "Issue number", kind: "number", help: "Only for newsletter issues." },
       { name: "topic", label: "Topic", kind: "text" },
       { name: "excerpt", label: "Short introduction", kind: "long", required: true },
       { name: "image", label: "Cover image", kind: "image" },
       { name: "body", label: "Text", kind: "markdown", required: true },
+      { name: "file", label: "Paper or case study as a PDF", kind: "file", help: "Adds a button that opens it." },
+      { name: "paperLink", label: "Or a link to it", kind: "url" },
       { name: "question", label: "Closing question", kind: "long" },
       { name: "sources", label: "Sources", kind: "items", itemName: "source", fields: [{ name: "title", label: "Title", kind: "text", required: true }, { name: "url", label: "Address", kind: "url", required: true }, { name: "note", label: "Note", kind: "text" }] },
+    ],
+  },
+  {
+    id: "shelf", name: "Blog sections", one: "blog section", about: "The parts of the Blog page, in this order. A section appears on the site once it has a post or a project in it. Deleting one keeps its posts.", addTo: "end",
+    fields: [
+      title,
+      { name: "text", label: "What it’s about", kind: "long", help: "One or two lines under the title." },
+      { name: "icon", label: "Icon", kind: "select", options: [["book", "Book"], ["letter", "Letter"], ["coffee", "Coffee"], ["heart", "Heart"], ["camera", "Camera"], ["bolt", "Lightning"], ["chip", "Chip"], ["laptop", "Laptop"], ["robots", "Robots"], ["brain", "Brain"], ["megaphone", "Megaphone"], ["target", "Target"], ["storyboard", "Storyboard"], ["search", "Magnifier"], ["graph", "Graph"], ["page", "Page"], ["star", "Star"], ["gem", "Gem"], ["boat", "Boat"], ["pencil", "Pencil"]].map(([value, label]) => ({ value: value!, label: label! })) },
+      { name: "newsletter", label: "Collect the newsletter issues here", kind: "toggle", help: "Posts with an issue number, and issues sent from the Newsletter area." },
+      { name: "projects", label: "Projects to show here too", kind: "refs", to: "project", help: "For case studies and campaigns that already have a page." },
     ],
   },
   {

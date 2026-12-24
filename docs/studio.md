@@ -12,7 +12,7 @@
 
 ## What can be edited
 
-The newsletter, projects, blog posts, pages, sections on any page, photos, videos, experience, education, certifications, brands and logos, hobbies, tools, project categories, the notes on the home scene, and the site details (links, story, footer).
+The newsletter, projects, blog posts, blog sections, pages, sections on any page, photos, videos, experience, education, certifications, brands and logos, hobbies, tools, project categories, the notes on the home scene, and the site details (links, story, footer).
 
 - **Draft / Publish / Unpublish.** Drafts are invisible to everyone else, including by direct link.
 - **A new page** is a title plus sections. Add the page, then add sections and choose that page.
@@ -28,7 +28,7 @@ The newsletter, projects, blog posts, pages, sections on any page, photos, video
 **Set up once.** Create an API key in Brevo (Settings → SMTP & API → API Keys), add it in Vercel as the environment variable `BREVO_API_KEY`, and redeploy. In Brevo, keep IP blocking off for API keys (Settings → Security → Authorized IPs), because Vercel's address changes. The key lives only in Vercel: never in the code, the database or the studio.
 
 - **Contacts.** Sign-ups arrive by themselves. Add or import others from a CSV file or a pasted list (Brevo exports work as they are), search, rename, export. Someone who unsubscribed is never brought back by an import, only by signing up again.
-- **Write.** Here, in the site's own email design; from a blog post; or paste a complete HTML email. `{{name|friend}}` becomes the reader's name. Preview it, then send yourself a test.
+- **Write.** Here, in the site's own email design; from a blog post; paste HTML code; or upload an `.html` file. HTML shows a live preview, and warns about pictures that aren't online. `{{name|friend}}` becomes the reader's name. Preview it, then send yourself a test.
 - **Send.** Everyone subscribed gets their own email. Keep the page open while it sends. If it stops (a closed tab, Brevo's daily limit), open the issue and press Continue: nobody gets it twice.
 - **Results.** Opened, clicked (link by link), unsubscribed, failed, and views on the site. Openings are an estimate, because some mail apps open everything and others block images.
 - **Past issues** appear on `/newsletter` unless you switch that off.

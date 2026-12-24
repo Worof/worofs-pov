@@ -6,7 +6,7 @@ import bundle from "@/content/entries.json";
 import { hrefOf, type Section, type SitePage } from "@/domain/page";
 import { BUILT_IN } from "@/domain/page";
 import type { Hotspot } from "@/domain/hotspot";
-import type { Issue } from "@/domain/issue";
+import type { Issue, Shelf } from "@/domain/issue";
 import type { Certificate, Education, Interest, Photo, Role, Settings, ToolNote } from "@/domain/profile";
 import type { ContentSource, IssueReader, PageReader, ProfileReader, ProjectFinder, ProjectReader, SceneReader } from "./contracts";
 import { Library } from "./library";
@@ -25,6 +25,7 @@ export const projectRepository: ProjectReader & ProjectFinder = new Projects(lib
 
 export const issueRepository: IssueReader = {
   all: () => library.list<Issue>("post"),
+  shelves: () => library.list<Shelf>("shelf"),
   bySlug: async (slug) => (await library.list<Issue>("post")).find((i) => i.slug === slug) ?? null,
 };
 

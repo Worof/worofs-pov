@@ -22,8 +22,9 @@ const subscribe = (cb: () => void) => { addEventListener("hashchange", cb); retu
 const useHash = () => useSyncExternalStore(subscribe, () => location.hash.slice(1), () => "");
 
 type Data = Record<string, unknown>;
+const shelfOf = (d: Data, rows: readonly Row[]) => { const s = rows.find((r) => r.type === "shelf" && r.slug === d.shelf); return s ? String((s.data as Data).title) : ""; };
 const nameOf = (r: Row) => { const d = r.data as Data; return String(d.title || d.label || d.name || r.slug); };
-const detailOf = (r: Row, rows: readonly Row[]) => { const d = r.data as Data; const page = r.type === "section" && rows.find((p) => p.type === "page" && p.slug === d.page); return page ? `On ${(page.data as Data).menuLabel || (page.data as Data).title}` : String(d.kind || d.place || d.topic || ""); };
+const detailOf = (r: Row, rows: readonly Row[]) => { const d = r.data as Data; const page = r.type === "section" && rows.find((p) => p.type === "page" && p.slug === d.page); return page ? `On ${(page.data as Data).menuLabel || (page.data as Data).title}` : (r.type === "post" && shelfOf(d, rows)) || String(d.kind || d.place || d.text || d.topic || ""); };
 const pictureOf = (r: Row) => { const d = r.data as Data; return ((d.image ?? d.logo ?? (d.shots as Shot[] | undefined)?.[0] ?? (d.images as Shot[] | undefined)?.[0]) as Shot | undefined)?.src; };
 
 export function Studio({ bundled }: { bundled: readonly Entry[] }) {
@@ -71,6 +72,11 @@ function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row
   const tools = useMemo<Tools>(() => ({
     options: (id) => rows.filter((r) => r.type === id).sort((a, b) => a.position - b.position).map((r) => ({ value: r.slug, label: (id === "page" && String((r.data as Data).menuLabel || "")) || nameOf(r) })),
     upload: async (file) => { const { blob, width, height } = await prepareImage(file); return { src: await store.upload(blob, imageName(blob.type)), width, height }; },
+    uploadFile: async (file) => {
+      if (file.type !== "application/pdf") throw new StudioError("Choose a PDF file.");
+      if (file.size > 50 * 1024 * 1024) throw new StudioError("This PDF is larger than 50 MB. Make it smaller and try again.");
+      return { name: file.name, src: await store.upload(file, imageName(file.type)) };
+    },
     uploadVideo: async (file) => {
       const { poster, width, height } = await prepareVideo(file);
       const src = await store.upload(file, imageName(file.type));

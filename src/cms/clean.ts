@@ -34,6 +34,7 @@ function value(field: Field, v: unknown): unknown {
     case "select": return field.options.some((o) => o.value === v) ? v : field.options[0]?.value;
     case "image": return image(v);
     case "images": return list(v).map(image).filter(Boolean);
+    case "file": { const src = isObject(v) ? safeUrl(v.src) : ""; return src ? { src, name: text((v as Json).name) } : undefined; }
     case "videos": return list(v).map(clip).filter(Boolean);
     case "items": return list(v).filter(isObject).map((item) => clean(field.fields, item)).filter((item) => field.fields.every((f) => !f.required || !isEmpty(item[f.name])));
   }

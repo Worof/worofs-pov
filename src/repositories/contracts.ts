@@ -1,6 +1,6 @@
 import type { Entry } from "@/cms/fields";
 import type { Hotspot } from "@/domain/hotspot";
-import type { Issue } from "@/domain/issue";
+import type { Issue, Shelf } from "@/domain/issue";
 import type { PublicNewsletter } from "@/domain/newsletter";
 import type { Brand } from "@/domain/media";
 import type { NavItem, Section, SitePage } from "@/domain/page";
@@ -27,6 +27,7 @@ export interface ProjectFinder {
 
 export interface IssueReader {
   all(): Promise<readonly Issue[]>;
+  shelves(): Promise<readonly Shelf[]>;
   bySlug(slug: string): Promise<Issue | null>;
 }
 

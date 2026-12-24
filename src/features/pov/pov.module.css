@@ -1,8 +1,3 @@
-.list { display: grid; gap: 48px; }
-.front { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 5vw, 70px); align-items: center; background: #fffdf8; color: #101f31; margin: var(--px); box-shadow: var(--frame-ink), 12px 12px 0 #ff765e; padding: clamp(24px, 4vw, 52px); text-decoration: none; transition: translate 0.12s steps(3); }
-.front:hover { translate: 0 -5px; } .front:hover h2 { color: #b63a24; }
-.no { font: 400 clamp(5rem, 13vw, 11rem)/0.8 var(--display); color: #ff765e; padding-bottom: 0.12em; }
-.front h2 { font-size: clamp(1.9rem, 4.2vw, 3.6rem); margin-bottom: 10px; } .en { margin-top: 10px; color: #4b5866; }
 .issue { padding-top: clamp(120px, 14vw, 180px); }
 .issue > * { margin-inline: auto; width: 100%; }
 .issue header { max-width: 46rem; margin-bottom: 48px; font-size: 1.1875rem; } .issue h1 { font-size: clamp(2.5rem, 6.4vw, 5.6rem); margin: 8px 0 18px; } .meta { color: var(--accent-text); font-weight: 600; }
@@ -11,9 +6,7 @@
 .text :is(ul, ol):not([class]) { padding-inline-start: 1.4em; display: grid; gap: 8px; } .text li::marker { color: var(--accent-text); }
 .ask { margin-top: 24px; padding: 28px; margin-inline: 4px; background: var(--raise); box-shadow: var(--frame); display: grid; gap: 14px; justify-items: start; } .ask h2 { margin: 0; border: 0; padding: 0; }
 .text .sources { list-style: none; padding: 0; gap: 16px; } .sources a { display: block; text-align: start; line-height: 1.5; font-weight: 600; } .sources span { font-size: 1rem; color: var(--soft); }
-@media (max-width: 600px) { .front { grid-template-columns: 1fr; } }
 .issue .cover { max-width: 60rem; height: auto; border: 4px solid var(--line); margin-bottom: 48px; }
 .issue[dir="ltr"] { line-height: 1.7; } .issue[dir="ltr"] .text { line-height: 1.75; }
 .text h3 { font-size: 1.35rem; margin-top: 14px; }
-.join { margin-top: clamp(64px, 8vw, 110px); }
 .issue .end { max-width: 60rem; margin-top: 64px; }

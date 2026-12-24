@@ -111,6 +111,35 @@ test("a page, its section, an Arabic post and a logo all reach the site", async 
   await expect(first).toContainText("Fahman");
 });
 
+test("a blog section can be added, filled and deleted without losing its post", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the desktop run covers the whole flow");
+  await signIn(page);
+  await page.goto("/studio#shelf/new");
+  await page.getByLabel(/^Title/).fill("River notes");
+  await publish(page);
+  await page.goto("/studio#post/new");
+  await page.getByLabel(/^Title required/).fill("On water");
+  await page.getByLabel("Language").selectOption("en");
+  await page.getByLabel("Blog section").selectOption({ label: "River notes" });
+  await page.getByLabel("Short introduction").fill("Short.");
+  await page.getByLabel(/^Text/).fill("Water.");
+  await page.getByLabel("Upload a PDF").setInputFiles({ name: "paper.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4") });
+  await expect(page.getByRole("link", { name: "paper.pdf" })).toBeVisible();
+  await publish(page);
+  const visitor = await page.context().browser()!.newPage();
+  await visitor.goto("/pov");
+  await expect(visitor.getByRole("region", { name: "River notes" }).getByRole("link", { name: /On water/ })).toBeVisible();
+  await visitor.goto("/pov/on-water");
+  await expect(visitor.getByRole("link", { name: "Open the paper (PDF)" })).toBeVisible();
+  await page.goto("/studio#shelf");
+  await page.getByRole("link", { name: "River notes" }).click();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("button", { name: "Delete blog section" }).click();
+  await expect(page.getByText("River notes is deleted.")).toBeVisible();
+  await visitor.goto("/pov");
+  await expect(visitor.getByRole("region", { name: "More posts" }).getByRole("link", { name: /On water/ })).toBeVisible();
+});
+
 test("a visitor subscribes, and only the studio shows it", async ({ page, isMobile, request }) => {
   const email = `reader-${isMobile ? "phone" : "desktop"}@example.com`;
   await page.goto("/pov/market-before-product");
@@ -196,6 +225,32 @@ test("the newsletter: import, write, test, send, read, click, leave", async ({ p
   await page.goto("/studio#newsletter/contacts");
   await expect(page.getByRole("button", { name: "Edit ahmed@example.com" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Edit mona@example.com" })).toHaveCount(0);
+});
+
+test("an issue can be a file or pasted HTML", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the desktop run covers the whole flow");
+  await signIn(page);
+  await page.goto("/studio#newsletter/new");
+  await page.getByLabel(/^Text/).fill("Written first");
+  const html = '<!doctype html><html lang="en"><head><title>From a file</title></head><body><h1 style="color:red">Designed</h1><p>Hi {{ name|friend }}</p><a href="{{ unsubscribe }}">Leave</a></body></html>';
+  await page.getByLabel("Upload an HTML file").setInputFiles({ name: "notes.pdf", mimeType: "application/pdf", buffer: Buffer.from("x") });
+  await expect(page.getByRole("alert").filter({ hasText: "isn’t an HTML file" })).toBeVisible();
+  await page.getByLabel("Upload an HTML file").setInputFiles({ name: "issue.html", mimeType: "text/html", buffer: Buffer.from(html) });
+  await expect(page.getByLabel(/^Subject/)).toHaveValue("From a file");
+  await expect(page.getByLabel("HTML code")).toHaveValue(html);
+  const live = page.frameLocator("iframe");
+  await expect(live.getByRole("heading", { name: "Designed" })).toBeVisible();
+  await page.getByLabel("HTML code").fill(html.replace("Designed", "Pasted"));
+  await expect(live.getByRole("heading", { name: "Pasted" })).toBeVisible();
+  await expect(live.getByText("Hi friend")).toBeVisible();
+  await page.getByRole("button", { name: "Write it here" }).click();
+  await expect(page.getByLabel(/^Text/)).toHaveValue("Written first");
+  await page.getByRole("button", { name: "Paste HTML code" }).click();
+  await expect(page.getByLabel("HTML code")).toHaveValue(/Pasted/);
+  await page.getByRole("button", { name: "Save draft" }).click();
+  await expect(page.getByText("Draft saved.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("HTML code")).toHaveValue(/Pasted/);
 });
 
 test("the studio fits a phone", async ({ page }) => {

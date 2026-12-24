@@ -149,6 +149,10 @@ export function issueProblems(issue: Issue): string[] {
   if (!issue.subject.trim()) out.push("The subject is empty.");
   if (!issue.body.trim()) out.push("The issue has no text yet.");
   if (issue.format === "html" && issue.body.trim() && !/<\w+[^>]*>/.test(issue.body)) out.push("This doesn’t look like HTML. Choose “Written here” if it is plain text.");
+  if (issue.format === "html") {
+    const local = [...new Set([...issue.body.matchAll(/<img\b[^>]*?\ssrc\s*=\s*["']([^"']*)["']/gi)].map((m) => m[1]!.trim()).filter((src) => !/^(https?:|data:|\{\{)/i.test(src)))];
+    if (local.length) out.push(`These pictures are not online, so readers won’t see them: ${local.map((l) => l || "(empty)").join(", ")}. Add them with the Image button.`);
+  }
   const strange = [...new Set(`${issue.subject}\n${issue.preheader}\n${issue.body}`.replace(NAME, "").replace(UNSUBSCRIBE, "").replace(MIRROR, "").match(/\{\{[^}]*\}\}/g) ?? [])];
   if (strange.length) out.push(`I don’t know what to put here: ${strange.join(", ")}. Use {{name}}, {{unsubscribe}} or {{mirror}}.`);
   if (/\]\(https?:\/\/\)/.test(issue.body)) out.push("One link has no address.");

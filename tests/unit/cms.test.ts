@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { arrange } from "@/domain/issue";
 import { clean, problems, safeUrl, slugify } from "@/cms/clean";
 import type { Entry } from "@/cms/fields";
 import { parseInline, parseMarkdown } from "@/cms/markdown";
@@ -83,4 +84,14 @@ describe("order", () => {
   it("stops at the ends", () => expect(moved(rows, "a", -1)).toEqual([]));
   it("adds to either end", () => expect([positionFor(rows, "start"), positionFor(rows), positionFor([])]).toEqual([0, 40, 10]));
   it("finds a free address", () => expect(freeSlug("a", new Set(["a", "a-2"]))).toBe("a-3"));
+});
+
+describe("blog sections", () => {
+  const shelf = (slug: string, newsletter = false) => ({ slug, newsletter, title: slug, text: "", icon: "book", projects: [] });
+  it("puts numbered issues with the newsletter, and never loses a post whose section was deleted", () => {
+    const posts = [{ shelf: "", number: 3 }, { shelf: "proof", number: 0 }, { shelf: "deleted", number: 0 }, { shelf: "proof", number: 4 }];
+    const { on, loose } = arrange([shelf("letters", true), shelf("proof")], posts);
+    expect([on.get("letters"), on.get("proof"), loose]).toEqual([[posts[0]], [posts[1], posts[3]], [posts[2]]]);
+    expect(arrange([], posts).loose).toHaveLength(4);
+  });
 });

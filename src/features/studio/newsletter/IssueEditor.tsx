@@ -14,6 +14,7 @@ import type { Row } from "../store";
 import shared from "../studio.module.css";
 import { forget, keep, recall } from "../working-copy";
 import { count } from "./download";
+import { HtmlInput, fileProblem } from "./HtmlInput";
 import { wordsOf, type Say } from "./NewsletterDesk";
 import type { NewsletterStore, SendingState } from "./newsletter-store";
 import styles from "./newsletter.module.css";
@@ -22,10 +23,8 @@ const TOP: readonly Field[] = [
   { name: "subject", label: "Subject", kind: "text", required: true, help: "Also the title of the issue. {{name|friend}} becomes the reader’s name, or “friend” if you don’t have it." },
   { name: "preheader", label: "Preview line", kind: "text", help: "The inbox shows it next to the subject." },
   { name: "lang", label: "Language", kind: "select", options: [{ value: "ar", label: "Arabic" }, { value: "en", label: "English" }] },
-  { name: "format", label: "Design", kind: "select", options: [{ value: "text", label: "Written here, in the site’s own design" }, { value: "html", label: "My own HTML" }] },
 ];
 const TEXT: Field = { name: "body", label: "Text", kind: "markdown", required: true, help: "The heading, list, link and image buttons work as they do in blog posts." };
-const HTML: Field = { name: "body", label: "HTML", kind: "long", required: true, help: "Paste a complete email, such as your Brevo issues. {{ unsubscribe }}, {{ mirror }} and {{ name }} are filled in for each reader." };
 const LAST: readonly Field[] = [{ name: "on_site", label: "Show it on the Newsletter page after sending", kind: "toggle" }];
 const EMPTY: NewsletterDraft = { slug: "", subject: "", preheader: "", lang: "ar", format: "text", body: "", on_site: true };
 const contentOf = ({ slug, subject, preheader, lang, format, body, on_site }: NewsletterDraft): NewsletterDraft => ({ slug, subject, preheader, lang, format, body, on_site });
@@ -61,6 +60,7 @@ export function IssueEditor({ store, issue, issues, posts, tools, active, sendin
   const [preview, setPreview] = useState(false);
   const ask = useRef<HTMLDialogElement>(null);
   const drop = useRef<HTMLDialogElement>(null);
+  const other = useRef("");
   const dirty = JSON.stringify(draft) !== JSON.stringify(stored);
 
   useEffect(() => { if (dirty) keep(key, draft); else forget(key); }, [dirty, key, draft]);
@@ -81,6 +81,26 @@ export function IssueEditor({ store, issue, issues, posts, tools, active, sendin
     return saved;
   };
   const ready = () => { const found = issueProblems(draft); setErrors(found); if (found.length) scrollTo(0, 0); return !found.length; };
+
+  const values = draft as unknown as Record<string, unknown>;
+  const change = (update: (now: Record<string, unknown>) => Record<string, unknown>) => setDraft((d) => update(d as unknown as Record<string, unknown>) as unknown as NewsletterDraft);
+  /** Switching between writing and HTML keeps what was in each. */
+  const use = (format: NewsletterDraft["format"]) => {
+    if (format === draft.format) return;
+    const back = other.current;
+    other.current = draft.body;
+    setDraft((d) => ({ ...d, format, body: back }));
+  };
+  const open = async (file: File) => {
+    const problem = fileProblem(file);
+    if (problem) return setErrors([problem]);
+    const body = await file.text();
+    const page = new DOMParser().parseFromString(body, "text/html"), lang = page.documentElement.lang.slice(0, 2);
+    if (draft.format === "text") other.current = draft.body;
+    setErrors([]);
+    setDraft((d) => ({ ...d, format: "html", body, subject: d.subject || page.title.trim().slice(0, 250), lang: lang === "ar" || lang === "en" ? lang : d.lang }));
+    say({ text: `${file.name} is in. Check the preview below.` });
+  };
 
   if (preview) {
     return (
@@ -105,8 +125,17 @@ export function IssueEditor({ store, issue, issues, posts, tools, active, sendin
           </select>
         </div>
       )}
-      <Fields fields={[...TOP, draft.format === "html" ? HTML : TEXT, ...LAST]} value={draft as unknown as Record<string, unknown>} onChange={(update) => setDraft((d) => update(d as unknown as Record<string, unknown>) as unknown as NewsletterDraft)} tools={tools} />
-      {draft.format === "html" && <label className={shared.picker}><input type="file" accept=".html,.htm,text/html" onChange={async (e) => { const file = e.target.files?.[0]; e.target.value = ""; if (!file) return; const body = await file.text(); setDraft((d) => ({ ...d, body, subject: d.subject || (new DOMParser().parseFromString(body, "text/html").title ?? "") })); }} />Choose an HTML file</label>}
+      <fieldset className={shared.field}>
+        <legend>How do you want to make it?</legend>
+        <div className={styles.ways}>
+          <button type="button" aria-pressed={draft.format === "text"} onClick={() => use("text")}>Write it here</button>
+          <button type="button" aria-pressed={draft.format === "html"} onClick={() => use("html")}>Paste HTML code</button>
+          <label className={shared.picker}><input type="file" accept=".html,.htm,text/html" onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void open(file); }} />Upload an HTML file</label>
+        </div>
+      </fieldset>
+      <Fields fields={TOP} value={values} onChange={change} tools={tools} />
+      {draft.format === "html" ? <HtmlInput draft={draft} onChange={(body) => setDraft((d) => ({ ...d, body: typeof body === "function" ? body(d.body) : body }))} tools={tools} onFile={open} /> : <Fields fields={[TEXT]} value={values} onChange={change} tools={tools} />}
+      <Fields fields={LAST} value={values} onChange={change} tools={tools} />
       <div className={shared.bar}>
         <button className="btn" disabled={!!busy}>Send…</button>
         <button type="button" className="btn quiet" disabled={!!busy || (!!issue && !dirty)} onClick={() => run("save", async () => { await save(); say({ text: "Draft saved." }); })}>{busy === "save" ? "Saving…" : "Save draft"}</button>

@@ -5,6 +5,12 @@ export interface Shot {
   height: number;
 }
 
+/** A document people can open, such as a paper. */
+export interface Paper {
+  name: string;
+  src: string;
+}
+
 export interface Clip {
   title: string;
   src: string;

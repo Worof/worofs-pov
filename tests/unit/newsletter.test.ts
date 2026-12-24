@@ -51,6 +51,7 @@ describe("an email", () => {
   it("says what is missing before it goes out", () => {
     expect(issueProblems(issue)).toEqual([]);
     expect(issueProblems({ ...issue, subject: " ", body: "" })).toHaveLength(2);
+    expect(issueProblems({ ...issue, format: "html", body: '<img alt="x" src="images/cup.png"><img src="https://a.example/b.png">' })).toEqual([expect.stringContaining("images/cup.png.")]);
     expect(issueProblems({ ...issue, body: "Hi {{surname}}" })[0]).toContain("{{surname}}");
   });
 });

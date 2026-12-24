@@ -19,7 +19,7 @@ export default async function Home() {
   const [featured, all, settings, photos, brands, issues, hotspots] = await Promise.all([
     projectRepository.featured(), projectRepository.all(), profileRepository.settings(), profileRepository.photos(), profileRepository.brands(), issueRepository.all(), sceneRepository.hotspots(),
   ]);
-  const latest = issues[0];
+  const latest = issues.find((i) => i.number > 0) ?? issues[0];
   const lang = latest?.lang ?? "ar";
   const withShots = all.filter((p) => p.shots[0]);
   return (
