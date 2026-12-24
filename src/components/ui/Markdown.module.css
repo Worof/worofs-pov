@@ -1,0 +1,6 @@
+.quote { background: #101f31; color: #f3f0e9; padding: 30px; font: 400 clamp(1.5rem, 2.8vw, 2rem)/1.6 var(--display); border: 3px solid var(--coral); }
+ol.flow { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.flow li { padding: 6px 16px; border: 2px solid var(--line); border-radius: 4px 12px 5px 11px; line-height: 1.6; background: var(--raise); }
+.flow li:last-child { background: var(--coral); color: #101f31; }
+.image { width: 100%; height: auto; border: 3px solid var(--line); border-radius: 6px; }
+.rule { width: 100%; border: 0; border-top: 2px solid var(--line); margin: 10px 0; }

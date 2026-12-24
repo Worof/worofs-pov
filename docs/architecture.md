@@ -1,0 +1,28 @@
+# Architecture
+
+```
+src/domain        what a project, an issue and a profile are (types only)
+src/cms           what can be edited: field kinds, schemas, safe reading, Markdown
+src/content       the copy of the content that ships with the site
+src/repositories  how pages ask for content (contracts, sources, composition root)
+src/features      studio, scene, projects, character, light, page transition
+src/components    shared layout and small UI pieces
+src/app           routes; they compose features and hold no logic
+```
+
+Dependencies point one way: `app → features → domain`, and `app → repositories → content`.
+
+## SOLID, where it shows
+
+- **Single responsibility.** In the scene, `painting.ts` does coordinates, `motion.ts` draws moving pixels, `viewfinder.ts` decides where the frame and panel go, `NileScene.tsx` handles input.
+- **Open/closed.** A new kind of content is a new entry in `src/cms/schema.ts`. The studio builds its form, list and checks from it.
+- **Liskov substitution.** `BundledSource`, `SupabaseSource` and `WithBackup` are all a `ContentSource`. Pages cannot tell which one answered.
+- **Interface segregation.** Projects, issues, pages, the profile and the scene each have their own small contract.
+- **Dependency inversion.** Pages import contracts through `src/repositories/index.ts`. Moving from files to Supabase changed that file and no page. Studio screens know a `StudioStore`, not Supabase.
+
+## The home scene
+
+One painting, 1672 × 941. Hotspots are stored in the painting’s own pixels and turned into percentages, so they line up at any size.
+A WebGL shader shifts pixels by one to three pixels, guided by `public/scene/motion.png` (red: river, green: scarf, blue: leaves).
+Without WebGL, or with reduced motion, the still painting stays.
+The title and logo are vectors traced from her brush lettering.

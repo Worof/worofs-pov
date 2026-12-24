@@ -1,0 +1,15 @@
+import type { NextConfig } from "next";
+
+const media = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL("/storage/v1/object/public/media/**", process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
+
+const config: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 90], remotePatterns: media ? [media] : [], dangerouslyAllowLocalIP: media?.hostname === "localhost" },
+  headers: async () => [
+    { source: "/(.*)", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }, { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'" }] },
+    { source: "/studio", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+  ],
+};
+
+export default config;

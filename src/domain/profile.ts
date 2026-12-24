@@ -1,0 +1,57 @@
+import type { Brand, Shot } from "./media";
+
+export interface Role {
+  title: string;
+  place: string;
+  when: string;
+  did: string;
+  brand?: Brand;
+}
+
+export interface Education {
+  title: string;
+  place: string;
+  when: string;
+}
+
+export interface Interest {
+  slug: string;
+  title: string;
+  story: string;
+  image?: Shot;
+  linkLabel: string;
+  linkHref: string;
+}
+
+export interface ToolNote {
+  slug: string;
+  title: string;
+  paper: "lined" | "kraft" | "grid" | "sticky" | "news";
+  tools: readonly string[];
+}
+
+export interface Photo {
+  title: string;
+  image: Shot;
+}
+
+/** The lines that belong to the whole site rather than to one page. */
+export interface Settings {
+  name: string;
+  jobTitle: string;
+  email: string;
+  location: string;
+  /** What she is doing at the moment, in one sentence. */
+  now: string;
+  languages: string;
+  tagline: string;
+  linkedin: string;
+  github: string;
+  instagram: string;
+  blog: string;
+  homeIntro: string;
+  ribbon: readonly string[];
+  storyTitle: string;
+  story: string;
+  footerLine: string;
+}

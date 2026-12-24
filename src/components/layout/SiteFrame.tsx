@@ -1,0 +1,22 @@
+import { site } from "@/content/site";
+import { ShutterProvider } from "@/features/transition/shutter";
+import { pageRepository, profileRepository } from "@/repositories";
+import { Footer } from "./Footer";
+import { Header } from "./Header";
+
+/** The header, footer and page transition around every public page. */
+export async function SiteFrame({ children }: { children: React.ReactNode }) {
+  const [s, menu] = await Promise.all([profileRepository.settings(), pageRepository.menu()]);
+  const person = { "@context": "https://schema.org", "@type": "Person", name: s.name, url: site.url, jobTitle: s.jobTitle, sameAs: [s.linkedin, s.github, s.instagram, s.blog].filter(Boolean) };
+  return (
+    <>
+      {/* "<" is escaped so no text from the studio can close the script tag. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+      <a className="skip" href="#main">Skip to content</a>
+      <ShutterProvider header={<Header github={s.github} menu={menu} />}>
+        <main id="main">{children}</main>
+        <Footer settings={s} menu={menu} />
+      </ShutterProvider>
+    </>
+  );
+}

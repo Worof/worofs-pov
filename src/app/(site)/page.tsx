@@ -1,0 +1,86 @@
+import Image from "next/image";
+import type { Metadata } from "next";
+import { BrandMark } from "@/components/ui/BrandMark";
+import { Markdown } from "@/components/ui/Markdown";
+import { Strip } from "@/components/ui/Strip";
+import { site } from "@/content/site";
+import { NileScene } from "@/features/scene/NileScene";
+import { ProjectCard } from "@/features/projects/ProjectCard";
+import { Sections } from "@/features/sections/Sections";
+import { ShutterLink } from "@/features/transition/ShutterLink";
+import { isArabic } from "@/lib/text";
+import { issueRepository, profileRepository, projectRepository, sceneRepository } from "@/repositories";
+import styles from "./home.module.css";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+export default async function Home() {
+  const [featured, all, settings, photos, brands, issues, hotspots] = await Promise.all([
+    projectRepository.featured(), projectRepository.all(), profileRepository.settings(), profileRepository.photos(), profileRepository.brands(), issueRepository.all(), sceneRepository.hotspots(),
+  ]);
+  const latest = issues[0];
+  const lang = latest?.lang ?? "ar";
+  const withShots = all.filter((p) => p.shots[0]);
+  return (
+    <>
+      <NileScene intro={settings.homeIntro} hotspots={hotspots} />
+      <div id="more" />
+      {settings.ribbon.length > 0 && <Strip look="ribbon" seconds={46}>{settings.ribbon.map((w) => <span key={w} lang={isArabic(w) ? "ar" : undefined}>{w}</span>)}</Strip>}
+
+      <section className={`wrap ${styles.story}`}>
+        <h2>{settings.storyTitle}</h2>
+        <div>
+          <Markdown text={settings.story} />
+          <ShutterLink className="btn" href="/about">Read my story</ShutterLink>
+        </div>
+      </section>
+
+      {featured.length > 0 && (
+        <section className="wrap" aria-labelledby="picked">
+          <div className={styles.head}><h2 id="picked">Start with these</h2><ShutterLink href="/work">See all {all.length} projects</ShutterLink></div>
+          <div className={styles.picked}>{featured.slice(0, 5).map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
+        </section>
+      )}
+
+      {brands.length > 0 && (
+        <section className={styles.brands} aria-labelledby="brands">
+          <h2 id="brands" className="wrap">Names I’ve worked with</h2>
+          <Strip look="logos" seconds={40}>{brands.map((b) => (b.href ? <a key={b.slug} href={b.href}><BrandMark brand={b} size="large" /></a> : <BrandMark key={b.slug} brand={b} size="large" />))}</Strip>
+        </section>
+      )}
+
+      {photos.length > 0 && (
+        <section className={styles.film} aria-label="Photos and screens">
+          <Strip look="film" seconds={60} reverse>
+            {photos.slice(0, 10).map(({ title, image }, i) => {
+              const p = withShots[i];
+              const shot = p?.shots[0];
+              return (
+                <span key={image.src} style={{ display: "contents" }}>
+                  <ShutterLink href="/creative#photos" data-tall={image.height > image.width || undefined}><Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="310px" /><span>{title}</span></ShutterLink>
+                  {p && shot && <ShutterLink href={`/work/${p.slug}`} data-tall={shot.height > shot.width || undefined}><Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="310px" /><span>{p.title}</span></ShutterLink>}
+                </span>
+              );
+            })}
+          </Strip>
+        </section>
+      )}
+
+      {latest && (
+        <section className={`wrap ${styles.issue}`}>
+          <div>
+            <h2>{site.name}, the newsletter</h2>
+            <p>{settings.tagline} In Egyptian Arabic, with sources.</p>
+            <ShutterLink className="btn quiet" href="/pov">All issues</ShutterLink>
+          </div>
+          <ShutterLink href={`/pov/${latest.slug}`} className={styles.paper} lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+            {latest.number > 0 && <small>{lang === "ar" ? `العدد ${latest.number.toLocaleString("ar-EG")}` : `Issue ${latest.number}`}</small>}
+            <h3 lang={lang}>{latest.title}</h3>
+            <p>{latest.excerpt}</p>
+          </ShutterLink>
+        </section>
+      )}
+      <Sections page="home" />
+    </>
+  );
+}

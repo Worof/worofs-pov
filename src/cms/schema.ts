@@ -1,0 +1,118 @@
+import type { EntryType, Field } from "./fields";
+
+const title: Field = { name: "title", label: "Title", kind: "text", required: true };
+const links: Field = {
+  name: "links", label: "Links", kind: "items", itemName: "link", help: "The first one becomes the main button.",
+  fields: [{ name: "label", label: "Button text", kind: "text", required: true }, { name: "href", label: "Address", kind: "url", required: true }],
+};
+const button: readonly Field[] = [
+  { name: "linkLabel", label: "Button text", kind: "text", help: "Leave empty for no button." },
+  { name: "linkHref", label: "Button address", kind: "url" },
+];
+
+/** Everything the studio can edit. A new kind of content is a new entry here, not a new screen. */
+export const TYPES: readonly EntryType[] = [
+  {
+    id: "project", name: "Projects", one: "project", about: "The work wall and one page for each project.", addressed: "/work/", addTo: "start",
+    fields: [
+      title,
+      { name: "kind", label: "What it is", kind: "text", required: true, help: "One line, shown under the title." },
+      { name: "year", label: "Year", kind: "text" },
+      { name: "disciplines", label: "Categories", kind: "refs", to: "category", help: "Decides which filters it appears under." },
+      { name: "featured", label: "Show on the home page", kind: "toggle" },
+      { name: "shots", label: "Images", kind: "images", help: "The first one is the cover." },
+      { name: "brands", label: "Brands", kind: "refs", to: "brand", help: "Their logos appear on the project page." },
+      { name: "summary", label: "Summary", kind: "long", required: true },
+      { name: "question", label: "The question it started with", kind: "long" },
+      { name: "did", label: "What I did", kind: "lines", help: "One point per line." },
+      { name: "outcome", label: "Where it got to", kind: "long" },
+      { name: "stack", label: "Made with", kind: "lines", help: "One tool or skill per line." },
+      links,
+    ],
+  },
+  {
+    id: "post", name: "Blog posts", one: "post", about: "The newsletter and blog, in Arabic or English.", addressed: "/pov/", addTo: "start",
+    fields: [
+      title,
+      { name: "titleEn", label: "Title in English", kind: "text", help: "Shown under Arabic posts in the list." },
+      { name: "lang", label: "Language", kind: "select", options: [{ value: "ar", label: "Arabic" }, { value: "en", label: "English" }] },
+      { name: "number", label: "Issue number", kind: "number" },
+      { name: "topic", label: "Topic", kind: "text" },
+      { name: "excerpt", label: "Short introduction", kind: "long", required: true },
+      { name: "image", label: "Cover image", kind: "image" },
+      { name: "body", label: "Text", kind: "markdown", required: true },
+      { name: "question", label: "Closing question", kind: "long" },
+      { name: "sources", label: "Sources", kind: "items", itemName: "source", fields: [{ name: "title", label: "Title", kind: "text", required: true }, { name: "url", label: "Address", kind: "url", required: true }, { name: "note", label: "Note", kind: "text" }] },
+    ],
+  },
+  {
+    id: "page", name: "Pages", one: "page", about: "Titles, introductions and the menu. New pages are built from sections.", addressed: "/",
+    fields: [
+      title,
+      { name: "intro", label: "Introduction", kind: "markdown" },
+      { name: "menuLabel", label: "Name in the menu", kind: "text" },
+      { name: "inMenu", label: "Show in the menu", kind: "toggle" },
+      { name: "description", label: "Description for search engines", kind: "long" },
+    ],
+  },
+  {
+    id: "section", name: "Sections", one: "section", about: "Blocks you can add to any page.",
+    fields: [
+      { name: "page", label: "Page", kind: "ref", to: "page", required: true },
+      { name: "title", label: "Title", kind: "text" },
+      { name: "layout", label: "Layout", kind: "select", options: [{ value: "text", label: "Text" }, { value: "image-left", label: "Image on the left" }, { value: "image-right", label: "Image on the right" }, { value: "gallery", label: "Gallery" }, { value: "quote", label: "Large quote" }] },
+      { name: "body", label: "Text", kind: "markdown" },
+      { name: "images", label: "Images", kind: "images" },
+      ...button,
+    ],
+  },
+  { id: "photo", name: "Photos", one: "photo", about: "Your contact sheet on the Creative page.", addTo: "start", fields: [title, { name: "image", label: "Photo", kind: "image", required: true }] },
+  {
+    id: "role", name: "Experience", one: "role", about: "The timeline on the About page.",
+    fields: [title, { name: "place", label: "Where", kind: "text", required: true }, { name: "when", label: "When", kind: "text" }, { name: "brand", label: "Brand", kind: "ref", to: "brand", help: "Adds the logo." }, { name: "did", label: "What you did", kind: "long" }],
+  },
+  { id: "education", name: "Education", one: "course", about: "Degrees and certificates on the About page.", addTo: "start", fields: [title, { name: "place", label: "Where", kind: "text" }, { name: "when", label: "When", kind: "text" }] },
+  { id: "brand", name: "Brands and logos", one: "brand", about: "The moving logo strip, the timeline and project pages.", fields: [{ ...title, label: "Name" }, { name: "logo", label: "Logo", kind: "image" }, { name: "href", label: "Website", kind: "url" }] },
+  { id: "interest", name: "Life and hobbies", one: "interest", about: "The Life page.", fields: [title, { name: "story", label: "Story", kind: "long", required: true }, { name: "image", label: "Image", kind: "image" }, ...button] },
+  {
+    id: "tool", name: "Tools and skills", one: "paper", about: "The papers on the Tools page.",
+    fields: [title, { name: "paper", label: "Paper", kind: "select", options: [{ value: "lined", label: "Lined" }, { value: "kraft", label: "Kraft" }, { value: "grid", label: "Grid" }, { value: "sticky", label: "Sticky note" }, { value: "news", label: "Newsprint" }] }, { name: "tools", label: "Tools", kind: "lines", help: "One per line." }],
+  },
+  { id: "category", name: "Project categories", one: "category", about: "The filters above the work wall.", fields: [{ ...title, label: "Name" }] },
+  {
+    id: "hotspot", name: "Home scene", one: "object", about: "What each object by the Nile says and opens.", fixed: true,
+    fields: [
+      { name: "label", label: "Name under the viewfinder", kind: "text", required: true },
+      { ...title, label: "Title of the note" },
+      { name: "href", label: "Opens", kind: "url", required: true },
+      { name: "peek", label: "Lines in the note", kind: "items", itemName: "line", fields: [{ name: "title", label: "Text", kind: "text", required: true }, { name: "note", label: "Small text", kind: "text" }, { name: "href", label: "Address", kind: "url", required: true }, { name: "image", label: "Image", kind: "image" }] },
+    ],
+  },
+  {
+    id: "settings", name: "Site details", one: "details", about: "Your name, links, and the words on the home page and footer.", single: true,
+    fields: [
+      { name: "name", label: "Name", kind: "text", required: true },
+      { name: "jobTitle", label: "Job title", kind: "text", help: "Read by search engines." },
+      { name: "email", label: "Email", kind: "text", required: true },
+      { name: "location", label: "Location", kind: "text" },
+      { name: "now", label: "What you’re doing now", kind: "long" },
+      { name: "languages", label: "Languages", kind: "long" },
+      { name: "tagline", label: "Tagline", kind: "text" },
+      { name: "homeIntro", label: "Home page introduction", kind: "long", help: "For screen readers and search engines." },
+      { name: "ribbon", label: "Moving ribbon", kind: "lines", help: "One phrase per line." },
+      { name: "storyTitle", label: "Home story title", kind: "text" },
+      { name: "story", label: "Home story", kind: "markdown" },
+      { name: "footerLine", label: "Footer headline", kind: "text" },
+      { name: "linkedin", label: "LinkedIn", kind: "url" },
+      { name: "github", label: "GitHub", kind: "url" },
+      { name: "instagram", label: "Instagram", kind: "url" },
+      { name: "blog", label: "Blog", kind: "url" },
+    ],
+  },
+];
+
+export function typeOf(id: string): EntryType {
+  const type = TYPES.find((t) => t.id === id);
+  if (!type) throw new Error(`Unknown entry type: ${id}`);
+  return type;
+}
