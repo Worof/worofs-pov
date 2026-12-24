@@ -1,0 +1,16 @@
+/* A small stage: the lead moves in a few held poses, the way sprites did, and two collectibles pop beside it. */
+.actor { position: relative; width: clamp(84px, 15vw, 210px); aspect-ratio: 1; flex: none; color: #101f31; }
+:global([data-light="night"]) .actor { color: #f3f0e9; }
+.actor svg { width: 100%; }
+.lead { position: absolute; inset: 14% 14% 10%; transform-origin: 50% 100%; animation: 1.6s steps(1) infinite; }
+.prop { position: absolute; width: 20%; opacity: 0; animation: pop 3.2s steps(1) infinite; } .prop:nth-of-type(2) { left: 0; top: 14%; } .prop:nth-of-type(3) { right: 0; top: 0; animation-delay: 1.4s; }
+.ground { position: absolute; left: 6%; right: 6%; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, currentColor 0 12px, transparent 12px 18px); }
+@keyframes pop { 0% { opacity: 1; translate: 0 30%; } 8% { translate: 0 0; } 16% { translate: 0 -20%; } 24% { translate: 0 -10%; } 45% { opacity: 0; } }
+
+[data-act="wave"] .lead { animation-name: wave; animation-duration: 1s; } @keyframes wave { 50% { transform: skewY(-5deg) scaleX(0.93); } }
+[data-act="type"] .lead { animation-name: type; animation-duration: 0.7s; } @keyframes type { 25% { translate: 0 3%; } 50% { translate: 0 0; } 75% { translate: 2% 3%; } }
+[data-act="flash"] .lead { animation-name: flash; animation-duration: 2.6s; } @keyframes flash { 0% { scale: 1; filter: none; } 70% { scale: 0.94; } 76% { scale: 1.1; filter: brightness(1.9) contrast(0.8); } 84% { scale: 1; filter: none; } }
+[data-act="sip"] .lead { animation-name: sip; animation-duration: 2.4s; } @keyframes sip { 20% { translate: 0 -7%; } 30% { translate: 0 -10%; rotate: -10deg; } 60% { translate: 0 -5%; rotate: 0deg; } 70% { translate: 0 0; } }
+[data-act="write"] .lead { animation-name: write; animation-duration: 1.6s; } @keyframes write { 0% { translate: -14% 0; } 14% { translate: -6% -5%; } 28% { translate: 2% 0; } 42% { translate: 9% -5%; } 56% { translate: 16% 0; } 78% { translate: 16% -14%; } 90% { translate: 0 -14%; } }
+[data-act="fly"] .lead { animation-name: fly; animation-duration: 2s; } @keyframes fly { 0% { translate: 0 0; } 20% { translate: 0 -8%; rotate: -5deg; } 40% { translate: 0 -14%; rotate: 0deg; } 60% { translate: 0 -14%; rotate: 5deg; } 80% { translate: 0 -8%; rotate: 0deg; } }
+[data-act="float"] .lead { animation-name: float; animation-duration: 2.4s; } @keyframes float { 0% { translate: -8% 0; } 25% { translate: 0 -8%; } 50% { translate: 8% 0; } 75% { translate: 0 -8%; } }

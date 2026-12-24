@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Markdown } from "@/components/ui/Markdown";
+import { PixelIcon } from "@/components/ui/PixelIcon";
 import { Strip } from "@/components/ui/Strip";
 import { site } from "@/content/site";
 import { Subscribe } from "@/features/newsletter/Subscribe";
@@ -9,7 +10,6 @@ import { NileScene } from "@/features/scene/NileScene";
 import { ProjectCard } from "@/features/projects/ProjectCard";
 import { Sections } from "@/features/sections/Sections";
 import { ShutterLink } from "@/features/transition/ShutterLink";
-import { isArabic } from "@/lib/text";
 import { issueRepository, profileRepository, projectRepository, sceneRepository } from "@/repositories";
 import styles from "./home.module.css";
 
@@ -26,10 +26,10 @@ export default async function Home() {
     <>
       <NileScene intro={settings.homeIntro} tagline={settings.tagline} hotspots={hotspots} />
       <div id="more" />
-      {settings.ribbon.length > 0 && <Strip look="ribbon" seconds={46}>{settings.ribbon.map((w) => <span key={w} lang={isArabic(w) ? "ar" : undefined}>{w}</span>)}</Strip>}
 
       <section className={`wrap ${styles.story}`}>
-        <h2>{settings.storyTitle}</h2>
+        <div className={styles.plot} aria-hidden="true"><PixelIcon name="chip" /><i /><i /><i /><PixelIcon name="heart" /></div>
+        <h2 data-fx="wipe">{settings.storyTitle}</h2>
         <div>
           <Markdown text={settings.story} />
           <ShutterLink className="btn" href="/about">Read my story</ShutterLink>
@@ -38,14 +38,14 @@ export default async function Home() {
 
       {featured.length > 0 && (
         <section className="wrap" aria-labelledby="picked">
-          <div className={styles.head}><h2 id="picked">Start with these</h2><ShutterLink href="/work">See all {all.length} projects</ShutterLink></div>
+          <div className={styles.head}><h2 id="picked" data-fx="wipe">Start with these</h2><ShutterLink href="/work">See all {all.length} projects</ShutterLink></div>
           <div className={styles.picked}>{featured.slice(0, 5).map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
         </section>
       )}
 
       {brands.length > 0 && (
         <section className={styles.brands} aria-labelledby="brands">
-          <h2 id="brands" className="wrap">Names I’ve worked with</h2>
+          <div className="wrap"><h2 id="brands" data-fx="wipe">Names I’ve worked with</h2></div>
           <Strip look="logos" seconds={40}>{brands.map((b) => (b.href ? <a key={b.slug} href={b.href}><BrandMark brand={b} size="large" /></a> : <BrandMark key={b.slug} brand={b} size="large" />))}</Strip>
         </section>
       )}
@@ -70,7 +70,7 @@ export default async function Home() {
       {latest && (
         <section className={`wrap ${styles.issue}`}>
           <div>
-            <h2>{site.name}, the newsletter</h2>
+            <h2 data-fx="wipe">{site.name}, the newsletter</h2>
             <p>{settings.tagline} In Egyptian Arabic, with sources.</p>
             <ShutterLink className="btn quiet" href="/pov">All issues</ShutterLink>
           </div>

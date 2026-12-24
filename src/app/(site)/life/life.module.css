@@ -2,6 +2,9 @@
 .row h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); }
 .row:target h2 { text-decoration: underline var(--coral) 6px; text-underline-offset: 0.12em; }
 .row div { display: grid; gap: 12px; font-size: 1.0625rem; } .row a { font-weight: 600; }
-.row img { width: 240px; height: auto; box-shadow: 0 0 0 8px #fffdf8, 0 -12px 0 var(--line), 0 12px 0 var(--line), -12px 0 0 var(--line), 12px 0 0 var(--line); justify-self: end; }
+.row img { width: 240px; height: auto; border: 8px solid #fffdf8; margin: var(--px); box-shadow: var(--frame); justify-self: end; }
+.cup, .row img { transition: none; } .row:hover .cup { animation: bob 0.6s steps(3) infinite; } @keyframes bob { 50% { translate: 0 -10px; } }
 .cup { width: 132px; color: var(--text); justify-self: end; margin-right: 54px; }
-@media (max-width: 860px) { .row { grid-template-columns: 1fr; } .row img, .cup { justify-self: start; } .cup { display: none; } }
+@media (max-width: 860px) { .row > img { justify-self: start; width: min(100%, 300px); } .row { grid-template-columns: 1fr; } .row img, .cup, .row img { transition: none; } .row:hover .cup { animation: bob 0.6s steps(3) infinite; } @keyframes bob { 50% { translate: 0 -10px; } }
+.cup { justify-self: start; } .cup, .row img { transition: none; } .row:hover .cup { animation: bob 0.6s steps(3) infinite; } @keyframes bob { 50% { translate: 0 -10px; } }
+.cup { width: 84px; order: -1; margin: 0; } }

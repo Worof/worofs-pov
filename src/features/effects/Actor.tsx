@@ -1,0 +1,28 @@
+import { PixelIcon, type Sprite } from "@/components/ui/PixelIcon";
+import styles from "./Actor.module.css";
+
+/** Who stands next to each page's title, and what they do there. */
+const CAST = {
+  about: { sprite: "flag", act: "wave", prop: "star" },
+  work: { sprite: "laptop", act: "type", prop: "braces" },
+  creative: { sprite: "camera", act: "flash", prop: "star" },
+  life: { sprite: "coffee", act: "sip", prop: "heart" },
+  tools: { sprite: "pencil", act: "write", prop: "gem" },
+  pov: { sprite: "letter", act: "fly", prop: "heart" },
+  lost: { sprite: "ghost", act: "float", prop: "star" },
+} as const satisfies Record<string, { sprite: Sprite; act: string; prop: Sprite }>;
+
+export type Role = keyof typeof CAST;
+export const isRole = (name: string): name is Role => name in CAST;
+
+export function Actor({ role }: { role: Role }) {
+  const { sprite, act, prop } = CAST[role];
+  return (
+    <div className={styles.actor} data-act={act} aria-hidden="true">
+      <span className={styles.lead}><PixelIcon name={sprite} /></span>
+      <span className={styles.prop}><PixelIcon name={prop} /></span>
+      <span className={styles.prop}><PixelIcon name={prop} /></span>
+      <i className={styles.ground} />
+    </div>
+  );
+}

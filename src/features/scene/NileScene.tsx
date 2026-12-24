@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PixelIcon } from "@/components/ui/PixelIcon";
 import { site } from "@/content/site";
+import { play, setSound } from "@/features/sound/sound";
 import { useShutter } from "@/features/transition/shutter";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
@@ -67,7 +68,9 @@ export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline
     clearTimeout(leave.current);
     setTouring(false);
     setActive(id);
-    setFound((all) => (all.includes(id) ? all : [...all, id]));
+    if (found.includes(id)) return active === id ? undefined : play("open");
+    setFound([...found, id]);
+    play(found.length + 1 === hotspots.length ? "win" : "found");
   };
   const letGo = () => {
     clearTimeout(leave.current);
@@ -123,13 +126,13 @@ export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline
         <h1>{site.name}</h1>
         <p className={styles.tag}>{tagline}</p>
         {/* An inventory of what the visitor has looked at. The objects themselves are the links, so this stays silent. */}
-        <div className={styles.bag} aria-hidden="true">
+        <div className={styles.bag} aria-hidden="true" data-full={found.length === hotspots.length || undefined}>
           {hotspots.filter((h) => AREAS[h.slug]).map((h) => <i key={h.slug} data-found={found.includes(h.slug) || undefined} data-active={(!touring && active === h.slug) || undefined} onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(h.slug)} onPointerLeave={(e) => e.pointerType === "mouse" && letGo()} onClick={() => focusOn(h.slug)}><PixelIcon name={h.slug} /></i>)}
           <b>{found.length === hotspots.length ? "All found!" : `${found.length}/${hotspots.length}`}</b>
         </div>
         <p className="sr">{intro}</p>
       </div>
-      <a className={styles.down} href="#more" aria-label="Press start: see the rest of the page">Press start</a>
+      <a className={styles.down} href="#more" data-sound="none" aria-label="Press start: turn the sound on and see the rest of the page" onClick={() => { setSound(true); play("start"); }}>Press start</a>
 
       <AnimatePresence>
         {frame && active && (

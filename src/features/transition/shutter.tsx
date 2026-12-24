@@ -2,6 +2,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { play } from "@/features/sound/sound";
 import { pixelIris } from "./pixel-iris";
 
 type Point = { x: number; y: number };
@@ -21,6 +22,7 @@ export function ShutterProvider({ header, children }: { header: React.ReactNode;
       const el = canvas.current;
       if (!el || reduced || pending.current || /^(https?:|mailto:)/.test(href) || href.split(/[?#]/)[0] === window.location.pathname) return router.push(href);
       pending.current = true;
+      play("close");
       void pixelIris(el, at ?? { x: innerWidth / 2, y: innerHeight / 2 }, "close", 380).then(() => router.push(href));
       // Never leave a visitor in the dark if the next page fails to arrive.
       window.setTimeout(() => {
@@ -36,6 +38,7 @@ export function ShutterProvider({ header, children }: { header: React.ReactNode;
     const el = canvas.current;
     if (!el || !pending.current) return;
     pending.current = false;
+    play("arrive");
     void pixelIris(el, { x: innerWidth / 2, y: innerHeight * 0.45 }, "open", 480).then(() => { el.width = 0; });
   }, [path]);
 

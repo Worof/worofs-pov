@@ -3,4 +3,5 @@
 .filters button[aria-pressed="true"] { background: var(--coral); color: #101f31; box-shadow: var(--frame), inset 0 5px 0 #0003; }
 .filters button:hover:not([aria-pressed="true"]) { background: var(--sage); color: #101f31; }
 .filters small { font-size: 1.25rem; opacity: 0.8; margin-left: 4px; }
-.grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 56px 34px; }
+.grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: clamp(40px, 5vw, 56px) 34px; }
+@media (max-width: 560px) { .filters { gap: 16px 14px; margin: 20px 4px 40px; } .filters button { font-size: 1.3rem; padding: 5px 11px 9px; min-height: 46px; } .filters small { font-size: 1.1rem; } }

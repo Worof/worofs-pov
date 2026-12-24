@@ -8,7 +8,7 @@ export function ProjectCard({ project, as: H = "h3" }: { project: Project; as?: 
   const ar = isArabic(project.title);
   return (
     <ShutterLink href={`/work/${project.slug}`} className={styles.card}>
-      <Cover project={project} />
+      <div data-fx="load"><Cover project={project} /></div>
       <H lang={ar ? "ar" : undefined}>{project.title}</H>
       <p>{project.kind}</p>
     </ShutterLink>

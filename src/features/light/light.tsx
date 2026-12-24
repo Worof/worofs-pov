@@ -5,8 +5,12 @@ export type Light = "day" | "night";
 const KEY = "pov-light";
 const EVENT = "pov-light-change";
 
-/** Runs before paint, so a returning night visitor never sees a cream flash. */
-export const lightScript = `try{if(localStorage.getItem("${KEY}")==="night")document.documentElement.dataset.light="night"}catch(e){}`;
+/**
+ * Runs before paint, so a returning night visitor never sees a cream flash.
+ * It also allows entrances, and takes that back if the page’s own script hasn’t arrived in time to play them.
+ */
+export const lightScript = `try{if(localStorage.getItem("${KEY}")==="night")document.documentElement.dataset.light="night"}catch(e){}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.motion="";setTimeout(function(){if(!window.povReady)delete document.documentElement.dataset.motion},4000)}`;
 
 const read = (): Light => (document.documentElement.dataset.light === "night" ? "night" : "day");
 const subscribe = (cb: () => void) => {

@@ -50,7 +50,6 @@ export interface Settings {
   instagram: string;
   blog: string;
   homeIntro: string;
-  ribbon: readonly string[];
   storyTitle: string;
   story: string;
   footerLine: string;

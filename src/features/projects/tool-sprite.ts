@@ -1,0 +1,17 @@
+import type { Sprite } from "@/components/ui/sprites";
+
+/** The first match wins, so narrower names come before wider ones. A new tool is a new line. */
+const MATCHES: readonly [RegExp, Sprite][] = [
+  [/multi.?agent|وكلاء/i, "robots"], [/\brag\b|retrieval/i, "book"], [/llm|language model/i, "brain"], [/langgraph/i, "graph"], [/langchain/i, "chain"], [/crew/i, "crew"], [/autogen|chatbot/i, "bots"], [/faiss|vector/i, "finddots"], [/hugging/i, "hug"], [/llama/i, "llama"], [/pytorch|torch/i, "flame"], [/tensorflow/i, "cubes"], [/keras|neural/i, "layers"],
+  [/python/i, "snake"], [/pandas/i, "panda"], [/numpy/i, "grid"], [/scikit|sklearn/i, "scatter"], [/matplotlib|plot/i, "linechart"], [/seaborn/i, "heatmap"], [/cluster/i, "clusters"], [/\brfm|segment/i, "coins"], [/bayes|statist|mix model/i, "bell"],
+  [/typescript/i, "keycap"], [/javascript|react|css|html/i, "braces"], [/next\.?js/i, "next"], [/fastapi|\bapi/i, "bolt"], [/streamlit/i, "wave"], [/gradio/i, "sliders"], [/supabase|sql|database|postgres/i, "database"], [/^c$|c\+\+|arduino|hardware/i, "chip"], [/git/i, "branch"], [/aws|cloud|sagemaker|azure/i, "cloud"],
+  [/gulf|dialect|خليج/i, "dallah"], [/arabic|عرب/i, "ain"], [/english|french|german/i, "latin"], [/storyboard/i, "storyboard"], [/copywrit|كتاب/i, "pencil"], [/script/i, "clapper"], [/ux|ui\b|figma/i, "pointer"], [/voice|brand/i, "megaphone"],
+  [/google ads|\bads\b/i, "tag"], [/analytics/i, "bars"], [/ahrefs|backlink|link/i, "link"], [/semrush/i, "target"], [/frog/i, "frog"], [/surfer/i, "surf"], [/\bseo\b|search/i, "search"], [/meta|business|linkedin/i, "briefcase"], [/wordpress|blog|website/i, "page"], [/mail|newsletter/i, "letter"],
+  [/ai (image|video)|generat|midjourney/i, "wand"], [/canva|design|photoshop|illustrator/i, "palette"], [/photo|lightroom/i, "camera"], [/capcut|edit|premiere/i, "scissors"], [/direction|visual/i, "eye"], [/video|film/i, "clapper"],
+];
+
+/** The picture for a tool. One the list doesn't know gets a collectible instead of a blank. */
+export function toolSprite(tool: string): Sprite {
+  const known = MATCHES.find(([re]) => re.test(tool))?.[1];
+  return known ?? (["gem", "star"] as const)[[...tool].reduce((n, c) => n + c.charCodeAt(0), 0) % 2]!;
+}

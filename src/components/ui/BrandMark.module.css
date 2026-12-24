@@ -1,4 +1,5 @@
 .mark { --h: 60px; display: inline-grid; place-items: center; height: var(--h); min-width: var(--h); background: #fff; color: #101f31; margin: 3px; box-shadow: 0 -3px 0 #101f31, 0 3px 0 #101f31, -3px 0 0 #101f31, 3px 0 0 #101f31; overflow: hidden; vertical-align: middle; }
 .mark[data-size="large"] { --h: clamp(76px, 9vw, 112px); }
 .mark img { height: var(--h); width: auto; max-width: none; object-fit: contain; }
+.mark[data-size="small"] { max-width: 128px; flex: none; } .mark[data-size="small"] img { max-width: 128px; }
 .mark b { padding: 0 18px; font: 400 calc(var(--h) * 0.42)/1 var(--display); white-space: nowrap; }

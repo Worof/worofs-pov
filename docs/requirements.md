@@ -10,7 +10,7 @@
 | R4 | Never alter her face. Only her surroundings, scarf, breath and eyelid move | `motion.ts`, ADR 2 |
 | R5 | Show creative, engineering, data, AI and strategy work, filterable | `/work` |
 | R6 | Tell her background, hobbies, interests and tools | `/about`, `/life`, `/tools` |
-| R7 | Have moving strips, transitions and a day/evening switch | everywhere |
+| R7 | Have moving strips, pixel animations on every page, optional sound, transitions and a day/evening switch | everywhere |
 | R8 | Work with touch, keyboard, screen readers and reduced motion | tests |
 | R9 | Let Worof, and nobody else, add and edit projects, posts, pages, sections and images without code | `/studio`, `studio.md` |
 | R10 | Show a real image for every project, and real logos for the names she worked with | `entries.json`, content tests |

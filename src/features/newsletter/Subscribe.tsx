@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import { useId, useState } from "react";
 import { PixelIcon } from "@/components/ui/PixelIcon";
 import { readEmail } from "@/domain/subscriber";
+import { play } from "@/features/sound/sound";
 import styles from "./Subscribe.module.css";
 
 const WORDS = {
@@ -20,14 +21,18 @@ export function Subscribe({ title, text, lang = "en" }: { title: string; text: s
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
-    if (!readEmail(form.get("email"))) return setState("typo");
+    if (!readEmail(form.get("email"))) {
+      play("wrong");
+      return setState("typo");
+    }
     setState("busy");
     const res = await fetch("/api/subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: form.get("email"), website: form.get("website"), page }) }).catch(() => null);
+    play(res?.ok ? "win" : "wrong");
     setState(res?.ok ? "done" : res?.status === 422 ? "typo" : "failed");
   };
 
   return (
-    <section className={styles.box} id="subscribe" aria-labelledby={`${id}-title`} lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+    <section className={styles.box} data-done={state === "done" || undefined} id="subscribe" aria-labelledby={`${id}-title`} lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
       <PixelIcon name={state === "done" ? "heart" : "letter"} className={styles.icon} />
       <div className={styles.words} role={state === "done" ? "status" : undefined}>
         <h2 id={`${id}-title`} lang={lang}>{state === "done" ? t.done : title}</h2>

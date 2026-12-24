@@ -52,9 +52,56 @@ for (const path of ["/nowhere", "/work/nowhere", "/a/b/c"]) {
   });
 }
 
+/** The page hides what runs off the side, so asking whether it scrolls sideways isn't enough: every element has to be measured. */
+for (const [width, height] of [[320, 568], [375, 667], [844, 390], [820, 1180], [1180, 820], [1920, 1080]] as const) {
+  test(`nothing is cut off or overlapping at ${width} × ${height}`, async ({ browser, isMobile }) => {
+    test.skip(isMobile, "sets its own sizes");
+    const page = await (await browser.newContext({ viewport: { width, height }, hasTouch: width < 1000 })).newPage();
+    for (const path of ["/", "/about", "/work", "/work/gulf-arabic", "/creative", "/life", "/tools", "/pov", "/pov/ai-wont-fix-your-workflow"]) {
+      await page.goto(path);
+      const cut = await page.evaluate(() => {
+        const wide = document.documentElement.clientWidth;
+        return [...document.querySelectorAll("h1, h2, h3, p, li, img, input, button, a.btn, main [aria-hidden] > i, main [aria-hidden] > b")].filter((el) => {
+          const r = el.getBoundingClientRect();
+          // Strips move on purpose, phone screenshots scroll, and the painting is cropped by design.
+          return r.width > 1 && !el.closest('[class*="track"], [data-phones], [class*="world"], [class*="trap"]') && (r.left < -1 || r.right > wide + 1);
+        }).map((el) => `${el.tagName} ${el.textContent?.slice(0, 40)}`);
+      });
+      expect(cut, path).toEqual([]);
+    }
+    await page.goto("/about");
+    const her = (await page.getByRole("img", { name: /Illustration of Worof/ }).boundingBox())!, story = (await page.getByRole("heading", { name: "How I got here" }).boundingBox())!;
+    expect(her.y + her.height <= story.y || her.x + her.width <= story.x).toBe(true);
+    await page.context().close();
+  });
+}
+
+test("sound is off until asked for, and remembered", async ({ page }) => {
+  await page.goto("/");
+  const button = page.getByRole("button", { name: "Sound" });
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("link", { name: /Press start/ }).click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/tools");
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+});
+
+test("everything that enters with an animation ends up visible", async ({ page }) => {
+  for (const path of ["/", "/about", "/tools", "/life", "/work/kwefi"]) {
+    await page.goto(path);
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); } });
+    await expect(page.locator("[data-fx]:not([data-seen])")).toHaveCount(0);
+  }
+});
+
 test("works with reduced motion", async ({ browser }) => {
   const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
   await page.goto("/");
   await page.getByRole("navigation", { name: "Main" }).or(page.getByRole("button", { name: "Menu" })).first().waitFor();
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { name: "How I got here" })).toHaveCSS("opacity", "1");
+  await page.goto("/");
   for (const canvas of await page.locator("main canvas").all()) await expect(canvas).toHaveCSS("opacity", "0");
 });

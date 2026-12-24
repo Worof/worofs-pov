@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
 import { ShutterProvider } from "@/features/transition/shutter";
 import { pageRepository, profileRepository } from "@/repositories";
+import { Effects } from "@/features/effects/Effects";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 
@@ -17,6 +18,7 @@ export async function SiteFrame({ children }: { children: React.ReactNode }) {
         <main id="main">{children}</main>
         <Footer settings={s} menu={menu} />
       </ShutterProvider>
+      <Effects />
     </>
   );
 }

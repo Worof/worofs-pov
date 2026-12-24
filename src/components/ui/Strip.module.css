@@ -3,9 +3,6 @@
 .strip:hover .track, .strip:focus-within .track { animation-play-state: paused; }
 .set { display: flex; flex: none; align-items: center; }
 @keyframes run { to { transform: translateX(-50%); } }
-.ribbon { background: var(--coral); color: #101f31; border-block: 4px solid #101f31; font: 400 clamp(1.9rem, 3.6vw, 3rem)/1 var(--display); }
-.ribbon .set { gap: 0; } .ribbon .set > * { padding: 14px 0 16px 0; margin-right: 1.1em; display: inline-flex; align-items: center; gap: 1.1em; white-space: nowrap; }
-.ribbon .set > *::after { content: ""; width: 0.62em; height: 0.62em; background: #101f31; mask: var(--star); }
 .film { background: #0c1826; padding: 26px 0; position: relative; }
 .film::before, .film::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, #f3f0e9 0 16px, transparent 16px 34px); opacity: 0.85; }
 .film::before { top: 7px; } .film::after { bottom: 7px; }
@@ -16,5 +13,5 @@
 .film a:hover img { scale: 1.06; }
 .film a:focus-visible { outline-offset: -4px; }
 .film span { position: absolute; left: 0; bottom: 0; background: #0c1826; padding: 4px 10px; font: 400 1.3rem/1.1 var(--ui); letter-spacing: 0.02em; }
-.logos .set { gap: 30px; padding: 8px 30px 8px 0; } .logos a { display: block; transition: translate 0.25s var(--ease); } .logos a:hover { translate: 0 -4px; }
+.logos .set { gap: 30px; padding: 8px 30px 8px 0; } .logos a { display: block; transition: translate 0.25s var(--ease); } .logos .set > * { transition: translate 0.15s steps(3); } .logos .set > *:hover { translate: 0 -8px; }
 @media (prefers-reduced-motion: reduce) { .strip { overflow-x: auto; } .set[aria-hidden] { display: none; } }

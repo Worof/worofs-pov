@@ -38,9 +38,10 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { background: var(--ink); overflow-x: clip; scroll-padding-top: 90px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ink); overflow-x: clip; scroll-padding-top: 90px; }
 body { margin: 0; background: var(--page); color: var(--text); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; transition: background-color 0.5s, color 0.5s; }
 main { overflow-x: clip; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; letter-spacing: 0.01em; word-spacing: 0.06em; margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; }
@@ -60,8 +61,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn:hover { translate: 0 -2px; }
 .btn:active { translate: 0 3px; box-shadow: var(--frame-ink), inset 0 5px 0 #0003; }
 .btn.quiet { background: #fffdf8; }
+/* Entrances. Nothing is hidden unless the page can also reveal it: data-motion is set by script and only when motion is welcome. */
+[data-motion] [data-fx]:not([data-seen], [data-fx="load"], [data-fx="checkpoint"]) { opacity: 0; }
+[data-motion] [data-fx="wipe"][data-seen] { animation: wipe 0.5s steps(9); }
+[data-motion] [data-fx="hop"][data-seen] { animation: hop 0.45s steps(5); }
+[data-fx="load"] { position: relative; }
+[data-motion] [data-fx="load"]::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--sage) repeating-linear-gradient(90deg, #101f31 0 22px, transparent 22px 28px) 50% 50% / 60% 14px no-repeat; }
+[data-motion] [data-fx="load"][data-seen]::after { animation: loaded 0.55s steps(8) forwards; }
+@keyframes wipe { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+@keyframes hop { from { translate: 0 44px; opacity: 0; } 60% { translate: 0 -12px; opacity: 1; } }
+@keyframes loaded { to { clip-path: inset(0 0 0 100%); } }
 /* A game menu's cursor: it stands in front of whatever is selected. */
 .cursor::before { content: ""; width: 0.5em; height: 0.8em; flex: none; background: currentColor; mask: var(--cursor); }
+@media (max-width: 560px) { .btn { font-size: 1.4rem; padding-inline: 18px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

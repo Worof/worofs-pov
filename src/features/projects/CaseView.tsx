@@ -1,5 +1,6 @@
 import type { Category, Project } from "@/domain/project";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { Typed } from "@/features/effects/Typed";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import { isArabic } from "@/lib/text";
 import { Cover } from "./Cover";
@@ -20,9 +21,9 @@ export function CaseView({ project: p, categories }: { project: Project; categor
           {p.links.length > 0 && <div className={styles.links}>{p.links.map((l, i) => <a key={l.href} className={`btn ${i ? "quiet" : ""}`} href={l.href} lang={lang(l.label)}>{l.label}</a>)}</div>}
           {p.brands.length > 0 && <div className={styles.brands}>{p.brands.map((b) => <BrandMark key={b.slug} brand={b} />)}</div>}
         </div>
-        <Cover project={p} priority />
+        <div data-fx="load"><Cover project={p} priority /></div>
       </header>
-      {p.question && <blockquote className={styles.question}>{p.question}</blockquote>}
+      {p.question && <blockquote className={styles.question}><Typed text={p.question} /></blockquote>}
       <div className={styles.body}>
         {p.did.length > 0 && <section><h2>What I did</h2><ul>{p.did.map((d) => <li key={d}>{d}</li>)}</ul></section>}
         {p.outcome && <section><h2>Where it got to</h2><p>{p.outcome}</p></section>}

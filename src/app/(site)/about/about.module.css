@@ -1,4 +1,4 @@
-.path { display: grid; grid-template-columns: minmax(200px, 330px) 1fr; gap: clamp(32px, 8vw, 130px); padding-block: 40px 90px; }
+.path { display: grid; grid-template-columns: minmax(180px, 330px) minmax(0, 1fr); gap: clamp(32px, 8vw, 130px); padding-block: 40px 90px; }
 .figure { position: sticky; top: 90px; height: min(82vh, 860px); align-self: start; display: grid; justify-items: center; }
 .figure > div { height: 100%; }
 .path h2, .school h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); margin-bottom: 36px; }
@@ -10,5 +10,15 @@
 .school ul { list-style: none; columns: 2; column-gap: 60px; margin-bottom: 28px; }
 .school li { break-inside: avoid; padding: 12px 0; border-top: 1.5px solid var(--line); } .school li b, .school li span { display: block; } .school li b { font-weight: 600; } .school li span { color: var(--soft); }
 .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-@media (max-width: 760px) { .path { grid-template-columns: 1fr; } .figure { position: static; height: 440px; } .school ul { columns: 1; } }
-.role { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+@media (max-width: 760px) {
+  .path { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 8px 64px; }
+  .figure { position: static; height: auto; } .figure > div { width: 148px; height: auto; }
+  .path li { padding-left: 30px; padding-bottom: 40px; } .role { gap: 12px; }
+  .school ul { columns: 1; }
+}
+/* Checkpoints: the marker lights up and raises its flag once you get there. */
+.flag { position: absolute; left: -11px; top: -26px; width: 30px; height: 30px; color: var(--text); opacity: 0; pointer-events: none; }
+li[data-seen] .flag { opacity: 1; animation: raise 0.5s steps(5); }
+@keyframes raise { from { translate: 0 26px; opacity: 0; } 60% { translate: 0 -8px; } }
+.path li[data-fx]:not([data-seen])::before { background: var(--soft); }
+.role { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; } .role > div { min-width: 0; }

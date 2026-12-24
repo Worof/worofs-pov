@@ -12,7 +12,7 @@
 
 ## What can be edited
 
-Projects, blog posts, pages, sections on any page, photos, experience, education, brands and logos, hobbies, tools, project categories, the notes on the home scene, and the site details (links, ribbon, story, footer).
+Projects, blog posts, pages, sections on any page, photos, experience, education, brands and logos, hobbies, tools, project categories, the notes on the home scene, and the site details (links, story, footer).
 
 - **Draft / Publish / Unpublish.** Drafts are invisible to everyone else, including by direct link.
 - **A new page** is a title plus sections. Add the page, then add sections and choose that page.

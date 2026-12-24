@@ -1,3 +1,4 @@
+import { PixelIcon } from "@/components/ui/PixelIcon";
 import { Wordmark } from "@/components/ui/Wordmark";
 import type { NavItem } from "@/domain/page";
 import type { Settings } from "@/domain/profile";
@@ -14,6 +15,8 @@ export function Footer({ settings: s, menu }: { settings: Settings; menu: readon
       <svg className={styles.wave} viewBox="0 0 1600 60" shapeRendering="crispEdges" preserveAspectRatio="none" aria-hidden="true">
         <path d={WATER} />
       </svg>
+      <span className={styles.boat} aria-hidden="true"><PixelIcon name="boat" /></span>
+      <span className={styles.fish} aria-hidden="true"><PixelIcon name="fish" /></span>
       <div className={`wrap ${styles.in}`}>
         <h2>{s.footerLine}</h2>
         <a className={styles.mail} href={`mailto:${s.email}`}>{s.email}</a>

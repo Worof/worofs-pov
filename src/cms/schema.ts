@@ -99,7 +99,6 @@ export const TYPES: readonly EntryType[] = [
       { name: "languages", label: "Languages", kind: "long" },
       { name: "tagline", label: "Tagline", kind: "text" },
       { name: "homeIntro", label: "Home page introduction", kind: "long", help: "For screen readers and search engines." },
-      { name: "ribbon", label: "Moving ribbon", kind: "lines", help: "One phrase per line." },
       { name: "storyTitle", label: "Home story title", kind: "text" },
       { name: "story", label: "Home story", kind: "markdown" },
       { name: "footerLine", label: "Footer headline", kind: "text" },

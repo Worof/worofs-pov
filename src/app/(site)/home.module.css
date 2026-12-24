@@ -7,7 +7,7 @@
 .picked { display: grid; grid-template-columns: repeat(6, 1fr); gap: 56px 34px; }
 .picked > * { grid-column: span 2; }
 .picked > :nth-child(1) { grid-column: span 4; }
-.picked > :nth-child(1) > div:first-child { aspect-ratio: auto; height: clamp(260px, 31vw, 440px); }
+.picked > :nth-child(1) > div:first-child > div { aspect-ratio: auto; height: clamp(260px, 31vw, 440px); }
 .picked > :nth-child(2) { align-self: end; }
 .film { margin-block: clamp(80px, 11vw, 150px); }
 .issue { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 6vw, 90px); align-items: center; }
@@ -18,6 +18,12 @@
 .paper small { font-size: 0.9375rem; color: #b63a24; font-weight: 600; }
 .paper h3 { font-size: clamp(2rem, 4vw, 3.4rem); margin: 8px 0 14px; }
 @media (max-width: 860px) { .story, .issue { grid-template-columns: 1fr; } .picked { grid-template-columns: 1fr 1fr; } .picked > * { grid-column: span 1; } .picked > :nth-child(1) { grid-column: span 2; } }
-@media (max-width: 560px) { .picked { grid-template-columns: 1fr; gap: 40px; } .picked > * , .picked > :nth-child(1) { grid-column: 1; } }
+@media (max-width: 560px) { .picked > :nth-child(1) > div:first-child > div { height: auto; aspect-ratio: 7 / 5; } .picked { grid-template-columns: 1fr; gap: 40px; } .picked > * , .picked > :nth-child(1) { grid-column: 1; } }
 .brands { margin-top: clamp(80px, 11vw, 150px); } .brands h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); margin-bottom: 30px; }
 .join { margin-top: clamp(72px, 9vw, 130px); }
+/* From a chip to a heart: the story of this section in five sprites. */
+.plot { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; color: var(--text); } .story .plot { display: flex; gap: 14px; max-width: none; }
+.plot svg { width: clamp(56px, 7vw, 88px); } .plot svg:first-child { animation: hum 1s steps(2) infinite; } .plot svg:last-child { animation: beat 1s steps(1) infinite; }
+.plot i { width: 12px; height: 12px; background: var(--coral); animation: pulse 1.5s steps(1) infinite; } .plot i:nth-of-type(2) { animation-delay: 0.3s; } .plot i:nth-of-type(3) { animation-delay: 0.6s; }
+@keyframes hum { 50% { translate: 0 3px; } } @keyframes beat { 60% { scale: 1.16; } 75% { scale: 1; } } @keyframes pulse { 0% { opacity: 1; } 40% { opacity: 0.2; } }
+@media (max-width: 860px) { .story, .issue { grid-template-columns: minmax(0, 1fr); } }

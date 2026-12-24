@@ -1,3 +1,5 @@
-.title { padding-top: clamp(120px, 13vw, 180px); padding-bottom: clamp(32px, 5vw, 64px); }
-.title h1 { font-size: clamp(3rem, 9vw, 8rem); line-height: 0.98; max-width: 11em; }
-.title div { margin-top: 24px; max-width: 38em; font-size: 1.1875rem; display: grid; gap: 14px; }
+.title { display: flex; justify-content: space-between; align-items: center; gap: 24px clamp(24px, 6vw, 90px); padding-top: clamp(104px, 13vw, 180px); padding-bottom: clamp(32px, 5vw, 64px); }
+.words { min-width: 0; }
+.title h1 { font-size: clamp(2.9rem, 9vw, 8rem); line-height: 0.98; max-width: 11em; overflow-wrap: break-word; }
+.text { margin-top: 24px; max-width: 38em; font-size: 1.1875rem; display: grid; gap: 14px; }
+@media (max-width: 700px) { .title { flex-direction: column-reverse; align-items: flex-start; } .text { font-size: 1.125rem; } }
