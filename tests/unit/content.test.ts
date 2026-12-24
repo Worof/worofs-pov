@@ -25,7 +25,7 @@ describe("the content that ships with the site", () => {
     expect(used.length).toBeGreaterThan(40);
     expect(used.filter((src) => !existsSync(`public${src}`))).toEqual([]);
   });
-  it("shows a real image for every project except the one waiting for its logo", () => expect(projects.filter((p) => !p.shots.length).map((p) => p.slug)).toEqual(["muzdan"]));
+  it("shows a real image for every project", () => expect(projects.filter((p) => !p.shots.length).map((p) => p.slug)).toEqual([]));
   it("describes every project image", () => expect(projects.flatMap((p) => p.shots).filter((s) => !s.alt)).toEqual([]));
   it("sends every hotspot to a page that exists", () => {
     const pages = new Set([...menu.map((n) => n.href), ...issues.map((i) => `/pov/${i.slug}`)]);

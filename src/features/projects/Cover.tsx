@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { Project } from "@/domain/project";
 import { crown, seeded } from "@/features/scene/flora";
 import styles from "./Cover.module.css";
-import { covers } from "./covers";
 
 type Kind = "ai" | "engineering" | "data" | "creative" | "strategy";
 const PALETTE: Record<Kind, readonly [string, string, string]> = {
@@ -78,10 +77,9 @@ export function Cover({ project, sizes = "(max-width: 700px) 92vw, 45vw", priori
   if (first) return <div className={styles.cover} style={{ background: bg }}><Image src={first.src} alt="" width={first.width} height={first.height} sizes={sizes} priority={priority} /></div>;
   const logo = project.brands.find((x) => x.logo)?.logo;
   if (logo) return <div className={styles.cover} style={{ background: "#fffdf8" }} data-logo><Image src={logo.src} alt="" width={logo.width} height={logo.height} sizes="300px" /></div>;
-  const own = covers[project.slug];
   return (
-    <div className={styles.cover} style={{ background: own?.bg ?? bg }}>
-      <svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">{own?.art ?? DRAW[kind](seedOf(project.slug), a, b)}</svg>
+    <div className={styles.cover} style={{ background: bg }}>
+      <svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">{DRAW[kind](seedOf(project.slug), a, b)}</svg>
     </div>
   );
 }

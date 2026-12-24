@@ -88,8 +88,8 @@ test("a page, its section, an Arabic post and a logo all reach the site", async 
 
   await page.goto("/studio#brand");
   await page.getByRole("link", { name: "مُزدان" }).click();
-  await page.getByLabel("Upload an image").setInputFiles("public/logos/kwefi.webp");
-  await expect(page.getByLabel("Replace image")).toBeAttached();
+  await page.getByLabel("Replace image").setInputFiles("public/logos/kwefi.webp");
+  await expect(page.getByRole("button", { name: "Save changes" })).toBeEnabled();
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByText("Published. It’s on the site now.")).toBeVisible();
 
