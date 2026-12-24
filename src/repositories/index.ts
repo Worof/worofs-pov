@@ -29,7 +29,12 @@ export const issueRepository: IssueReader = {
 };
 
 export const profileRepository: ProfileReader = {
-  settings: async () => (await library.list<Settings>("settings"))[0] ?? (await fallback.list<Settings>("settings"))[0]!,
+  settings: async () => {
+    const own = (await fallback.list<Settings>("settings"))[0]!;
+    const saved = (await library.list<Settings>("settings"))[0];
+    // Details saved before the newsletter form existed don't have its title yet.
+    return saved ? { ...saved, newsletterTitle: saved.newsletterTitle || own.newsletterTitle, newsletterText: saved.newsletterText || own.newsletterText } : own;
+  },
   roles: async () => {
     const [roles, brands] = await Promise.all([library.list<Omit<Role, "brand"> & { brand: string }>("role"), library.brands()]);
     return roles.map((r) => ({ ...r, brand: brands.get(r.brand) }));

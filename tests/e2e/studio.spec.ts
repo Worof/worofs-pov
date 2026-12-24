@@ -111,9 +111,31 @@ test("a page, its section, an Arabic post and a logo all reach the site", async 
   await expect(first).toContainText("Fahman");
 });
 
+test("a visitor subscribes, and only the studio shows it", async ({ page, isMobile, request }) => {
+  const email = `reader-${isMobile ? "phone" : "desktop"}@example.com`;
+  await page.goto("/pov/market-before-product");
+  await page.getByLabel("إيميلك").fill("reader@");
+  await page.getByRole("button", { name: "اشترك" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "مش مظبوط" })).toBeVisible();
+  await page.getByLabel("إيميلك").fill(email);
+  await page.getByRole("button", { name: "اشترك" }).click();
+  await expect(page.getByRole("heading", { name: "تم الاشتراك!" })).toBeVisible();
+  for (const path of ["/", "/pov"]) { await page.goto(path); await expect(page.getByRole("button", { name: "Subscribe" })).toBeVisible(); }
+  expect((await request.post("/api/subscribe", { data: { email: "bot@example.com", website: "spam" } })).status()).toBe(204);
+  expect((await request.post("/api/subscribe", { data: { email: "nope" } })).status()).toBe(422);
+
+  await signIn(page);
+  await page.getByRole("link", { name: "Subscribers" }).click();
+  await expect(page.getByText(email)).toBeVisible();
+  await expect(page.getByText("bot@example.com")).toHaveCount(0);
+  await page.getByRole("button", { name: `Remove ${email}` }).click();
+  await page.getByRole("button", { name: "Yes, remove" }).click();
+  await expect(page.getByText(email)).toHaveCount(0);
+});
+
 test("the studio fits a phone", async ({ page }) => {
   await signIn(page);
-  for (const at of ["project", "settings", "post/new"]) {
+  for (const at of ["project", "settings", "post/new", "subscribers"]) {
     await page.goto(`/studio#${at}`);
     await expect(page.locator("main h1")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

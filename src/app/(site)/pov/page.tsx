@@ -1,14 +1,15 @@
 import { Intro } from "@/components/ui/Intro";
+import { Subscribe } from "@/features/newsletter/Subscribe";
 import styles from "@/features/pov/pov.module.css";
 import { Sections } from "@/features/sections/Sections";
 import { ShutterLink } from "@/features/transition/ShutterLink";
-import { issueRepository } from "@/repositories";
+import { issueRepository, profileRepository } from "@/repositories";
 import { builtInPage, metadataFor } from "@/repositories/page";
 
 export const generateMetadata = () => metadataFor("pov");
 
 export default async function PovPage() {
-  const [page, issues] = await Promise.all([builtInPage("pov"), issueRepository.all()]);
+  const [page, issues, settings] = await Promise.all([builtInPage("pov"), issueRepository.all(), profileRepository.settings()]);
   return (
     <>
       <Intro page={page} />
@@ -20,6 +21,7 @@ export default async function PovPage() {
           </ShutterLink>
         ))}
       </section>
+      <div className={`wrap ${styles.join}`}><Subscribe title={settings.newsletterTitle} text={settings.newsletterText} /></div>
       <Sections page="pov" />
     </>
   );

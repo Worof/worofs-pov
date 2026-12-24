@@ -4,12 +4,15 @@ import type { Settings } from "@/domain/profile";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import styles from "./Footer.module.css";
 
+/** Ten identical stepped waves, 200 units each: sliding by one hides the seam. */
+const WATER = `M0 60V44${"h40v-10h20v-10h20v-10h40v10h20v10h20v10h40".repeat(10)}V60Z`;
+
 export function Footer({ settings: s, menu }: { settings: Settings; menu: readonly NavItem[] }) {
   const elsewhere = [["LinkedIn", s.linkedin], ["GitHub", s.github], ["Instagram", s.instagram], ["SugarFreeTalks", s.blog]].filter(([, href]) => href);
   return (
     <footer className={styles.footer} id="contact">
-      <svg className={styles.wave} viewBox="0 0 1600 60" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 40Q100 10 200 40T400 40T600 40T800 40T1000 40T1200 40T1400 40T1600 40T1800 40T2000 40V61H0Z" />
+      <svg className={styles.wave} viewBox="0 0 1600 60" shapeRendering="crispEdges" preserveAspectRatio="none" aria-hidden="true">
+        <path d={WATER} />
       </svg>
       <div className={`wrap ${styles.in}`}>
         <h2>{s.footerLine}</h2>

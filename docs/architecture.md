@@ -24,5 +24,6 @@ Dependencies point one way: `app → features → domain`, and `app → reposito
 
 One painting, 1672 × 941. Hotspots are stored in the painting’s own pixels and turned into percentages, so they line up at any size.
 A WebGL shader shifts pixels by one to three pixels, guided by `public/scene/motion.png` (red: river, green: scarf, blue: leaves).
+`features/transition/pixel-iris.ts` draws the page change in square blocks.
 Without WebGL, or with reduced motion, the still painting stays.
-The title and logo are vectors traced from her brush lettering.
+The title is live text. The row of sprites below it is an inventory: each object fills its slot once the visitor has looked at it.

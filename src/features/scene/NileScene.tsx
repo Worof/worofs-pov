@@ -1,7 +1,8 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Lettering } from "@/components/ui/Lettering";
+import { PixelIcon } from "@/components/ui/PixelIcon";
+import { site } from "@/content/site";
 import { useShutter } from "@/features/transition/shutter";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
@@ -15,12 +16,13 @@ import styles from "./NileScene.module.css";
 
 const spring = { type: "spring", stiffness: 260, damping: 28 } as const;
 
-export function NileScene({ intro, hotspots }: { intro: string; hotspots: readonly Hotspot[] }) {
+export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline: string; hotspots: readonly Hotspot[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const spots = useRef(new Map<HotspotId, HTMLElement>());
   const panel = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<HotspotId | null>(null);
   const [touring, setTouring] = useState(true);
+  const [found, setFound] = useState<readonly HotspotId[]>([]);
   const [frame, setFrame] = useState<Box | null>(null);
   const [place, setPlace] = useState<{ left: number; top: number } | null>(null);
   const reduced = useReducedMotion();
@@ -65,6 +67,7 @@ export function NileScene({ intro, hotspots }: { intro: string; hotspots: readon
     clearTimeout(leave.current);
     setTouring(false);
     setActive(id);
+    setFound((all) => (all.includes(id) ? all : [...all, id]));
   };
   const letGo = () => {
     clearTimeout(leave.current);
@@ -105,7 +108,7 @@ export function NileScene({ intro, hotspots }: { intro: string; hotspots: readon
       aria-label="Worof by the Nile, with her things around her"
       onKeyDown={(e) => e.key === "Escape" && setActive(null)}
       onPointerDown={(e) => {
-        if (e.pointerType === "touch" && !(e.target as Element).closest("a, [role=button]")) { setTouring(false); setActive(null); }
+        if (e.pointerType === "touch" && !(e.target as Element).closest("a, i, [role=button]")) { setTouring(false); setActive(null); }
       }}
     >
       <div className={styles.world}>
@@ -113,15 +116,20 @@ export function NileScene({ intro, hotspots }: { intro: string; hotspots: readon
         {hotspots.filter((h) => AREAS[h.slug]).map(spot)}
       </div>
       <svg className={styles.birds} viewBox="0 0 160 60" aria-hidden="true">
-        <path d="M128 10q8-6 15 0q7-6 15 0" /><path d="M64 48q6-5 11 0q6-5 11 0" /><path d="M2 40q4-3 7 0q4-3 7 0" />
+        <path d="M126 14h6v-4h6v4h4v4h4v-4h4v-4h6v4h6" /><path d="M62 48h5v-4h5v4h3v3h3v-3h3v-4h5v4h5" /><path d="M2 40h4v-3h4v3h2v3h2v-3h2v-3h4v3h4" />
       </svg>
 
       <div className={styles.title}>
-        <h1><Lettering piece="title" /></h1>
-        <Lettering piece="tag" className={styles.tag} />
+        <h1>{site.name}</h1>
+        <p className={styles.tag}>{tagline}</p>
+        {/* An inventory of what the visitor has looked at. The objects themselves are the links, so this stays silent. */}
+        <div className={styles.bag} aria-hidden="true">
+          {hotspots.filter((h) => AREAS[h.slug]).map((h) => <i key={h.slug} data-found={found.includes(h.slug) || undefined} data-active={(!touring && active === h.slug) || undefined} onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(h.slug)} onPointerLeave={(e) => e.pointerType === "mouse" && letGo()} onClick={() => focusOn(h.slug)}><PixelIcon name={h.slug} /></i>)}
+          <b>{found.length === hotspots.length ? "All found!" : `${found.length}/${hotspots.length}`}</b>
+        </div>
         <p className="sr">{intro}</p>
       </div>
-      <a className={styles.down} href="#more" aria-label="Scroll to explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" /></svg></a>
+      <a className={styles.down} href="#more" aria-label="Press start: see the rest of the page">Press start</a>
 
       <AnimatePresence>
         {frame && active && (

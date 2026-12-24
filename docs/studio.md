@@ -21,13 +21,20 @@ Projects, blog posts, pages, sections on any page, photos, experience, education
 - **Unsaved work** stays in the browser if the tab closes.
 - **Download a copy** saves everything as `entries.json`. Replace `src/content/entries.json` with it now and then, so the copy inside the site stays recent. Uploaded images stay in Supabase Storage.
 
+## The newsletter list
+
+The sign-up form is on the home page, the blog page and under every post. Its words are in **Site details**.
+Addresses arrive under **Subscribers**, where you can remove one or download the list as a CSV file.
+The site collects addresses; it does not send email. To send an issue, import the file into a mailing tool, which also adds the unsubscribe link the form promises.
+When someone asks to leave, remove them here too.
+
 ## Who can change things
 
 The rules live in the database (`supabase/migrations`), not in the page, so the public key in the site is harmless.
 
 | | Read published | Read drafts | Change anything |
 | --- | --- | --- | --- |
-| Visitor | yes | no | no |
+| Visitor | yes | no | only add their own address to the newsletter |
 | Someone who signs up, even with the owner's address | no account, or no rights | no | no |
 | The owner, added in the dashboard | yes | yes | yes |
 

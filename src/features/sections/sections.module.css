@@ -6,7 +6,7 @@
 .body :is(ul, ol) { padding-inline-start: 1.3em; }
 .body li::marker { color: var(--accent-text); }
 .images { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 36px; }
-.images img { min-width: 0; width: 100%; height: auto; border: 3px solid var(--line); border-radius: 6px; align-self: flex-start; }
+.images img { min-width: 0; width: 100%; height: auto; border: 4px solid var(--line); align-self: flex-start; }
 .section[data-layout="image-left"], .section[data-layout="image-right"] { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 90px); align-items: center; }
 .section[data-layout^="image"] .images { margin: 0; }
 .section[data-layout="image-left"] .images { order: -1; }

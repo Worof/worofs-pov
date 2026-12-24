@@ -1,13 +1,13 @@
 .footer { position: relative; background: #101f31; color: #f3f0e9; margin-top: clamp(90px, 14vw, 180px); overflow: clip; }
 :global([data-light="night"]) .footer { background: #0a1523; }
-.wave { position: absolute; bottom: 100%; left: 0; width: 125%; max-width: none; height: 44px; margin-bottom: -1px; fill: #101f31; animation: wave 9s linear infinite; }
+.wave { position: absolute; bottom: 100%; left: 0; width: 125%; min-width: 1500px; max-width: none; height: 44px; margin-bottom: -1px; fill: #101f31; animation: wave 7s steps(20) infinite; }
 :global([data-light="night"]) .wave { fill: #0a1523; }
 .footer { overflow: visible; overflow-x: clip; }
-@keyframes wave { to { transform: translateX(-20%); } }
+@keyframes wave { to { transform: translateX(-12.5%); } }
 .in { padding-block: clamp(56px, 9vw, 120px) 48px; }
 .in h2 { font-size: clamp(2.4rem, 6.6vw, 5.6rem); max-width: 14em; }
 .mail { display: inline-block; margin: 32px 0 64px; font-size: clamp(1.2rem, 2.6vw, 1.9rem); font-weight: 600; color: #ff765e; overflow-wrap: anywhere; }
 .cols { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 32px; }
-.cols ul { list-style: none; } .cols li a { display: inline-block; padding: 6px 0; text-decoration-color: transparent; } .cols li a:hover { text-decoration-color: var(--coral); }
+.cols ul { list-style: none; } .cols li a { display: inline-block; padding: 6px 0; font: 400 1.45rem/1.2 var(--ui); letter-spacing: 0.02em; text-decoration-color: transparent; } .cols li a:hover { text-decoration-color: var(--coral); }
 .sign { justify-self: end; align-self: end; max-width: 340px; } .sign p { margin-top: 14px; font-size: 0.9375rem; color: #b4bdc6; }
 @media (max-width: 700px) { .cols { grid-template-columns: 1fr 1fr; } .sign { grid-column: 1 / -1; justify-self: start; } }

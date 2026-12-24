@@ -14,6 +14,8 @@
 | R8 | Work with touch, keyboard, screen readers and reduced motion | tests |
 | R9 | Let Worof, and nobody else, add and edit projects, posts, pages, sections and images without code | `/studio`, `studio.md` |
 | R10 | Show a real image for every project, and real logos for the names she worked with | `entries.json`, content tests |
-| R11 | Be free to host, with a custom domain possible | `deployment.md` |
+| R11 | Look like a retro video game in type, frames, controls and transitions, stay easy to read, and leave photos and her character as they are | ADR 4 |
+| R12 | Let visitors subscribe to the newsletter, with a list only Worof can see | `features/newsletter`, Studio → Subscribers |
+| R13 | Be free to host, with a custom domain possible | `deployment.md` |
 
 **Out of scope for now:** a contact form (email link instead), an Arabic version of the interface.

@@ -14,10 +14,18 @@
   --raise: #fffdf8;
   --accent-text: #b63a24;
 
-  --display: var(--font-rakkas), "Readex Pro", serif;
+  --ui: var(--font-control), var(--font-readex), sans-serif;
+  --display: var(--font-pixel), var(--font-readex), sans-serif;
   --body: var(--font-readex), system-ui, sans-serif;
   --gutter: clamp(20px, 5vw, 84px);
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  /* Pixel frames: four hard shadows leave the corners out, the way old game windows were drawn. */
+  --px: 4px;
+  --frame: 0 calc(-1 * var(--px)) 0 var(--line), 0 var(--px) 0 var(--line), calc(-1 * var(--px)) 0 0 var(--line), var(--px) 0 0 var(--line);
+  --frame-ink: 0 calc(-1 * var(--px)) 0 #101f31, 0 var(--px) 0 #101f31, calc(-1 * var(--px)) 0 0 #101f31, var(--px) 0 0 #101f31;
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 9' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat;
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v2h1v1h1v1h2v1h-2v1h-1v1h-1v2h-1v-2h-1v-1h-1v-1h-2v-1h2v-1h1v-1h1z'/%3E%3C/svg%3E") center / contain no-repeat;
   color-scheme: light;
 }
 :root[data-light="night"] {
@@ -33,7 +41,7 @@
 html { background: var(--ink); overflow-x: clip; scroll-padding-top: 90px; }
 body { margin: 0; background: var(--page); color: var(--text); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; transition: background-color 0.5s, color 0.5s; }
 main { overflow-x: clip; }
-h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.04; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; letter-spacing: 0.01em; word-spacing: 0.06em; margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; }
 img, svg { display: block; max-width: 100%; }
@@ -43,14 +51,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
 ::selection { background: var(--coral); color: var(--ink); }
 [lang="ar"] { font-family: var(--body); }
-h1[lang="ar"], h2[lang="ar"], h3[lang="ar"], h1 [lang="ar"], h2 [lang="ar"], h3 [lang="ar"] { font-family: var(--display); line-height: 1.3; }
+:is(h1, h2, h3)[lang="ar"], :is(h1, h2, h3) [lang="ar"] { font-family: var(--display); line-height: 1.25; letter-spacing: 0; }
 .wrap { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; }
 .skip { position: fixed; z-index: 100; top: -80px; left: 16px; background: var(--coral); color: var(--ink); padding: 12px 18px; }
 .skip:focus { top: 16px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; background: var(--coral); color: #101f31; border: 2px solid #101f31; border-radius: 4px 14px 5px 12px; font-weight: 600; text-decoration: none; transition: transform 0.2s var(--ease); }
-.btn:hover { transform: rotate(-1.5deg) scale(1.03); }
-.btn.quiet { background: transparent; color: var(--text); border-color: var(--line); }
+.btn { --line: #101f31; display: inline-flex; align-items: center; min-height: 48px; margin: var(--px); padding: 8px 22px 12px; background: var(--coral); color: #101f31; border: 0; font: 400 1.5rem/1.1 var(--ui); letter-spacing: 0.02em; word-spacing: 0.08em; text-decoration: none; box-shadow: var(--frame-ink), inset 0 -5px 0 #0003, inset 0 4px 0 #fff5; }
+.btn:hover { translate: 0 -2px; }
+.btn:active { translate: 0 3px; box-shadow: var(--frame-ink), inset 0 5px 0 #0003; }
+.btn.quiet { background: #fffdf8; }
+/* A game menu's cursor: it stands in front of whatever is selected. */
+.cursor::before { content: ""; width: 0.5em; height: 0.8em; flex: none; background: currentColor; mask: var(--cursor); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

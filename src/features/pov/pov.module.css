@@ -1,5 +1,5 @@
-.list { display: grid; gap: 34px; }
-.front { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 5vw, 70px); align-items: center; background: #fffdf8; color: #101f31; border: 3px solid #101f31; padding: clamp(24px, 4vw, 52px); text-decoration: none; transition: translate 0.3s var(--ease); }
+.list { display: grid; gap: 48px; }
+.front { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 5vw, 70px); align-items: center; background: #fffdf8; color: #101f31; margin: var(--px); box-shadow: var(--frame-ink), 12px 12px 0 #ff765e; padding: clamp(24px, 4vw, 52px); text-decoration: none; transition: translate 0.12s steps(3); }
 .front:hover { translate: 0 -5px; } .front:hover h2 { color: #b63a24; }
 .no { font: 400 clamp(5rem, 13vw, 11rem)/0.8 var(--display); color: #ff765e; padding-bottom: 0.12em; }
 .front h2 { font-size: clamp(1.9rem, 4.2vw, 3.6rem); margin-bottom: 10px; } .en { margin-top: 10px; color: #4b5866; }
@@ -9,9 +9,11 @@
 .text { max-width: 46rem; font-size: 1.125rem; line-height: 2; display: grid; gap: 18px; }
 .text h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-top: 34px; padding-inline-start: 16px; border-inline-start: 6px solid var(--coral); font-family: var(--display); line-height: 1.35; }
 .text :is(ul, ol):not([class]) { padding-inline-start: 1.4em; display: grid; gap: 8px; } .text li::marker { color: var(--accent-text); }
-.ask { margin-top: 24px; padding: 28px; background: var(--raise); border: 3px solid var(--line); display: grid; gap: 14px; justify-items: start; } .ask h2 { margin: 0; border: 0; padding: 0; }
+.ask { margin-top: 24px; padding: 28px; margin-inline: 4px; background: var(--raise); box-shadow: var(--frame); display: grid; gap: 14px; justify-items: start; } .ask h2 { margin: 0; border: 0; padding: 0; }
 .text .sources { list-style: none; padding: 0; gap: 16px; } .sources a { display: block; text-align: start; line-height: 1.5; font-weight: 600; } .sources span { font-size: 1rem; color: var(--soft); }
 @media (max-width: 600px) { .front { grid-template-columns: 1fr; } }
-.issue .cover { max-width: 60rem; height: auto; border: 3px solid var(--line); margin-bottom: 48px; }
+.issue .cover { max-width: 60rem; height: auto; border: 4px solid var(--line); margin-bottom: 48px; }
 .issue[dir="ltr"] { line-height: 1.7; } .issue[dir="ltr"] .text { line-height: 1.75; }
 .text h3 { font-size: 1.35rem; margin-top: 14px; }
+.join { margin-top: clamp(64px, 8vw, 110px); }
+.issue .end { max-width: 60rem; margin-top: 64px; }

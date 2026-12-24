@@ -2,6 +2,6 @@
 .row h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); }
 .row:target h2 { text-decoration: underline var(--coral) 6px; text-underline-offset: 0.12em; }
 .row div { display: grid; gap: 12px; font-size: 1.0625rem; } .row a { font-weight: 600; }
-.row img { width: 240px; height: auto; border: 8px solid #fffdf8; outline: 2px solid var(--line); rotate: 2.5deg; justify-self: end; transition: rotate 0.4s var(--ease); } .row:nth-child(odd) img { rotate: -2deg; } .row:hover img { rotate: 0deg; }
-.ring { width: 170px; fill: none; stroke: #b98f63; stroke-linecap: round; opacity: 0.7; justify-self: end; } .drop { fill: #b98f63; stroke: none; }
-@media (max-width: 860px) { .row { grid-template-columns: 1fr; } .row img, .ring { justify-self: start; } .ring { display: none; } }
+.row img { width: 240px; height: auto; box-shadow: 0 0 0 8px #fffdf8, 0 -12px 0 var(--line), 0 12px 0 var(--line), -12px 0 0 var(--line), 12px 0 0 var(--line); justify-self: end; }
+.cup { width: 132px; color: var(--text); justify-self: end; margin-right: 54px; }
+@media (max-width: 860px) { .row { grid-template-columns: 1fr; } .row img, .cup { justify-self: start; } .cup { display: none; } }

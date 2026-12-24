@@ -27,5 +27,5 @@ const VIEWS: Record<string, View> = {
 export const canPreview = (type: EntryType) => type.id in VIEWS;
 
 export function Preview({ type, slug, data, rows }: { type: EntryType; slug: string; data: unknown; rows: readonly Row[] }) {
-  return <div onClickCapture={(e) => (e.target as Element).closest("a") && e.preventDefault()}>{VIEWS[type.id]?.({ ...clean(type.fields, data), slug }, rows, slug)}</div>;
+  return <div onClickCapture={(e) => (e.target as Element).closest("a") && e.preventDefault()} onSubmitCapture={(e) => { e.preventDefault(); e.stopPropagation(); }}>{VIEWS[type.id]?.({ ...clean(type.fields, data), slug }, rows, slug)}</div>;
 }

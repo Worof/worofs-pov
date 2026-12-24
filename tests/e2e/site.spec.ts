@@ -56,5 +56,5 @@ test("works with reduced motion", async ({ browser }) => {
   const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
   await page.goto("/");
   await page.getByRole("navigation", { name: "Main" }).or(page.getByRole("button", { name: "Menu" })).first().waitFor();
-  for (const canvas of await page.locator("canvas").all()) await expect(canvas).toHaveCSS("opacity", "0");
+  for (const canvas of await page.locator("main canvas").all()) await expect(canvas).toHaveCSS("opacity", "0");
 });

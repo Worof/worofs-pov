@@ -103,6 +103,8 @@ export const TYPES: readonly EntryType[] = [
       { name: "storyTitle", label: "Home story title", kind: "text" },
       { name: "story", label: "Home story", kind: "markdown" },
       { name: "footerLine", label: "Footer headline", kind: "text" },
+      { name: "newsletterTitle", label: "Newsletter sign-up title", kind: "text" },
+      { name: "newsletterText", label: "Newsletter sign-up text", kind: "long" },
       { name: "linkedin", label: "LinkedIn", kind: "url" },
       { name: "github", label: "GitHub", kind: "url" },
       { name: "instagram", label: "Instagram", kind: "url" },

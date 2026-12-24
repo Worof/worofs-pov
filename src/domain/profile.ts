@@ -54,4 +54,6 @@ export interface Settings {
   storyTitle: string;
   story: string;
   footerLine: string;
+  newsletterTitle: string;
+  newsletterText: string;
 }

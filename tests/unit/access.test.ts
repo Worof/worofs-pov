@@ -54,11 +54,27 @@ describe("who can do what", () => {
     expect(await as("authenticated", OWNER, "select public.am_i_owner() as yes")).toEqual([{ yes: false }]);
     await db.exec("delete from auth.users");
   });
+  it("lets anyone subscribe, and nobody but the owner see who did", async () => {
+    const join = (email: string) => as("anon", null, `insert into public.subscribers(email, page) values ('${email}', '/pov')`);
+    await join("Reader@Example.com ");
+    await join("reader@example.com"); // again: no error, so the form gives nothing away
+    await expect(join("not an email")).rejects.toThrow();
+    for (const sql of ["select * from public.subscribers", "delete from public.subscribers", "update public.subscribers set email = 'x@y.zz'", "insert into public.subscribers(email, created_at) values ('a@b.co', '2000-01-01')"]) await expect(as("anon", null, sql)).rejects.toThrow(/permission denied/);
+    expect(await as("authenticated", OTHER, "select * from public.subscribers")).toEqual([]);
+    expect(await as("authenticated", OTHER, "delete from public.subscribers returning id")).toEqual([]);
+    expect((await db.query("select email from public.subscribers")).rows).toEqual([{ email: "reader@example.com" }]);
+  });
+  it("refuses a flood of sign-ups", async () => {
+    const flood = async () => { for (let i = 0; i < 25; i++) await as("anon", null, `insert into public.subscribers(email) values ('bot${i}@example.com')`); };
+    await expect(flood()).rejects.toThrow(/Too many/);
+  });
   it("lets the owner do everything", async () => {
     await db.exec(`insert into auth.users(id, email, email_confirmed_at) values ('${OWNER}', 'worofyousef@gmail.com', now())`);
     expect(await as("authenticated", OWNER, "select slug from public.entries")).toHaveLength(2);
     expect(await as("authenticated", OWNER, add)).toHaveLength(1);
     expect(await as("authenticated", OWNER, upload)).toHaveLength(1);
     expect(await as("authenticated", OWNER, "delete from public.entries where slug = 'secret' returning slug")).toHaveLength(1);
+    expect(await as("authenticated", OWNER, "select email from public.subscribers where email = 'reader@example.com'")).toHaveLength(1);
+    expect(await as("authenticated", OWNER, "delete from public.subscribers where email = 'reader@example.com' returning id")).toHaveLength(1);
   });
 });

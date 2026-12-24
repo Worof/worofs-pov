@@ -7,6 +7,7 @@ const PASSWORD = "correct horse battery";
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const TOKEN = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub: OWNER.id, role: "authenticated", exp: 4102444800 })}.${b64("signature")}`;
 let rows = [];
+let people = [];
 const files = new Map();
 
 createServer(async (req, res) => {
@@ -43,6 +44,15 @@ createServer(async (req, res) => {
     }
     if (req.method === "PATCH") { rows = rows.map((r) => (r.id === id ? { ...r, ...json() } : r)); return reply(rows.filter((r) => r.id === id)); }
     if (req.method === "DELETE") { const gone = rows.filter((r) => r.id === id); rows = rows.filter((r) => r.id !== id); return reply(gone); }
+  }
+
+  if (url.pathname === "/rest/v1/subscribers") {
+    if (req.method === "POST") { const { email, page } = json(); if (!people.some((p) => p.email === email)) people.unshift({ id: randomUUID(), email, page, created_at: new Date().toISOString() }); return send(201); }
+    if (!owner) return send(401, { code: "42501", message: "permission denied" });
+    if (req.method === "GET") return send(200, people);
+    const id = url.searchParams.get("id")?.replace("eq.", ""), gone = people.filter((p) => p.id === id);
+    people = people.filter((p) => p.id !== id);
+    return send(200, gone);
   }
 
   const file = /^\/storage\/v1\/object\/(?:public\/)?media\/(.+)$/.exec(url.pathname)?.[1];

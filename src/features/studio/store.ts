@@ -1,4 +1,5 @@
 import type { Entry } from "@/cms/fields";
+import type { Subscriber } from "@/domain/subscriber";
 import type { Shot } from "@/domain/media";
 
 export interface Row extends Entry {
@@ -22,6 +23,8 @@ export interface StudioStore {
   move(rows: readonly { id: string; position: number }[]): Promise<void>;
   remove(id: string): Promise<void>;
   upload(file: Blob, name: string): Promise<string>;
+  subscribers(): Promise<Subscriber[]>;
+  removeSubscriber(id: string): Promise<void>;
   /** Asks the public site to show the change now. False means it will follow within a few minutes. */
   publish(): Promise<boolean>;
 }

@@ -4,6 +4,7 @@ import { BrandMark } from "@/components/ui/BrandMark";
 import { Markdown } from "@/components/ui/Markdown";
 import { Strip } from "@/components/ui/Strip";
 import { site } from "@/content/site";
+import { Subscribe } from "@/features/newsletter/Subscribe";
 import { NileScene } from "@/features/scene/NileScene";
 import { ProjectCard } from "@/features/projects/ProjectCard";
 import { Sections } from "@/features/sections/Sections";
@@ -23,7 +24,7 @@ export default async function Home() {
   const withShots = all.filter((p) => p.shots[0]);
   return (
     <>
-      <NileScene intro={settings.homeIntro} hotspots={hotspots} />
+      <NileScene intro={settings.homeIntro} tagline={settings.tagline} hotspots={hotspots} />
       <div id="more" />
       {settings.ribbon.length > 0 && <Strip look="ribbon" seconds={46}>{settings.ribbon.map((w) => <span key={w} lang={isArabic(w) ? "ar" : undefined}>{w}</span>)}</Strip>}
 
@@ -80,6 +81,7 @@ export default async function Home() {
           </ShutterLink>
         </section>
       )}
+      <div className={`wrap ${styles.join}`}><Subscribe title={settings.newsletterTitle} text={settings.newsletterText} /></div>
       <Sections page="home" />
     </>
   );
