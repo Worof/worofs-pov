@@ -1,4 +1,4 @@
-import type { HotspotId } from "./hotspots";
+import type { HotspotId } from "@/domain/hotspot";
 
 export interface Box { left: number; top: number; width: number; height: number }
 

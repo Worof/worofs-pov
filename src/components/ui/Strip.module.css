@@ -16,4 +16,5 @@
 .film a:hover img { scale: 1.06; }
 .film a:focus-visible { outline-offset: -4px; }
 .film span { position: absolute; left: 0; bottom: 0; background: #0c1826; padding: 4px 10px; font-size: 0.875rem; }
+.logos .set { gap: 22px; padding: 6px 22px 6px 0; } .logos a { display: block; transition: translate 0.25s var(--ease); } .logos a:hover { translate: 0 -4px; }
 @media (prefers-reduced-motion: reduce) { .strip { overflow-x: auto; } .set[aria-hidden] { display: none; } }

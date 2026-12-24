@@ -1,10 +1,11 @@
 import Image from "next/image";
-import type { Discipline, Project } from "@/domain/project";
+import type { Project } from "@/domain/project";
 import { crown, seeded } from "@/features/scene/flora";
 import styles from "./Cover.module.css";
 import { covers } from "./covers";
 
-const PALETTE: Record<Discipline, readonly [string, string, string]> = {
+type Kind = "ai" | "engineering" | "data" | "creative" | "strategy";
+const PALETTE: Record<Kind, readonly [string, string, string]> = {
   ai: ["#101f31", "#ff765e", "#f3f0e9"],
   engineering: ["#4c6a91", "#f3f0e9", "#ff765e"],
   data: ["#b9c4a6", "#101f31", "#ff765e"],
@@ -12,8 +13,8 @@ const PALETTE: Record<Discipline, readonly [string, string, string]> = {
   strategy: ["#d9b88a", "#101f31", "#fffdf8"],
 };
 
-/** What each discipline looks like when there is no screenshot. Add a discipline, add a drawing. */
-const DRAW: Record<Discipline, (seed: number, a: string, b: string) => React.ReactNode> = {
+/** What each discipline looks like when there is no screenshot. Categories added later borrow the creative one. */
+const DRAW: Record<Kind, (seed: number, a: string, b: string) => React.ReactNode> = {
   ai: (seed, a, b) => {
     const rnd = seeded(seed);
     const n = Array.from({ length: 9 }, (_, i) => [50 + (i % 3) * 145 + rnd() * 40, 46 + Math.floor(i / 3) * 92 + rnd() * 34] as const);
@@ -50,29 +51,37 @@ const DRAW: Record<Discipline, (seed: number, a: string, b: string) => React.Rea
 
 const seedOf = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
 
+const isKind = (s: string | undefined): s is Kind => !!s && s in PALETTE;
+const ratio = (s: { width: number; height: number }) => s.width / s.height;
+
+/** The real thing first: images, then the brand's logo, and a drawing only when there is neither. */
 export function Cover({ project, sizes = "(max-width: 700px) 92vw, 45vw", priority }: { project: Project; sizes?: string; priority?: boolean }) {
-  const own = covers[project.slug];
-  if (own) {
-    return (
-      <div className={styles.cover} style={{ background: own.bg }}>
-        <svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{own.art}</svg>
-      </div>
-    );
-  }
-  const shot = project.shots[0];
-  const kind = project.disciplines[0] ?? "creative";
+  const kind = project.disciplines.find(isKind) ?? "creative";
   const [bg, a, b] = PALETTE[kind];
-  if (shot && shot.width >= 400) {
-    const tall = shot.height > shot.width;
+  const [first] = project.shots;
+  if (first && ratio(first) < 0.7 && project.shots.slice(0, 3).every((s) => ratio(s) < 0.7)) {
     return (
-      <div className={styles.cover} style={{ background: bg }} data-tall={tall || undefined}>
-        {(tall ? project.shots.slice(0, 3) : [shot]).map((s) => <Image key={s.src} src={s.src} alt="" width={s.width} height={s.height} sizes={tall ? "220px" : sizes} priority={priority} />)}
+      <div className={styles.cover} style={{ background: bg }} data-tall>
+        {project.shots.slice(0, 3).map((s) => <Image key={s.src} src={s.src} alt="" width={s.width} height={s.height} sizes="220px" priority={priority} />)}
       </div>
     );
   }
+  // Square and upright pieces are shown whole, side by side.
+  const upright = project.shots.slice(0, 3).filter((s) => ratio(s) < 1.2);
+  if (first && ratio(first) < 1.2 && upright.length > 1) {
+    return (
+      <div className={styles.cover} style={{ background: bg }} data-row>
+        {upright.map((s) => <Image key={s.src} src={s.src} alt="" width={s.width} height={s.height} sizes="300px" style={{ flex: `${ratio(s)} 1 0` }} priority={priority} />)}
+      </div>
+    );
+  }
+  if (first) return <div className={styles.cover} style={{ background: bg }}><Image src={first.src} alt="" width={first.width} height={first.height} sizes={sizes} priority={priority} /></div>;
+  const logo = project.brands.find((x) => x.logo)?.logo;
+  if (logo) return <div className={styles.cover} style={{ background: "#fffdf8" }} data-logo><Image src={logo.src} alt="" width={logo.width} height={logo.height} sizes="300px" /></div>;
+  const own = covers[project.slug];
   return (
-    <div className={styles.cover} style={{ background: bg }}>
-      <svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">{DRAW[kind](seedOf(project.slug), a, b)}</svg>
+    <div className={styles.cover} style={{ background: own?.bg ?? bg }}>
+      <svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">{own?.art ?? DRAW[kind](seedOf(project.slug), a, b)}</svg>
     </div>
   );
 }

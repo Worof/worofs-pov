@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TOUR, hotspots } from "@/features/scene/hotspots";
+import { AREAS, TOUR } from "@/features/scene/hotspots";
 import { PAINTING, placeOn } from "@/features/scene/painting";
 import { frameFor, nextOnTour, panelFor } from "@/features/scene/viewfinder";
 
@@ -23,7 +23,7 @@ describe("viewfinder", () => {
   });
   it("places things on the painting by its own pixels", () => {
     expect(placeOn({ x: 836, y: 0, w: 1672, h: 941 })).toEqual({ left: "50.000%", top: "0.000%", width: "100.000%", height: "100.000%" });
-    for (const { area } of hotspots) {
+    for (const area of Object.values(AREAS)) {
       expect(area.x + area.w).toBeLessThanOrEqual(PAINTING.width);
       expect(area.y + area.h).toBeLessThanOrEqual(PAINTING.height);
     }
@@ -37,6 +37,6 @@ describe("viewfinder", () => {
     const seen = TOUR.reduce<(string | null)[]>((s) => [...s, nextOnTour(TOUR, (s.at(-1) ?? null) as never)], []);
     expect(new Set(seen).size).toBe(TOUR.length);
     expect(nextOnTour([], null)).toBeNull();
-    expect(TOUR.every((id) => hotspots.some((h) => h.id === id))).toBe(true);
+    expect(TOUR.every((id) => id in AREAS)).toBe(true);
   });
 });

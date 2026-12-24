@@ -13,7 +13,7 @@ export function ShutterLink({ href, onClick, ...rest }: Props) {
       href={href}
       onClick={(e) => {
         onClick?.(e);
-        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        if (!go || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
         const viaPointer = e.clientX || e.clientY;
         go(href, viaPointer ? { x: e.clientX, y: e.clientY } : undefined);

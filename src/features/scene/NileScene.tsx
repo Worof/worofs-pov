@@ -5,7 +5,9 @@ import { Lettering } from "@/components/ui/Lettering";
 import { useShutter } from "@/features/transition/shutter";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-import { TOUR, hotspots, type Hotspot, type HotspotId } from "./hotspots";
+import type { Hotspot, HotspotId } from "@/domain/hotspot";
+import { isArabic } from "@/lib/text";
+import { AREAS, TOUR } from "./hotspots";
 import { Painting } from "./Painting";
 import { placeOn } from "./painting";
 import { frameFor, nextOnTour, panelFor, type Box } from "./viewfinder";
@@ -13,7 +15,7 @@ import styles from "./NileScene.module.css";
 
 const spring = { type: "spring", stiffness: 260, damping: 28 } as const;
 
-export function NileScene({ intro }: { intro: string }) {
+export function NileScene({ intro, hotspots }: { intro: string; hotspots: readonly Hotspot[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const spots = useRef(new Map<HotspotId, HTMLElement>());
   const panel = useRef<HTMLDivElement>(null);
@@ -45,7 +47,7 @@ export function NileScene({ intro }: { intro: string }) {
     return () => removeEventListener("resize", onResize);
   }, [active, measure]);
 
-  const open = !touring && active ? hotspots.find((h) => h.id === active) : undefined;
+  const open = !touring && active ? hotspots.find((h) => h.slug === active) : undefined;
 
   useLayoutEffect(() => {
     if (!open || !frame || !panel.current || !stage.current) return setPlace(null);
@@ -55,7 +57,7 @@ export function NileScene({ intro }: { intro: string }) {
       frame,
       stage: { width: stage.current.clientWidth, height: stage.current.clientHeight },
       panel: { width: panel.current.offsetWidth, height: panel.current.offsetHeight },
-      avoid: her && open.id !== "me" ? { left: her.left - stageBox.left, top: her.top - stageBox.top, width: her.width, height: her.height } : undefined,
+      avoid: her && open.slug !== "me" ? { left: her.left - stageBox.left, top: her.top - stageBox.top, width: her.width, height: her.height } : undefined,
     }));
   }, [open, frame]);
 
@@ -71,25 +73,25 @@ export function NileScene({ intro }: { intro: string }) {
 
   const spot = (h: Hotspot) => (
     <a
-      key={h.id}
+      key={h.slug}
       href={h.href}
       ref={(el) => {
-        if (el) spots.current.set(h.id, el);
-        else spots.current.delete(h.id);
+        if (el) spots.current.set(h.slug, el);
+        else spots.current.delete(h.slug);
       }}
       className={styles.spot}
-      style={placeOn(h.area)}
-      data-active={active === h.id || undefined}
+      style={placeOn(AREAS[h.slug])}
+      data-active={active === h.slug || undefined}
       aria-label={h.label}
-      onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(h.id)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(h.slug)}
       onPointerLeave={(e) => e.pointerType === "mouse" && letGo()}
-      onFocus={(e) => e.currentTarget.matches(":focus-visible") && focusOn(h.id)}
+      onFocus={(e) => e.currentTarget.matches(":focus-visible") && focusOn(h.slug)}
       onClick={(e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        if (!go || e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         // On a touch screen the first tap looks, the second one opens.
         const touch = (e.nativeEvent as PointerEvent).pointerType === "touch";
-        if (touch && (touring || active !== h.id)) return focusOn(h.id);
+        if (touch && (touring || active !== h.slug)) return focusOn(h.slug);
         const b = e.currentTarget.getBoundingClientRect();
         go(h.href, { x: b.left + b.width / 2, y: b.top + b.height / 2 });
       }}
@@ -108,7 +110,7 @@ export function NileScene({ intro }: { intro: string }) {
     >
       <div className={styles.world}>
         <Painting alt="Worof in a sage hijab and black coat, sitting by the Nile with a coffee, her laptop, camera and sketchbook beside her" />
-        {hotspots.map(spot)}
+        {hotspots.filter((h) => AREAS[h.slug]).map(spot)}
       </div>
       <svg className={styles.birds} viewBox="0 0 160 60" aria-hidden="true">
         <path d="M128 10q8-6 15 0q7-6 15 0" /><path d="M64 48q6-5 11 0q6-5 11 0" /><path d="M2 40q4-3 7 0q4-3 7 0" />
@@ -132,7 +134,7 @@ export function NileScene({ intro }: { intro: string }) {
             transition={reduced ? { duration: 0 } : spring}
           >
             <i /><i /><i /><i />
-            {touring && <span>{hotspots.find((h) => h.id === active)?.label}</span>}
+            {touring && <span>{hotspots.find((h) => h.slug === active)?.label}</span>}
           </motion.div>
         )}
       </AnimatePresence>
@@ -140,20 +142,20 @@ export function NileScene({ intro }: { intro: string }) {
       {open && (
         <div
           ref={panel}
-          key={open.id}
+          key={open.slug}
           className={styles.peek}
           style={place ? { "--x": `${place.left}px`, "--y": `${place.top}px` } as React.CSSProperties : { visibility: "hidden" }}
-          onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(open.id)}
+          onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(open.slug)}
           onPointerLeave={(e) => e.pointerType === "mouse" && letGo()}
         >
-          <h2>{open.peekTitle}</h2>
+          <h2>{open.title}</h2>
           <ul>
             {open.peek.map((item) => (
               <li key={item.title} data-image={item.image ? "" : undefined}>
                 <ShutterLink href={item.href}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- 200px originals */}
-                  {item.image && <img src={item.image} alt="" />}
-                  <b lang={item.lang} dir={item.lang === "ar" ? "rtl" : undefined}>{item.title}</b>
+                  {item.image && <img src={item.image.src} alt="" />}
+                  <b lang={isArabic(item.title) ? "ar" : undefined} dir={isArabic(item.title) ? "rtl" : undefined}>{item.title}</b>
                   {item.note && <span>{item.note}</span>}
                 </ShutterLink>
               </li>

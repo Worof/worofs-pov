@@ -4,10 +4,11 @@ import { createContext, useCallback, useContext, useEffect, useRef } from "react
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 type Point = { x: number; y: number };
-const Ctx = createContext<(href: string, at?: Point) => void>(() => {});
+type Go = (href: string, at?: Point) => void;
+const Ctx = createContext<Go | null>(null);
 
-/** Page changes work like a camera iris: it closes on what you clicked and opens on the next page. */
-export function ShutterProvider({ children }: { children: React.ReactNode }) {
+/** Page changes work like a camera iris: it closes on what you clicked and opens on the next page. The header stays in view. */
+export function ShutterProvider({ header, children }: { header: React.ReactNode; children: React.ReactNode }) {
   const router = useRouter();
   const path = usePathname();
   const reduced = useReducedMotion();
@@ -54,8 +55,10 @@ export function ShutterProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={go}>
       <div ref={view}>{children}</div>
+      {header}
     </Ctx.Provider>
   );
 }
 
+/** Null outside the provider, so a link there behaves like any other link instead of doing nothing. */
 export const useShutter = () => useContext(Ctx);

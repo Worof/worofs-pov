@@ -1,7 +1,12 @@
 .cover { aspect-ratio: 7 / 5; overflow: hidden; border: 3px solid var(--line); border-radius: 5px 18px 6px 16px; position: relative; }
 .cover svg { width: 100%; height: 100%; }
-.cover > img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.cover > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .cover[data-tall] { display: flex; justify-content: center; align-items: flex-start; gap: 4%; padding-top: 8%; }
 .cover[data-tall] img { width: 27%; height: auto; border-radius: 10px; border: 3px solid #f3f0e9; transition: translate 0.5s var(--ease); }
 .cover[data-tall] img:nth-child(2) { translate: 0 -9%; }
 a:hover .cover[data-tall] img { translate: 0 -5%; } a:hover .cover[data-tall] img:nth-child(2) { translate: 0 4%; }
+.cover[data-row] { display: flex; align-items: center; gap: 2.5%; padding: 4%; }
+.cover[data-row] img { min-width: 0; width: 0; height: auto; border: 2px solid var(--ink); border-radius: 4px; transition: translate 0.5s var(--ease); }
+a:hover .cover[data-row] img:nth-child(odd) { translate: 0 -4%; } a:hover .cover[data-row] img:nth-child(even) { translate: 0 4%; }
+.cover[data-logo] { display: grid; place-items: center; }
+.cover[data-logo] img { width: 56%; height: 60%; object-fit: contain; object-position: center; }

@@ -1,41 +1,58 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { nav } from "@/content/site";
+import { problems } from "@/cms/clean";
+import type { Entry } from "@/cms/fields";
+import { parseMarkdown } from "@/cms/markdown";
+import { TYPES, typeOf } from "@/cms/schema";
+import entries from "@/content/entries.json";
+import { BUILT_IN } from "@/domain/page";
 import { filterProjects, parseFilter } from "@/features/projects/filter";
-import { hotspots } from "@/features/scene/hotspots";
-import { issueRepository, profileRepository, projectRepository } from "@/repositories";
-import { StaticProjects } from "@/repositories/static-projects";
+import { AREAS } from "@/features/scene/hotspots";
+import { issueRepository, pageRepository, profileRepository, projectRepository, sceneRepository } from "@/repositories";
 
-const projects = await projectRepository.all();
-const issues = await issueRepository.all();
-const profile = await profileRepository.get();
+const all = entries as Entry[];
+const [projects, categories, issues, hotspots, menu] = await Promise.all([projectRepository.all(), projectRepository.categories(), issueRepository.all(), sceneRepository.hotspots(), pageRepository.menu()]);
 
-describe("content", () => {
-  it("has unique project addresses", () => expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length));
+describe("the content that ships with the site", () => {
+  it("is complete by the studio's own rules", () => expect(all.flatMap((e) => problems(typeOf(e.type).fields, e.data).map((p) => `${e.type}/${e.slug}: ${p}`))).toEqual([]));
+  it("has one address per entry", () => expect(new Set(all.map((e) => `${e.type}/${e.slug}`)).size).toBe(all.length));
+  it("uses only fields the studio knows, so nothing is lost on the first save", () => {
+    const strange = all.flatMap((e) => Object.keys(e.data as object).filter((k) => !typeOf(e.type).fields.some((f) => f.name === k)).map((k) => `${e.type}/${e.slug}.${k}`));
+    expect(strange).toEqual([]);
+  });
   it("points only at images that exist", () => {
-    const shots = [...projects.flatMap((p) => p.shots), ...profile.photos, ...profile.interests.flatMap((i) => (i.image ? [i.image] : []))];
-    expect(shots.filter((s) => !existsSync(`public${s.src}`))).toEqual([]);
-    expect(shots.every((s) => s.alt.length > 0)).toBe(true);
+    const used = [...new Set(JSON.stringify(all).match(/\/(work|photos|logos)\/[\w-]+\.\w+/g))];
+    expect(used.length).toBeGreaterThan(40);
+    expect(used.filter((src) => !existsSync(`public${src}`))).toEqual([]);
   });
-  it("uses https for every outside link", () => expect(projects.flatMap((p) => p.links).every((l) => l.href.startsWith("https://"))).toBe(true));
+  it("shows a real image for every project except the one waiting for its logo", () => expect(projects.filter((p) => !p.shots.length).map((p) => p.slug)).toEqual(["muzdan"]));
+  it("describes every project image", () => expect(projects.flatMap((p) => p.shots).filter((s) => !s.alt)).toEqual([]));
   it("sends every hotspot to a page that exists", () => {
-    const pages = new Set<string>([...nav.map((n) => n.href), ...issues.map((i) => `/pov/${i.slug}`)]);
-    const targets = hotspots.flatMap((h) => [h.href, ...h.peek.map((p) => p.href)]).map((h) => h.split(/[?#]/)[0]!);
-    expect(targets.filter((t) => !pages.has(t))).toEqual([]);
+    const pages = new Set([...menu.map((n) => n.href), ...issues.map((i) => `/pov/${i.slug}`)]);
+    expect(hotspots.map((h) => h.slug).sort()).toEqual(Object.keys(AREAS).sort());
+    expect(hotspots.flatMap((h) => [h.href, ...h.peek.map((p) => p.href)]).map((h) => h.split(/[?#]/)[0]!).filter((t) => !pages.has(t))).toEqual([]);
   });
-  it("carries no template placeholders from the newsletter", () => expect(JSON.stringify(issues)).not.toMatch(/YOUR_|\{\{|<a |<span/));
-  it("lists the newest issue first", () => expect(issues[0]!.number).toBeGreaterThan(issues.at(-1)!.number));
+  it("has every built-in page and every type that must exist once", async () => {
+    for (const slug of BUILT_IN) expect(await pageRepository.bySlug(slug)).not.toBeNull();
+    for (const t of TYPES.filter((x) => x.single)) expect(all.filter((e) => e.type === t.id)).toHaveLength(1);
+    expect((await profileRepository.settings()).email).toContain("@");
+  });
+  it("keeps the newsletter readable, without leftover template code", () => {
+    expect(JSON.stringify(issues)).not.toMatch(/YOUR_|\{\{|<\w/);
+    for (const i of issues) expect(parseMarkdown(i.body).length).toBeGreaterThan(20);
+    expect(issues[0]!.number).toBeGreaterThan(issues.at(-1)!.number);
+  });
 });
 
 describe("projects", () => {
-  it("filters by discipline and treats an unknown filter as everything", () => {
+  it("filters by category and treats an unknown filter as everything", () => {
     expect(filterProjects(projects, "data").every((p) => p.disciplines.includes("data"))).toBe(true);
-    expect(parseFilter("nonsense")).toBe("all");
-    expect(filterProjects(projects, parseFilter(null))).toHaveLength(projects.length);
+    expect(parseFilter("nonsense", categories)).toBe("all");
+    expect(filterProjects(projects, parseFilter(null, categories))).toHaveLength(projects.length);
   });
   it("wraps from the last project to the first", async () => {
-    const repo = new StaticProjects(projects);
-    expect((await repo.neighbours(projects.at(-1)!.slug))?.next.slug).toBe(projects[0]!.slug);
-    expect(await repo.neighbours("missing")).toBeNull();
+    expect((await projectRepository.neighbours(projects.at(-1)!.slug))?.next.slug).toBe(projects[0]!.slug);
+    expect(await projectRepository.neighbours("missing")).toBeNull();
   });
+  it("resolves brands to their logos", () => expect(projects.find((p) => p.slug === "kwefi")!.brands[0]!.logo?.src).toBe("/logos/kwefi.webp"));
 });

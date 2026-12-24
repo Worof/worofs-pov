@@ -1,7 +1,7 @@
 # Worof’s POV
 
 The portfolio of Worof Ahmed: marketing, AI, engineering, and everything in between.
-Built with Next.js (App Router), React and TypeScript. Every page is static, so it is fast and free to host.
+Built with Next.js (App Router), React and TypeScript. Pages are static and refresh when something is published. Content lives in Supabase.
 
 ```bash
 npm install
@@ -12,18 +12,13 @@ npm run test:e2e # browser tests, desktop and phone (first run: npx playwright i
 
 ## Change the content
 
-You rarely need to touch a component.
+Sign in at `/studio`. Everything can be edited there, only by Worof, without touching code. [How it works](docs/studio.md).
 
-| I want to… | Edit |
-| --- | --- |
-| Add or edit a project | `src/content/projects.ts` |
-| Change my story, hobbies, tools, links | `src/content/profile.ts` |
-| Add a newsletter issue | `src/content/issues.json` |
-| Change what an object on the home page opens | `src/features/scene/hotspots.ts` |
-| Replace my photos with full-size ones | same file names in `public/photos` (update sizes in `profile.ts`) |
+`npm run dev` uses the copy of the content in `src/content/entries.json`. To work with the live database and the studio locally, copy `.env.example` to `.env.local`.
 
 ## Documents
 
+- [The studio](docs/studio.md)
 - [Requirements](docs/requirements.md)
 - [Architecture and SOLID](docs/architecture.md)
 - [Decisions](docs/adr)

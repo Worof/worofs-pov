@@ -1,25 +1,9 @@
-/** Entities. This layer imports nothing from the rest of the app. */
-export const DISCIPLINES = ["ai", "engineering", "data", "creative", "strategy"] as const;
-export type Discipline = (typeof DISCIPLINES)[number];
+import type { Brand, ExternalLink, Shot } from "./media";
 
-export const DISCIPLINE_LABEL: Record<Discipline, string> = {
-  ai: "AI",
-  engineering: "Engineering",
-  data: "Data science",
-  creative: "Creative",
-  strategy: "Strategy",
-};
-
-export interface Shot {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
-
-export interface ExternalLink {
-  label: string;
-  href: string;
+/** A way of sorting the work: AI, Engineering, Creative… */
+export interface Category {
+  slug: string;
+  title: string;
 }
 
 export interface Project {
@@ -28,7 +12,7 @@ export interface Project {
   /** One line that says what the thing is. */
   kind: string;
   year: string;
-  disciplines: readonly Discipline[];
+  disciplines: readonly string[];
   summary: string;
   question: string;
   did: readonly string[];
@@ -36,5 +20,6 @@ export interface Project {
   stack: readonly string[];
   links: readonly ExternalLink[];
   shots: readonly Shot[];
-  featured?: boolean;
+  brands: readonly Brand[];
+  featured: boolean;
 }

@@ -20,6 +20,18 @@ test("the light switch brings the sunset, and it stays that way", async ({ page,
   await expect(page.locator("html")).toHaveAttribute("data-light", "night");
 });
 
+test("every link in the menu goes where it says", async ({ page, isMobile }) => {
+  await page.goto("/");
+  for (const name of ["About", "Work", "Creative", "Life", "Tools", "Blog", "Home"]) {
+    if (isMobile) await page.getByRole("button", { name: "Menu" }).tap();
+    const link = page.getByRole("navigation", { name: "Main", includeHidden: true }).getByRole("link", { name, exact: true, includeHidden: true });
+    const href = await link.getAttribute("href");
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`:\\d+${href}$`));
+    await expect(link).toHaveAttribute("aria-current", "page");
+  }
+});
+
 for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/about"]) {
   test(`${path} loads without errors or sideways scrolling`, async ({ page }) => {
     const errors: string[] = [];
@@ -29,6 +41,14 @@ for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life"
     await expect(page.locator("h1")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     expect(errors).toEqual([]);
+  });
+}
+
+for (const path of ["/nowhere", "/work/nowhere", "/a/b/c"]) {
+  test(`${path} is missing, politely`, async ({ page }) => {
+    expect((await page.goto(path))?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "Out of frame" })).toBeVisible();
+    await expect(page.locator("footer")).toHaveCount(1);
   });
 }
 

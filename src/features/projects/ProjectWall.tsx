@@ -1,18 +1,18 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { DISCIPLINES, DISCIPLINE_LABEL, type Project } from "@/domain/project";
-import { countBy, filterProjects, parseFilter, type Filter } from "./filter";
+import type { Category, Project } from "@/domain/project";
+import { countBy, filterProjects, parseFilter } from "./filter";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./ProjectWall.module.css";
 
 /** The filter lives in the address, so any view of the wall can be shared. */
-export function ProjectWall({ projects }: { projects: readonly Project[] }) {
+export function ProjectWall({ projects, categories }: { projects: readonly Project[]; categories: readonly Category[] }) {
   const router = useRouter();
   const path = usePathname();
-  const filter = parseFilter(useSearchParams().get("show"));
+  const filter = parseFilter(useSearchParams().get("show"), categories);
   const shown = filterProjects(projects, filter);
-  const options: { id: Filter; label: string }[] = [{ id: "all", label: "Everything" }, ...DISCIPLINES.map((d) => ({ id: d, label: DISCIPLINE_LABEL[d] }))];
+  const options = [{ id: "all", label: "Everything" }, ...categories.filter((c) => countBy(projects, c.slug)).map((c) => ({ id: c.slug, label: c.title }))];
 
   return (
     <>

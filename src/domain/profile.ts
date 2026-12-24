@@ -1,39 +1,57 @@
-import type { ExternalLink, Shot } from "./project";
+import type { Brand, Shot } from "./media";
 
 export interface Role {
   title: string;
   place: string;
   when: string;
   did: string;
+  brand?: Brand;
+}
+
+export interface Education {
+  title: string;
+  place: string;
+  when: string;
 }
 
 export interface Interest {
-  id: string;
+  slug: string;
   title: string;
   story: string;
   image?: Shot;
-  link?: ExternalLink;
+  linkLabel: string;
+  linkHref: string;
 }
 
 export interface ToolNote {
-  id: string;
+  slug: string;
   title: string;
   paper: "lined" | "kraft" | "grid" | "sticky" | "news";
   tools: readonly string[];
 }
 
-export interface Photo extends Shot {
+export interface Photo {
   title: string;
+  image: Shot;
 }
 
-export interface Profile {
+/** The lines that belong to the whole site rather than to one page. */
+export interface Settings {
   name: string;
+  jobTitle: string;
   email: string;
   location: string;
-  links: { linkedin: string; github: string; instagram: string; blog: string };
-  roles: readonly Role[];
-  education: readonly { title: string; place: string; when?: string }[];
-  interests: readonly Interest[];
-  tools: readonly ToolNote[];
-  photos: readonly Photo[];
+  /** What she is doing at the moment, in one sentence. */
+  now: string;
+  languages: string;
+  tagline: string;
+  linkedin: string;
+  github: string;
+  instagram: string;
+  blog: string;
+  homeIntro: string;
+  ribbon: readonly string[];
+  storyTitle: string;
+  story: string;
+  footerLine: string;
 }

@@ -14,9 +14,9 @@ export function ToolDesk({ notes }: { notes: readonly ToolNote[] }) {
     <ul className={styles.desk} ref={desk}>
       {notes.map((n, i) => (
         <motion.li
-          key={n.id} id={n.id} data-paper={n.paper} drag dragConstraints={desk} dragElastic={0.12} dragMomentum={false}
+          key={n.slug} id={n.slug} data-paper={n.paper} drag dragConstraints={desk} dragElastic={0.12} dragMomentum={false}
           initial={{ rotate: TILT[i % TILT.length] }} whileHover={{ rotate: 0 }} whileDrag={{ scale: 1.05, rotate: 0, cursor: "grabbing" }}
-          style={{ zIndex: order.indexOf(n.id) + 1 }} onPointerDown={() => setOrder((o) => [...o.filter((x) => x !== n.id), n.id])}
+          style={{ zIndex: order.indexOf(n.slug) + 1 }} onPointerDown={() => setOrder((o) => [...o.filter((x) => x !== n.slug), n.slug])}
         >
           <h2>{n.title}</h2>
           <ul>{n.tools.map((t) => <li key={t}>{t}</li>)}</ul>

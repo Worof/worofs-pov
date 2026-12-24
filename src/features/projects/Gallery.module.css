@@ -1,4 +1,4 @@
-.gallery { display: grid; gap: 28px; }
-.gallery img { width: 100%; height: auto; border: 3px solid var(--line); border-radius: 6px; }
-.gallery[data-tall] { display: flex; overflow-x: auto; gap: 24px; padding-bottom: 12px; scroll-snap-type: x proximity; }
-.gallery[data-tall] img { width: clamp(210px, 23vw, 290px); flex: none; border-radius: 18px; scroll-snap-align: start; }
+.gallery { display: flex; flex-wrap: wrap; gap: 24px; }
+.gallery img { min-width: 0; height: auto; align-self: flex-start; border: 3px solid var(--line); border-radius: 6px; }
+.gallery[data-phones] { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x proximity; }
+.gallery[data-phones] img { width: clamp(210px, 23vw, 290px); flex: none; border-radius: 18px; scroll-snap-align: start; }
