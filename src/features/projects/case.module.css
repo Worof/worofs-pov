@@ -16,3 +16,10 @@
 .top > *, .body > * { min-width: 0; }
 @media (max-width: 820px) { .top, .body { grid-template-columns: minmax(0, 1fr); } .question { margin-block: 60px; } }
 .brands { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.story { display: grid; gap: clamp(28px, 4vw, 44px); margin-bottom: clamp(56px, 8vw, 100px); }
+.story section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 10px clamp(28px, 5vw, 80px); border-top: 4px solid var(--line); padding-top: 22px; }
+.story h2 { font-size: 2.2rem; } .story div div, .story section > div { display: grid; gap: 14px; max-width: 46rem; font-size: 1.0625rem; } .story :is(ul, ol) { padding-inline-start: 1.4em; display: grid; gap: 10px; } .story li::marker { color: var(--accent-text); }
+@media (max-width: 820px) { .story section { grid-template-columns: minmax(0, 1fr); } }
+.videos { display: flex; flex-wrap: wrap; gap: 28px; margin-bottom: clamp(40px, 6vw, 72px); } .videos figure { margin: 4px; max-width: 100%; }
+.videos video { display: block; height: auto; max-height: 78vh; width: auto; max-width: 100%; background: #101f31; box-shadow: var(--frame-ink); } .videos figcaption { margin-top: 12px; font-weight: 600; max-width: 26em; }
+.body[data-first] { margin-top: clamp(56px, 8vw, 100px); }

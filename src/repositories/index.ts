@@ -7,7 +7,7 @@ import { hrefOf, type Section, type SitePage } from "@/domain/page";
 import { BUILT_IN } from "@/domain/page";
 import type { Hotspot } from "@/domain/hotspot";
 import type { Issue } from "@/domain/issue";
-import type { Education, Interest, Photo, Role, Settings, ToolNote } from "@/domain/profile";
+import type { Certificate, Education, Interest, Photo, Role, Settings, ToolNote } from "@/domain/profile";
 import type { ContentSource, IssueReader, PageReader, ProfileReader, ProjectFinder, ProjectReader, SceneReader } from "./contracts";
 import { Library } from "./library";
 import { Projects } from "./projects";
@@ -40,10 +40,14 @@ export const profileRepository: ProfileReader = {
     return roles.map((r) => ({ ...r, brand: brands.get(r.brand) }));
   },
   education: () => library.list<Education>("education"),
+  certificates: async () => {
+    const [all, brands] = await Promise.all([library.list<Omit<Certificate, "brand"> & { brand: string }>("certificate"), library.brands()]);
+    return all.map((c) => ({ ...c, brand: brands.get(c.brand) }));
+  },
   interests: () => library.list<Interest>("interest"),
   tools: () => library.list<ToolNote>("tool"),
   photos: () => library.list<Photo>("photo"),
-  brands: async () => [...(await library.brands()).values()],
+  brands: async () => [...(await library.brands()).values()].filter((b) => !b.offStrip),
 };
 
 const isBuiltIn = (slug: string) => (BUILT_IN as readonly string[]).includes(slug);

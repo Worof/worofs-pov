@@ -5,6 +5,14 @@ export interface Shot {
   height: number;
 }
 
+export interface Clip {
+  title: string;
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+}
+
 export interface ExternalLink {
   label: string;
   href: string;
@@ -16,4 +24,6 @@ export interface Brand {
   title: string;
   href: string;
   logo?: Shot;
+  /** True for schools and projects, which are not names she worked with. */
+  offStrip?: boolean;
 }

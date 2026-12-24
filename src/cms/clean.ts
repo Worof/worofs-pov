@@ -18,6 +18,12 @@ function image(v: unknown) {
   return src && width > 0 && height > 0 ? { src, alt: text(v.alt), width, height } : undefined;
 }
 
+function clip(v: unknown) {
+  if (!isObject(v)) return undefined;
+  const src = safeUrl(v.src), width = Number(v.width), height = Number(v.height);
+  return src && width > 0 && height > 0 ? { title: text(v.title), src, poster: safeUrl(v.poster), width, height } : undefined;
+}
+
 function value(field: Field, v: unknown): unknown {
   switch (field.kind) {
     case "text": case "long": case "markdown": case "ref": return text(v);
@@ -28,6 +34,7 @@ function value(field: Field, v: unknown): unknown {
     case "select": return field.options.some((o) => o.value === v) ? v : field.options[0]?.value;
     case "image": return image(v);
     case "images": return list(v).map(image).filter(Boolean);
+    case "videos": return list(v).map(clip).filter(Boolean);
     case "items": return list(v).filter(isObject).map((item) => clean(field.fields, item)).filter((item) => field.fields.every((f) => !f.required || !isEmpty(item[f.name])));
   }
 }

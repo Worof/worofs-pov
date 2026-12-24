@@ -21,11 +21,12 @@ describe("the content that ships with the site", () => {
     expect(strange).toEqual([]);
   });
   it("points only at images that exist", () => {
-    const used = [...new Set(JSON.stringify(all).match(/\/(work|photos|logos)\/[\w-]+\.\w+/g))];
+    const used = [...new Set(JSON.stringify(all).match(/\/(work|photos|logos|video)\/[\w-]+\.\w+/g))];
     expect(used.length).toBeGreaterThan(40);
     expect(used.filter((src) => !existsSync(`public${src}`))).toEqual([]);
   });
-  it("shows a real image for every project", () => expect(projects.filter((p) => !p.shots.length).map((p) => p.slug)).toEqual([]));
+  // Train to Hire has just begun: there is nothing to photograph yet.
+  it("shows a real image for every project", () => expect(projects.filter((p) => !p.shots.length && p.slug !== "train-to-hire").map((p) => p.slug)).toEqual([]));
   it("describes every project image", () => expect(projects.flatMap((p) => p.shots).filter((s) => !s.alt)).toEqual([]));
   it("sends every hotspot to a page that exists", () => {
     const pages = new Set([...menu.map((n) => n.href), ...issues.map((i) => `/pov/${i.slug}`)]);

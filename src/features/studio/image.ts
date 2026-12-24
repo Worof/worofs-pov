@@ -24,4 +24,4 @@ export async function prepareImage(file: File): Promise<{ blob: Blob; width: num
   }
 }
 
-export const imageName = (type: string) => `${new Date().getFullYear()}/${crypto.randomUUID()}.${type.split("/")[1]}`;
+export const imageName = (type: string) => `${new Date().getFullYear()}/${crypto.randomUUID()}.${type === "video/quicktime" ? "mov" : type.split("/")[1]}`;

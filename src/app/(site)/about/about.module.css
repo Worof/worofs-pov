@@ -22,3 +22,4 @@ li[data-seen] .flag { opacity: 1; animation: raise 0.5s steps(5); }
 @keyframes raise { from { translate: 0 26px; opacity: 0; } 60% { translate: 0 -8px; } }
 .path li[data-fx]:not([data-seen])::before { background: var(--soft); }
 .role { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; } .role > div { min-width: 0; }
+.school { padding-top: clamp(56px, 7vw, 90px); }

@@ -1,6 +1,7 @@
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Intro } from "@/components/ui/Intro";
 import { PixelIcon } from "@/components/ui/PixelIcon";
+import { Certificates } from "@/features/certificates/Certificates";
 import { LivingWorof } from "@/features/character/LivingWorof";
 import { Sections } from "@/features/sections/Sections";
 import { ShutterLink } from "@/features/transition/ShutterLink";
@@ -11,7 +12,7 @@ import styles from "./about.module.css";
 export const generateMetadata = () => metadataFor("about");
 
 export default async function AboutPage() {
-  const [page, settings, roles, education] = await Promise.all([builtInPage("about"), profileRepository.settings(), profileRepository.roles(), profileRepository.education()]);
+  const [page, settings, roles, education, certificates] = await Promise.all([builtInPage("about"), profileRepository.settings(), profileRepository.roles(), profileRepository.education(), profileRepository.certificates()]);
   return (
     <>
       <Intro page={page}>{settings.now && <p>{settings.now}</p>}</Intro>
@@ -31,6 +32,7 @@ export default async function AboutPage() {
           </ol>
         </div>
       </section>
+      <Certificates all={certificates} />
       <section className={`wrap ${styles.school}`}>
         <h2 data-fx="wipe">Still learning</h2>
         <ul>{education.map((e) => <li key={e.title + e.place}><b>{e.title}</b><span>{[e.place, e.when].filter(Boolean).join(", ")}</span></li>)}</ul>

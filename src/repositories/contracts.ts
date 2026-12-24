@@ -1,9 +1,10 @@
 import type { Entry } from "@/cms/fields";
 import type { Hotspot } from "@/domain/hotspot";
 import type { Issue } from "@/domain/issue";
+import type { PublicNewsletter } from "@/domain/newsletter";
 import type { Brand } from "@/domain/media";
 import type { NavItem, Section, SitePage } from "@/domain/page";
-import type { Education, Interest, Photo, Role, Settings, ToolNote } from "@/domain/profile";
+import type { Certificate, Education, Interest, Photo, Role, Settings, ToolNote } from "@/domain/profile";
 import type { Category, Project } from "@/domain/project";
 
 /** Where published entries come from: the database, the copy inside the site, or anything added later. */
@@ -29,10 +30,16 @@ export interface IssueReader {
   bySlug(slug: string): Promise<Issue | null>;
 }
 
+export interface NewsletterReader {
+  all(): Promise<readonly PublicNewsletter[]>;
+  bySlug(slug: string): Promise<PublicNewsletter | null>;
+}
+
 export interface ProfileReader {
   settings(): Promise<Settings>;
   roles(): Promise<readonly Role[]>;
   education(): Promise<readonly Education[]>;
+  certificates(): Promise<readonly Certificate[]>;
   interests(): Promise<readonly Interest[]>;
   tools(): Promise<readonly ToolNote[]>;
   photos(): Promise<readonly Photo[]>;

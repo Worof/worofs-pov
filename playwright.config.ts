@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /** `npm run test:e2e` builds and runs the site against a stand-in database, so tests never touch the real one. */
-const fake = { NEXT_PUBLIC_SUPABASE_URL: "http://localhost:54399", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "test" };
+const fake = { NEXT_PUBLIC_SUPABASE_URL: "http://localhost:54399", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "test", BREVO_API_KEY: "test-key", BREVO_API_URL: "http://localhost:54399/brevo", NEXT_PUBLIC_SITE_URL: "http://localhost:3456" };
 
 export default defineConfig({
   testDir: "tests/e2e",

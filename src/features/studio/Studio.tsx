@@ -9,10 +9,11 @@ import { hrefOf } from "@/domain/page";
 import { Door } from "./Door";
 import { EntryForm } from "./EntryForm";
 import type { Tools } from "./fields";
+import { NewsletterDesk } from "./newsletter/NewsletterDesk";
+import { prepareVideo } from "./video";
 import { imageName, prepareImage } from "./image";
 import { moved } from "./order";
 import { StudioError, type Access, type Row, type StudioStore } from "./store";
-import { Subscribers } from "./Subscribers";
 import styles from "./studio.module.css";
 import { supabaseStore } from "./supabase-store";
 
@@ -59,7 +60,7 @@ export function Studio({ bundled }: { bundled: readonly Entry[] }) {
 
 function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row[]; setRows(update: (rows: readonly Row[] | null) => readonly Row[]): void }) {
   const [typeId, editing] = useHash().split("/");
-  const people = typeId === "subscribers";
+  const mail = typeId === "newsletter";
   const type = TYPES.find((t) => t.id === typeId) ?? TYPES[0]!;
   const mine = useMemo(() => rows.filter((r) => r.type === type.id).sort((a, b) => a.position - b.position || a.slug.localeCompare(b.slug)), [rows, type.id]);
   const row = type.single ? mine[0] : mine.find((r) => r.id === editing);
@@ -70,6 +71,11 @@ function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row
   const tools = useMemo<Tools>(() => ({
     options: (id) => rows.filter((r) => r.type === id).sort((a, b) => a.position - b.position).map((r) => ({ value: r.slug, label: (id === "page" && String((r.data as Data).menuLabel || "")) || nameOf(r) })),
     upload: async (file) => { const { blob, width, height } = await prepareImage(file); return { src: await store.upload(blob, imageName(blob.type)), width, height }; },
+    uploadVideo: async (file) => {
+      const { poster, width, height } = await prepareVideo(file);
+      const src = await store.upload(file, imageName(file.type));
+      return { title: "", src, poster: poster ? await store.upload(poster, imageName(poster.type)) : "", width, height };
+    },
   }), [rows, store]);
 
   useEffect(() => { scrollTo(0, 0); }, [typeId, editing]);
@@ -108,7 +114,7 @@ function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row
     <div className={styles.desk}>
       <nav className={styles.side} aria-label="Studio">
         <a href="#project" className={styles.home}>Studio</a>
-        <ul>{TYPES.map((t) => <li key={t.id}><a href={`#${t.id}`} aria-current={!people && t.id === type.id ? "page" : undefined}>{t.name}{!t.single && <small>{rows.filter((r) => r.type === t.id).length}</small>}</a></li>)}<li><a href="#subscribers" aria-current={people ? "page" : undefined}>Subscribers</a></li></ul>
+        <ul><li><a href="#newsletter" aria-current={mail ? "page" : undefined}>Newsletter</a></li>{TYPES.map((t) => <li key={t.id}><a href={`#${t.id}`} aria-current={!mail && t.id === type.id ? "page" : undefined}>{t.name}{!t.single && <small>{rows.filter((r) => r.type === t.id).length}</small>}</a></li>)}</ul>
         <div className={styles.foot}>
           <a href="/" target="_blank" rel="noreferrer">See the site</a>
           <button type="button" onClick={download}>Download a copy</button>
@@ -117,7 +123,7 @@ function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row
       </nav>
       <main ref={main} className={styles.main}>
         {note && <p role={note.bad ? "alert" : "status"} className={note.bad ? styles.errors : styles.toast}>{note.text}</p>}
-        {people ? <Subscribers store={store} /> : editing || type.single ? (
+        {mail ? <NewsletterDesk store={store} rows={rows} tools={tools} at={editing ?? ""} say={setNote} /> : editing || type.single ? (
           row || editing === "new" ? (
             <>
               {!type.single && <p className={styles.back}><a href={`#${type.id}`}>All {type.name.toLowerCase()}</a>{row?.status === "published" && type.addressed && <a href={type.id === "page" ? hrefOf(row.slug) : type.addressed + row.slug} target="_blank" rel="noreferrer">See it on the site</a>}</p>}

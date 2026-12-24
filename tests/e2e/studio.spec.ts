@@ -125,17 +125,82 @@ test("a visitor subscribes, and only the studio shows it", async ({ page, isMobi
   expect((await request.post("/api/subscribe", { data: { email: "nope" } })).status()).toBe(422);
 
   await signIn(page);
-  await page.getByRole("link", { name: "Subscribers" }).click();
+  await page.getByRole("link", { name: "Newsletter", exact: true }).click();
+  await page.getByRole("link", { name: /^Contacts/ }).click();
   await expect(page.getByText(email)).toBeVisible();
   await expect(page.getByText("bot@example.com")).toHaveCount(0);
-  await page.getByRole("button", { name: `Remove ${email}` }).click();
-  await page.getByRole("button", { name: "Yes, remove" }).click();
-  await expect(page.getByText(email)).toHaveCount(0);
+  await page.getByRole("button", { name: `Edit ${email}` }).click();
+  await page.getByRole("button", { name: "Delete for good" }).click();
+  await expect(page.getByText(`${email} is deleted.`)).toBeVisible();
+  await expect(page.getByRole("button", { name: `Edit ${email}` })).toHaveCount(0);
+});
+
+test("the newsletter: import, write, test, send, read, click, leave", async ({ page, isMobile, request }) => {
+  test.skip(isMobile, "the desktop run covers the whole flow");
+  test.slow();
+  const outbox = async () => (await (await request.get("http://localhost:54399/brevo/outbox")).json()) as { to: { email: string }[]; subject: string; htmlContent: string; headers: Record<string, string> }[];
+  expect((await request.post("/api/newsletter", { data: { action: "state" } })).status()).toBe(401);
+  await signIn(page);
+
+  await page.goto("/studio#newsletter/contacts");
+  await page.getByRole("button", { name: "Add or import" }).click();
+  await page.getByLabel("Choose a CSV file").setInputFiles({ name: "brevo.csv", mimeType: "text/csv", buffer: Buffer.from("EMAIL;FIRSTNAME;EMAIL_BLACKLISTED\nmona@example.com;Mona;false\nahmed@example.com;;false\nbounce@example.com;;false\nleft@example.com;;true\nbroken;;false\n") });
+  await expect(page.getByText("3 new")).toBeVisible();
+  await expect(page.getByText(/1 without a readable address/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Add 4 contacts" })).toBeDisabled();
+  await page.getByLabel("These people agreed to get my newsletter").check();
+  await page.getByRole("button", { name: "Add 4 contacts" }).click();
+  await expect(page.getByText("4 contacts added.")).toBeVisible();
+  await expect(page.getByText("left@example.com")).toHaveCount(0); // only under Unsubscribed
+  const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /^Export/ }).click()]);
+  expect(file.suggestedFilename()).toBe("contacts.csv");
+
+  await page.goto("/studio#newsletter/new");
+  await page.getByLabel(/^Subject/).fill("Hello {{name|friend}}");
+  await page.getByLabel("Preview line").fill("One idea");
+  await page.getByLabel("Language").selectOption("en");
+  await page.getByLabel(/^Text/).fill("Read [this](https://a.example/page).");
+  await page.getByRole("button", { name: "Preview" }).click();
+  await expect(page.frameLocator("iframe").getByRole("heading", { name: "Hello friend" })).toBeVisible();
+  await page.getByRole("button", { name: "Back to editing" }).click();
+  await page.getByRole("button", { name: "Send me a test" }).click();
+  await expect(page.getByText("A test is on its way to worofyousef@gmail.com.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Send…" }).click();
+  await page.getByRole("button", { name: /^Send to 3 people/ }).click();
+  await expect(page.getByText("Everyone has it now.")).toBeVisible();
+  await expect(page.getByText("1 failed", { exact: true })).toBeVisible();
+  const sent = await outbox();
+  expect(sent.map((m) => [m.to[0]!.email, m.subject])).toEqual(expect.arrayContaining([["mona@example.com", "Hello Mona"], ["ahmed@example.com", "Hello friend"]]));
+  expect(sent.some((m) => m.to[0]!.email === "left@example.com")).toBe(false);
+
+  // What the reader does.
+  const mona = sent.find((m) => m.to[0]!.email === "mona@example.com")!;
+  const url = (re: RegExp) => re.exec(mona.htmlContent)![1]!.replace(/&amp;/g, "&");
+  expect((await request.get(url(/src="([^"]+open[^"]+)"/))).headers()["content-type"]).toBe("image/gif");
+  const click = await request.get(url(/href="([^"]+click[^"]+)"/), { maxRedirects: 0 });
+  expect(click.headers().location).toBe("https://a.example/page");
+  expect((await request.get("/api/mail/click/00000000-0000-4000-8000-000000000000/1", { maxRedirects: 0 })).headers().location).toContain("/newsletter");
+  const reader = await page.context().browser()!.newPage();
+  await reader.goto("/newsletter");
+  await reader.getByRole("link", { name: /Hello friend/ }).click();
+  await expect(reader.frameLocator("iframe").getByText("Read this.")).toBeVisible();
+  await reader.goto(url(/href="([^"]+unsubscribe[^"]+)"/));
+  await reader.getByRole("button", { name: "Unsubscribe" }).click();
+  await expect(reader.getByRole("heading", { name: "You’re off the list" })).toBeVisible();
+
+  await page.reload();
+  const people = page.getByRole("listitem").filter({ hasText: "mona@example.com" });
+  await expect(people).toContainText("Unsubscribed");
+  await expect(page.getByText("a.example/page")).toBeVisible();
+  await page.goto("/studio#newsletter/contacts");
+  await expect(page.getByRole("button", { name: "Edit ahmed@example.com" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Edit mona@example.com" })).toHaveCount(0);
 });
 
 test("the studio fits a phone", async ({ page }) => {
   await signIn(page);
-  for (const at of ["project", "settings", "post/new", "subscribers"]) {
+  for (const at of ["project", "settings", "post/new", "certificate/new", "newsletter", "newsletter/contacts", "newsletter/new"]) {
     await page.goto(`/studio#${at}`);
     await expect(page.locator("main h1")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

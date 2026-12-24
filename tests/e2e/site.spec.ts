@@ -22,7 +22,7 @@ test("the light switch brings the sunset, and it stays that way", async ({ page,
 
 test("every link in the menu goes where it says", async ({ page, isMobile }) => {
   await page.goto("/");
-  for (const name of ["About", "Work", "Creative", "Life", "Tools", "Blog", "Home"]) {
+  for (const name of ["About", "Work", "Creative", "Life", "Tools", "Blog", "Newsletter", "Home"]) {
     if (isMobile) await page.getByRole("button", { name: "Menu" }).tap();
     const link = page.getByRole("navigation", { name: "Main", includeHidden: true }).getByRole("link", { name, exact: true, includeHidden: true });
     const href = await link.getAttribute("href");
@@ -32,7 +32,7 @@ test("every link in the menu goes where it says", async ({ page, isMobile }) => 
   }
 });
 
-for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/about"]) {
+for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/newsletter", "/unsubscribe", "/work/kwefi", "/work/apexstallion", "/about"]) {
   test(`${path} loads without errors or sideways scrolling`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -57,7 +57,7 @@ for (const [width, height] of [[320, 568], [375, 667], [844, 390], [820, 1180], 
   test(`nothing is cut off or overlapping at ${width} × ${height}`, async ({ browser, isMobile }) => {
     test.skip(isMobile, "sets its own sizes");
     const page = await (await browser.newContext({ viewport: { width, height }, hasTouch: width < 1000 })).newPage();
-    for (const path of ["/", "/about", "/work", "/work/gulf-arabic", "/creative", "/life", "/tools", "/pov", "/pov/ai-wont-fix-your-workflow"]) {
+    for (const path of ["/", "/about", "/work", "/work/gulf-arabic", "/creative", "/life", "/tools", "/pov", "/pov/ai-wont-fix-your-workflow", "/newsletter", "/unsubscribe", "/work/kwefi", "/work/apexstallion"]) {
       await page.goto(path);
       const cut = await page.evaluate(() => {
         const wide = document.documentElement.clientWidth;

@@ -1,0 +1,13 @@
+.box { padding-block: clamp(56px, 7vw, 90px) 0; scroll-margin-top: 80px; }
+.box header { margin-bottom: 26px; } .box h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); margin-bottom: 10px; } .box header p { color: var(--soft); }
+.filters { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 4px 30px; }
+.filters button { min-height: 44px; padding: 4px 16px 8px; border: 0; background: var(--raise); font: 400 1.4rem/1.1 var(--ui); box-shadow: var(--frame); }
+.filters button[aria-pressed="true"] { background: #ff765e; color: #101f31; }
+.box ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 24px; margin: 4px; }
+.box li { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 18px; align-items: center; padding: 18px; background: var(--raise); box-shadow: var(--frame); animation: got 0.35s steps(4); }
+.box li h3 { font: 600 1.0625rem/1.4 var(--body); letter-spacing: 0; word-spacing: 0; } .box li p { color: var(--soft); font-size: 0.9375rem; margin-top: 3px; } .box li a { color: var(--text); font-weight: 600; }
+.badge { position: relative; width: 68px; height: 68px; display: grid; place-items: center; background: #b9c4a6; color: #101f31; overflow: hidden; }
+.box li[data-topic="ai"] .badge { background: #ffe0d8; } .box li[data-topic="marketing"] .badge { background: #ffd35c; } .box li[data-topic="creative"] .badge { background: #d9b88a; }
+.badge svg { width: 44px; } .badge:has(img) { background: #fff !important; } .badge img { width: 100%; height: 100%; object-fit: contain; }
+.badge::after { content: ""; position: absolute; inset: -20% auto -20% -60%; width: 16px; background: #fff9; rotate: 20deg; } .box li:hover .badge::after { animation: shine 0.5s steps(7); }
+@keyframes shine { to { left: 130%; } } @keyframes got { from { translate: 0 14px; opacity: 0; } }

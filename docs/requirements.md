@@ -15,7 +15,9 @@
 | R9 | Let Worof, and nobody else, add and edit projects, posts, pages, sections and images without code | `/studio`, `studio.md` |
 | R10 | Show a real image for every project, and real logos for the names she worked with | `entries.json`, content tests |
 | R11 | Look like a retro video game in type, frames, controls and transitions, stay easy to read, and leave photos and her character as they are | ADR 4 |
-| R12 | Let visitors subscribe to the newsletter, with a list only Worof can see | `features/newsletter`, Studio → Subscribers |
+| R12 | Let visitors subscribe to the newsletter, with a list only Worof can see | `features/newsletter` |
+| R12a | Let her write, test and send issues, import and export contacts, and see openings, clicks and unsubscribes | Studio → Newsletter |
+| R12b | List her certifications as badges she can edit | `/about`, Studio → Certifications |
 | R13 | Be free to host, with a custom domain possible | `deployment.md` |
 
 **Out of scope for now:** a contact form (email link instead), an Arabic version of the interface.

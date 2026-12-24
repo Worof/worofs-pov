@@ -12,7 +12,7 @@
 
 ## What can be edited
 
-Projects, blog posts, pages, sections on any page, photos, experience, education, brands and logos, hobbies, tools, project categories, the notes on the home scene, and the site details (links, story, footer).
+The newsletter, projects, blog posts, pages, sections on any page, photos, videos, experience, education, certifications, brands and logos, hobbies, tools, project categories, the notes on the home scene, and the site details (links, story, footer).
 
 - **Draft / Publish / Unpublish.** Drafts are invisible to everyone else, including by direct link.
 - **A new page** is a title plus sections. Add the page, then add sections and choose that page.
@@ -21,12 +21,20 @@ Projects, blog posts, pages, sections on any page, photos, experience, education
 - **Unsaved work** stays in the browser if the tab closes.
 - **Download a copy** saves everything as `entries.json`. Replace `src/content/entries.json` with it now and then, so the copy inside the site stays recent. Uploaded images stay in Supabase Storage.
 
-## The newsletter list
+## The newsletter
 
-The sign-up form is on the home page, the blog page and under every post. Its words are in **Site details**.
-Addresses arrive under **Subscribers**, where you can remove one or download the list as a CSV file.
-The site collects addresses; it does not send email. To send an issue, import the file into a mailing tool, which also adds the unsubscribe link the form promises.
-When someone asks to leave, remove them here too.
+**Studio → Newsletter** has two parts, Issues and Contacts.
+
+**Set up once.** Create an API key in Brevo (Settings → SMTP & API → API Keys), add it in Vercel as the environment variable `BREVO_API_KEY`, and redeploy. In Brevo, keep IP blocking off for API keys (Settings → Security → Authorized IPs), because Vercel's address changes. The key lives only in Vercel: never in the code, the database or the studio.
+
+- **Contacts.** Sign-ups arrive by themselves. Add or import others from a CSV file or a pasted list (Brevo exports work as they are), search, rename, export. Someone who unsubscribed is never brought back by an import, only by signing up again.
+- **Write.** Here, in the site's own email design; from a blog post; or paste a complete HTML email. `{{name|friend}}` becomes the reader's name. Preview it, then send yourself a test.
+- **Send.** Everyone subscribed gets their own email. Keep the page open while it sends. If it stops (a closed tab, Brevo's daily limit), open the issue and press Continue: nobody gets it twice.
+- **Results.** Opened, clicked (link by link), unsubscribed, failed, and views on the site. Openings are an estimate, because some mail apps open everything and others block images.
+- **Past issues** appear on `/newsletter` unless you switch that off.
+
+Every email has an unsubscribe link that works at once and keeps working if the issue is deleted.
+A free Brevo account allows 300 emails a day and shows a brevosend.com address for a gmail.com sender. A domain of your own, verified in Brevo, fixes that and helps with spam filters.
 
 ## Who can change things
 
@@ -34,7 +42,7 @@ The rules live in the database (`supabase/migrations`), not in the page, so the 
 
 | | Read published | Read drafts | Change anything |
 | --- | --- | --- | --- |
-| Visitor | yes | no | only add their own address to the newsletter |
+| Visitor | yes | no | only add their own address to the newsletter, or leave with the link in an email |
 | Someone who signs up, even with the owner's address | no account, or no rights | no | no |
 | The owner, added in the dashboard | yes | yes | yes |
 

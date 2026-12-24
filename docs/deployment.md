@@ -5,7 +5,8 @@
 3. In Settings → Domains, choose the free address, for example `worofspov.vercel.app`.
 4. In Settings → Environment Variables, set `NEXT_PUBLIC_SITE_URL` to the final address and redeploy.
 
-5. Open the studio for the first time: [studio.md](studio.md).
+5. To send the newsletter, add `BREVO_API_KEY` (a secret) in the same place and redeploy. See [studio.md](studio.md).
+6. Open the studio for the first time: [studio.md](studio.md).
 
 Every push to `main` updates the site. Every pull request gets its own preview link.
 

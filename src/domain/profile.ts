@@ -14,6 +14,17 @@ export interface Education {
   when: string;
 }
 
+export interface Certificate {
+  slug: string;
+  title: string;
+  issuer: string;
+  when: string;
+  topic: "ai" | "data" | "marketing" | "creative";
+  brand?: Brand;
+  image?: Shot;
+  href: string;
+}
+
 export interface Interest {
   slug: string;
   title: string;

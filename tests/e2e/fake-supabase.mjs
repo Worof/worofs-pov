@@ -8,6 +8,12 @@ const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const TOKEN = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub: OWNER.id, role: "authenticated", exp: 4102444800 })}.${b64("signature")}`;
 let rows = [];
 let people = [];
+let issues = [];
+const mail = [];
+const outbox = [];
+const person = (p) => ({ id: randomUUID(), token: randomUUID(), name: "", status: "active", page: "", unsubscribed_at: null, created_at: new Date().toISOString(), ...p });
+/** Long lists are asked for a page at a time. */
+const page = (req, list) => { const at = Number(new URL(req.url, "http://x").searchParams.get("offset") ?? 0); return list.slice(at, at + Number(new URL(req.url, "http://x").searchParams.get("limit") ?? 1e9)); };
 const files = new Map();
 
 createServer(async (req, res) => {
@@ -47,13 +53,61 @@ createServer(async (req, res) => {
   }
 
   if (url.pathname === "/rest/v1/subscribers") {
-    if (req.method === "POST") { const { email, page } = json(); if (!people.some((p) => p.email === email)) people.unshift({ id: randomUUID(), email, page, created_at: new Date().toISOString() }); return send(201); }
-    if (!owner) return send(401, { code: "42501", message: "permission denied" });
-    if (req.method === "GET") return send(200, people);
-    const id = url.searchParams.get("id")?.replace("eq.", ""), gone = people.filter((p) => p.id === id);
+    if (!owner) { const { email, page } = json(); if (req.method !== "POST") return send(401, { code: "42501", message: "permission denied" }); if (!people.some((p) => p.email === email)) people.unshift(person({ email, page })); return send(201); }
+    const id = url.searchParams.get("id")?.replace("eq.", "");
+    if (req.method === "GET") return send(200, page(req, people));
+    if (req.method === "POST") { const added = json().filter((n) => !people.some((p) => p.email === n.email)).map(person); people.unshift(...added); return send(201, added); }
+    if (req.method === "PATCH") { people = people.map((p) => (p.id === id ? { ...p, ...json() } : p)); return send(200, people.filter((p) => p.id === id)); }
+    const gone = people.filter((p) => p.id === id);
     people = people.filter((p) => p.id !== id);
     return send(200, gone);
   }
+
+  // The newsletter: the same calls as supabase/migrations/20261224060000_newsletter_sending.sql, without its rules.
+  if (url.pathname === "/rest/v1/newsletters") {
+    const id = url.searchParams.get("id")?.replace("eq.", ""), slug = url.searchParams.get("slug")?.replace("eq.", "");
+    const single = req.headers.accept?.includes("pgrst.object"), reply = (list) => send(200, single ? list[0] : list);
+    if (req.method === "GET") return reply(page(req, issues.filter((i) => (owner || (i.status !== "draft" && i.on_site)) && (!id || i.id === id) && (!slug || i.slug === slug))));
+    if (!owner) return send(401, { code: "42501", message: "permission denied" });
+    if (req.method === "POST") { const added = { id: randomUUID(), status: "draft", links: [], web_views: 0, sent_at: null, updated_at: new Date().toISOString(), ...json() }; issues.unshift(added); return reply([added]); }
+    if (req.method === "PATCH") { issues = issues.map((i) => (i.id === id ? { ...i, ...json() } : i)); return reply(issues.filter((i) => i.id === id)); }
+    const gone = issues.filter((i) => i.id === id);
+    issues = issues.filter((i) => i.id !== id);
+    return reply(gone);
+  }
+  if (url.pathname === "/rest/v1/deliveries") return owner ? send(200, page(req, mail.filter((d) => d.newsletter_id === url.searchParams.get("newsletter_id")?.replace("eq.", "")))) : send(401, {});
+  if (url.pathname === "/rest/v1/contact_results") return owner ? send(200, page(req, people.map((p) => { const d = mail.filter((x) => x.email === p.email && x.status === "sent"); return { subscriber_id: p.id, sent: d.length, opened: d.filter((x) => x.opened_at).length, clicked: d.filter((x) => x.clicked.length).length }; }).filter((x) => x.sent))) : send(401, {});
+  if (url.pathname === "/rest/v1/newsletter_results") return owner ? send(200, page(req, issues.map((i) => { const d = mail.filter((x) => x.newsletter_id === i.id), n = (f) => d.filter(f).length; return { newsletter_id: i.id, people: d.length, sent: n((x) => x.status === "sent"), waiting: n((x) => /queued|sending/.test(x.status)), failed: n((x) => x.status === "failed"), opened: n((x) => x.opened_at), clicked: n((x) => x.clicked.length), unsubscribed: n((x) => x.unsubscribed_at) }; }).filter((x) => x.people))) : send(401, {});
+  const call = /^\/rest\/v1\/rpc\/newsletter_(\w+)$/.exec(url.pathname)?.[1];
+  if (call) {
+    const a = json(), issue = issues.find((i) => i.id === a.issue), now = new Date().toISOString();
+    if (["start", "claim", "report", "retry"].includes(call) && !owner) return send(401, { code: "42501", message: "permission denied" });
+    if (call === "start") {
+      mail.push(...people.filter((p) => p.status === "active").map((p) => ({ id: randomUUID(), newsletter_id: issue.id, email: p.email, status: "queued", error: "", opened_at: null, opens: 0, clicked: [], unsubscribed_at: null })));
+      Object.assign(issue, { status: "sending", sent_at: now, links: a.targets });
+      return send(200, 1);
+    }
+    if (call === "claim") { const next = mail.filter((d) => d.newsletter_id === issue.id && d.status === "queued").slice(0, a.how_many); next.forEach((d) => { d.status = "sending"; }); return send(200, next.map((d) => { const p = people.find((x) => x.email === d.email); return { id: d.id, email: d.email, name: p?.name ?? "", token: p?.token ?? d.id }; })); }
+    if (call === "report") { for (const r of a.results) Object.assign(mail.find((d) => d.id === r.id), { status: r.status, error: r.error ?? "" }); const left = mail.filter((d) => d.newsletter_id === issue.id && /queued|sending/.test(d.status)).length; if (!left) issue.status = "sent"; return send(200, left); }
+    if (call === "retry") { mail.forEach((d) => { if (d.newsletter_id === issue.id && d.status === "failed") d.status = "queued"; }); issue.status = "sending"; return send(200, 1); }
+    const d = mail.find((x) => x.id === a.delivery);
+    if (call === "opened") { if (d) { d.opened_at ??= now; d.opens++; } return send(204); }
+    if (call === "clicked") { const to = issues.find((i) => i.id === d?.newsletter_id)?.links[a.link - 1] ?? null; if (to) { d.opened_at ??= now; d.opens ||= 1; if (!d.clicked.includes(a.link)) d.clicked.push(a.link); } return send(200, to); }
+    if (call === "unsubscribe") { const p = people.find((x) => x.token === a.reader); if (p) { p.status = "unsubscribed"; p.unsubscribed_at = now; if (d) d.unsubscribed_at = now; } return send(200, !!p); }
+    if (call === "viewed") { const i = issues.find((x) => x.slug === a.issue); if (i) i.web_views++; return send(204); }
+  }
+
+  // Brevo, the service that delivers the emails. /brevo/outbox shows a test what was sent.
+  if (url.pathname === "/brevo/account") return send(200, { plan: [{ type: "free", creditsType: "sendLimit", credits: 300 }] });
+  if (url.pathname === "/brevo/senders") return send(200, { senders: [{ email: "worofyousef@gmail.com", active: true }] });
+  if (url.pathname === "/brevo/smtp/email") {
+    if (req.headers["api-key"] !== "test-key") return send(401, { message: "Key not found", code: "unauthorized" });
+    const m = json();
+    if (m.to[0].email.startsWith("bounce")) return send(400, { code: "invalid_parameter", message: "email is not valid in to" });
+    outbox.push(m);
+    return send(201, { messageId: "<1@test>" });
+  }
+  if (url.pathname === "/brevo/outbox") return send(200, outbox);
 
   const file = /^\/storage\/v1\/object\/(?:public\/)?media\/(.+)$/.exec(url.pathname)?.[1];
   if (file && req.method === "POST") {

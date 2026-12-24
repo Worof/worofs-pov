@@ -2,13 +2,14 @@
 /* eslint-disable @next/next/no-img-element -- small previews of files that may have been uploaded a second ago */
 import { useId, useRef, useState } from "react";
 import type { Field, Option } from "@/cms/fields";
-import type { Shot } from "@/domain/media";
-import { StudioError, type Uploader } from "./store";
+import type { Clip, Shot } from "@/domain/media";
+import { StudioError, type Uploader, type VideoUploader } from "./store";
 import styles from "./studio.module.css";
 
 type Json = Record<string, unknown>;
 export interface Tools {
   upload: Uploader;
+  uploadVideo: VideoUploader;
   options(type: string): readonly Option[];
 }
 /** A new value, or a function of the current one. Uploads use the function, so typing meanwhile is never overwritten. */
@@ -43,6 +44,8 @@ function Control({ field: f, value, onChange, tools }: Props & { field: Field })
       return group(<ImageInput value={value as Shot | undefined} onChange={onChange as Change<Shot | undefined>} tools={tools} />);
     case "images":
       return group(<ImagesInput value={arr<Shot>(value)} onChange={onChange as Change<Shot[]>} tools={tools} />);
+    case "videos":
+      return group(<VideosInput value={arr<Clip>(value)} onChange={onChange as Change<Clip[]>} tools={tools} />);
     case "refs": {
       const chosen = arr<string>(value);
       const options = tools.options(f.to);
@@ -101,10 +104,10 @@ function useUpload(upload: Uploader) {
   return { busy, error, run };
 }
 
-function Picker({ label, multiple, busy, onFiles }: { label: string; multiple?: boolean; busy: boolean; onFiles(files: File[]): void }) {
+function Picker({ label, multiple, accept = "image/*", busy, onFiles }: { label: string; multiple?: boolean; accept?: string; busy: boolean; onFiles(files: File[]): void }) {
   return (
     <label className={styles.picker} data-busy={busy || undefined}>
-      <input type="file" accept="image/*" multiple={multiple} disabled={busy} onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ""; if (files.length) onFiles(files); }} />
+      <input type="file" accept={accept} multiple={multiple} disabled={busy} onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ""; if (files.length) onFiles(files); }} />
       {busy ? "Uploading…" : label}
     </label>
   );
@@ -147,6 +150,37 @@ function ImagesInput({ value: shots, onChange, tools }: Props<Shot[]>) {
         </div>
       ))}
       <Picker label="Upload images" multiple busy={busy} onFiles={async (files) => { const done = await run(files); if (done.length) onChange((now) => [...arr<Shot>(now), ...done]); }} />
+      {error && <p role="alert" className={styles.error}>{error}</p>}
+    </>
+  );
+}
+
+function VideosInput({ value: clips, onChange, tools }: Props<Clip[]>) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const add = async ([file]: File[]) => {
+    setBusy(true);
+    setError("");
+    try {
+      const clip = await tools.uploadVideo(file!);
+      onChange((now) => [...arr<Clip>(now), clip]);
+    } catch (e) {
+      setError(e instanceof StudioError ? e.message : "The video didn’t upload. Try again.");
+    }
+    setBusy(false);
+  };
+  return (
+    <>
+      {clips.map((c, i) => (
+        <div key={c.src} className={styles.image}>
+          {c.poster ? <img src={c.poster} alt="" /> : <span />}
+          <div>
+            <label className={styles.alt}>Name of the video<input dir="auto" value={c.title} onChange={(e) => onChange(clips.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} /></label>
+            <div className={styles.tools}><button type="button" onClick={() => onChange(clips.filter((_, j) => j !== i))}>Remove</button></div>
+          </div>
+        </div>
+      ))}
+      <Picker label="Upload a video" accept="video/mp4,video/webm,video/quicktime" busy={busy} onFiles={add} />
       {error && <p role="alert" className={styles.error}>{error}</p>}
     </>
   );

@@ -1,6 +1,6 @@
 import { createClient, type PostgrestError } from "@supabase/supabase-js";
 import type { Entry } from "@/cms/fields";
-import type { Subscriber } from "@/domain/subscriber";
+import { newsletterStore } from "./newsletter/newsletter-store";
 import { StudioError, type Row, type StudioStore } from "./store";
 
 const COLUMNS = "id,type,slug,position,status,data";
@@ -69,15 +69,10 @@ export function supabaseStore(url: string, key: string): StudioStore {
     },
     async upload(file, name) {
       const { error } = await db.storage.from("media").upload(name, file, { contentType: file.type, cacheControl: "31536000" });
-      if (error) throw new StudioError("The image didn’t upload. Check the connection and try again.");
+      if (error) throw new StudioError("The file didn’t upload. Check the connection and try again.");
       return db.storage.from("media").getPublicUrl(name).data.publicUrl;
     },
-    async subscribers() {
-      return check(await db.from("subscribers").select("id,email,page,created_at").order("created_at", { ascending: false }).limit(10000).returns<Subscriber[]>());
-    },
-    async removeSubscriber(id) {
-      check(await db.from("subscribers").delete().eq("id", id).select("id"));
-    },
+    newsletter: newsletterStore(db, token),
     async publish() {
       const res = await fetch("/api/refresh", { method: "POST", headers: { authorization: `Bearer ${await token()}` } }).catch(() => null);
       return res?.ok ?? false;
