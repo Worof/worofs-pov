@@ -9,6 +9,7 @@ import { hrefOf } from "@/domain/page";
 import { Door } from "./Door";
 import { EntryForm } from "./EntryForm";
 import type { Tools } from "./fields";
+import { AutomationDesk } from "./automation/AutomationDesk";
 import { NewsletterDesk } from "./newsletter/NewsletterDesk";
 import { prepareVideo } from "./video";
 import { imageName, prepareImage } from "./image";
@@ -61,7 +62,7 @@ export function Studio({ bundled }: { bundled: readonly Entry[] }) {
 
 function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row[]; setRows(update: (rows: readonly Row[] | null) => readonly Row[]): void }) {
   const [typeId, editing] = useHash().split("/");
-  const mail = typeId === "newsletter";
+  const mail = typeId === "newsletter", flows = typeId === "automation";
   const type = TYPES.find((t) => t.id === typeId) ?? TYPES[0]!;
   const mine = useMemo(() => rows.filter((r) => r.type === type.id).sort((a, b) => a.position - b.position || a.slug.localeCompare(b.slug)), [rows, type.id]);
   const row = type.single ? mine[0] : mine.find((r) => r.id === editing);
@@ -120,16 +121,16 @@ function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row
     <div className={styles.desk}>
       <nav className={styles.side} aria-label="Studio">
         <a href="#project" className={styles.home}>Studio</a>
-        <ul><li><a href="#newsletter" aria-current={mail ? "page" : undefined}>Newsletter</a></li>{TYPES.map((t) => <li key={t.id}><a href={`#${t.id}`} aria-current={!mail && t.id === type.id ? "page" : undefined}>{t.name}{!t.single && <small>{rows.filter((r) => r.type === t.id).length}</small>}</a></li>)}</ul>
+        <ul><li><a href="#newsletter" aria-current={mail ? "page" : undefined}>Newsletter</a></li><li><a href="#automation" aria-current={flows ? "page" : undefined}>Automations</a></li>{TYPES.map((t) => <li key={t.id}><a href={`#${t.id}`} aria-current={!mail && !flows && t.id === type.id ? "page" : undefined}>{t.name}{!t.single && <small>{rows.filter((r) => r.type === t.id).length}</small>}</a></li>)}</ul>
         <div className={styles.foot}>
           <a href="/" target="_blank" rel="noreferrer">See the site</a>
           <button type="button" onClick={download}>Download a copy</button>
           <button type="button" onClick={() => store.signOut()}>Sign out</button>
         </div>
       </nav>
-      <main ref={main} className={styles.main}>
+      <main ref={main} className={styles.main} data-wide={(flows && !!editing) || undefined}>
         {note && <p role={note.bad ? "alert" : "status"} className={note.bad ? styles.errors : styles.toast}>{note.text}</p>}
-        {mail ? <NewsletterDesk store={store} rows={rows} tools={tools} at={editing ?? ""} say={setNote} /> : editing || type.single ? (
+        {flows ? <AutomationDesk store={store} tools={tools} at={editing ?? ""} say={setNote} /> : mail ? <NewsletterDesk store={store} rows={rows} tools={tools} at={editing ?? ""} say={setNote} /> : editing || type.single ? (
           row || editing === "new" ? (
             <>
               {!type.single && <p className={styles.back}><a href={`#${type.id}`}>All {type.name.toLowerCase()}</a>{row?.status === "published" && type.addressed && <a href={type.id === "page" ? hrefOf(row.slug) : type.addressed + row.slug} target="_blank" rel="noreferrer">See it on the site</a>}</p>}

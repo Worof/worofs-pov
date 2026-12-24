@@ -1,5 +1,6 @@
 import { createClient, type PostgrestError } from "@supabase/supabase-js";
 import type { Entry } from "@/cms/fields";
+import { automationStore } from "./automation/automation-store";
 import { newsletterStore } from "./newsletter/newsletter-store";
 import { StudioError, type Row, type StudioStore } from "./store";
 
@@ -73,6 +74,7 @@ export function supabaseStore(url: string, key: string): StudioStore {
       return db.storage.from("media").getPublicUrl(name).data.publicUrl;
     },
     newsletter: newsletterStore(db, token),
+    automation: automationStore(db, token),
     async publish() {
       const res = await fetch("/api/refresh", { method: "POST", headers: { authorization: `Bearer ${await token()}` } }).catch(() => null);
       return res?.ok ?? false;

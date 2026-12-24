@@ -36,6 +36,19 @@ The newsletter, projects, blog posts, blog sections, pages, sections on any page
 Every email has an unsubscribe link that works at once and keeps working if the issue is deleted.
 A free Brevo account allows 300 emails a day and shows a brevosend.com address for a gmail.com sender. A domain of your own, verified in Brevo, fixes that and helps with spam filters.
 
+## Automations
+
+**Studio → Automations** draws a workflow: something starts it, and steps follow.
+
+- **What can start it.** A sign-up, an import, a tag, an opened or unopened issue, a clicked link, a quiet reader, a new blog post, a date, a repeat, a joining anniversary, someone leaving, or adding people by hand.
+- **Steps.** Send an email (written or HTML), wait, wait until a time, wait for an opening or a click, if/else, split by chance, add or remove a tag, start another automation, unsubscribe, tell me, tell another app (webhook), stop.
+- **Drawing.** Press a plus sign to add a step. Drag a card onto a plus sign to move it, or use Move up and Move down. Undo and redo cover everything. Unsaved work stays on the device.
+- **Rehearse** walks one imagined person through it with dates. Nothing is sent.
+- **People** shows who is inside and where, and can add or stop someone.
+- **Rules** holds sending hours, days off (Cairo time), and whether someone may go through it again.
+
+One-time setup: run the migrations in order, then `supabase/clock/automation_clock.sql`, in the Supabase SQL editor. The clock knocks on the site every five minutes. Without it, steps run only when someone subscribes or the studio is open.
+
 ## Who can change things
 
 The rules live in the database (`supabase/migrations`), not in the page, so the public key in the site is harmless.

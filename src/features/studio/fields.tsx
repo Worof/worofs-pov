@@ -78,6 +78,7 @@ function Control({ field: f, value, onChange, tools }: Props & { field: Field })
       <label htmlFor={id}>{label}</label>
       {note}
       {f.kind === "text" && <input {...common} value={str(value)} onChange={(e) => onChange(e.target.value)} />}
+      {f.kind === "moment" && <input {...common} type="datetime-local" value={str(value)} onChange={(e) => onChange(e.target.value)} />}
       {f.kind === "url" && <input {...common} dir="ltr" inputMode="url" placeholder="https://" value={str(value)} onChange={(e) => onChange(e.target.value)} />}
       {f.kind === "number" && <input {...common} type="number" min={0} value={typeof value === "number" && value ? value : ""} onChange={(e) => onChange(Number(e.target.value))} />}
       {f.kind === "long" && <textarea {...common} rows={3} value={str(value)} onChange={(e) => onChange(e.target.value)} />}

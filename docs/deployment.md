@@ -6,6 +6,7 @@
 4. In Settings → Environment Variables, set `NEXT_PUBLIC_SITE_URL` to the final address and redeploy.
 
 5. To send the newsletter, add `BREVO_API_KEY` (a secret) in the same place and redeploy. See [studio.md](studio.md).
+   Automations use the same key. Their clock is `supabase/clock/automation_clock.sql`, run once in the Supabase SQL editor.
 6. Open the studio for the first time: [studio.md](studio.md).
 
 Every push to `main` updates the site. Every pull request gets its own preview link.

@@ -7,6 +7,7 @@ export interface Subscriber {
   page: string;
   created_at: string;
   unsubscribed_at: string | null;
+  tags: readonly string[];
 }
 
 export interface NewContact {
@@ -26,7 +27,10 @@ export const csv = (rows: readonly (readonly (string | number)[])[]) =>
   rows.map((row) => row.map((v) => { const s = String(v); return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`; }).join(",")).join("\r\n");
 
 export const toCsv = (people: readonly Subscriber[]) =>
-  csv([["email", "name", "status", "subscribed", "from"], ...people.map((p) => [p.email, p.name, p.status, p.created_at.slice(0, 10), p.page])]);
+  csv([["email", "name", "status", "subscribed", "from", "tags"], ...people.map((p) => [p.email, p.name, p.status, p.created_at.slice(0, 10), p.page, p.tags.join(", ")])]);
+
+/** "VIP, reader" as the database keeps it. */
+export const readTags = (text: string) => [...new Set(text.toLowerCase().split(/[,،]/).map((t) => t.trim().slice(0, 40)).filter(Boolean))].slice(0, 50);
 
 /** Reads CSV as spreadsheets and mailing tools write it: commas, semicolons or tabs, quotes, any line ending. */
 export function readCsv(text: string): string[][] {

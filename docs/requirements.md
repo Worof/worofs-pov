@@ -17,6 +17,7 @@
 | R11 | Look like a retro video game in type, frames, controls and transitions, stay easy to read, and leave photos and her character as they are | ADR 4 |
 | R12 | Let visitors subscribe to the newsletter, with a list only Worof can see | `features/newsletter` |
 | R12a | Let her write, test and send issues, import and export contacts, and see openings, clicks and unsubscribes | Studio → Newsletter |
+| R12b | Let her design automated workflows for the newsletter, rehearse them and see who is where | Studio → Automations |
 | R12b | List her certifications as badges she can edit | `/about`, Studio → Certifications |
 | R13 | Be free to host, with a custom domain possible | `deployment.md` |
 

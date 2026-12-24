@@ -7,7 +7,7 @@ interface Base {
 }
 
 export type Field =
-  | (Base & { kind: "text" | "long" | "markdown" | "url" | "number" | "toggle" | "lines" | "image" | "images" | "videos" | "file" })
+  | (Base & { kind: "text" | "moment" | "long" | "markdown" | "url" | "number" | "toggle" | "lines" | "image" | "images" | "videos" | "file" })
   | (Base & { kind: "select"; options: readonly Option[] })
   /** Points at entries of another type by slug. */
   | (Base & { kind: "ref" | "refs"; to: string })

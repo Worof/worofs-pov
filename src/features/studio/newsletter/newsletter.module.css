@@ -21,3 +21,5 @@
 .ways { display: flex; flex-wrap: wrap; gap: 10px; } .ways > button { min-height: 46px; padding: 6px 16px; background: transparent; border: 1.5px solid var(--line); } .ways > label { min-height: 46px; font-size: inherit; padding: 6px 16px; } .ways > button[aria-pressed="true"] { background: #ff765e; color: #101f31; font-weight: 600; }
 .code { display: grid; gap: 10px; } .code textarea { font: 400 0.875rem/1.6 Consolas, "Courier New", monospace !important; tab-size: 2; white-space: pre; overflow: auto; } .code textarea[data-over] { outline: 3px dashed #ff765e; }
 .code .frame { max-height: 620px; overflow: auto; border: 1.5px solid var(--line); } .code .frame iframe { border: 0; max-width: none; } .code h2 { font-size: 1.5rem; margin-top: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; } .chips i { font-style: normal; font-size: 0.875rem; padding: 0 8px; background: #ffd35c; color: #101f31; }
+.add label > input:not([type="checkbox"]):not([type="file"]) { width: 100%; min-height: 42px; font: inherit; color: var(--text); background: var(--raise); border: 1.5px solid var(--line); padding: 6px 10px; }

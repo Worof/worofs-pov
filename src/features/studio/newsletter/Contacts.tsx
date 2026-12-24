@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { readContacts, readEmail, toCsv, type Subscriber } from "@/domain/subscriber";
+import { readContacts, readEmail, readTags, toCsv, type Subscriber } from "@/domain/subscriber";
 import shared from "../studio.module.css";
 import { count, day, downloadCsv } from "./download";
 import { wordsOf, type Say } from "./NewsletterDesk";
@@ -24,7 +24,7 @@ export function Contacts({ store, people, habits, setPeople, reload, say }: Prop
   const [open, setOpen] = useState("");
   const read = useMemo(() => new Map(habits.map((h) => [h.subscriber_id, h])), [habits]);
   const words = find.trim().toLowerCase();
-  const shown = people.filter((p) => (show === "all" || p.status === show) && (!words || p.email.includes(words) || p.name.toLowerCase().includes(words)));
+  const shown = people.filter((p) => (show === "all" || p.status === show) && (!words || p.email.includes(words) || p.name.toLowerCase().includes(words) || p.tags.some((t) => t.includes(words))));
   const many = (s: Subscriber["status"]) => people.filter((p) => p.status === s).length;
   const act = async (work: () => Promise<void>, after: (all: readonly Subscriber[]) => readonly Subscriber[], done: string) => {
     try { await work(); setPeople(after); setOpen(""); say({ text: done }); } catch (e) { say({ text: wordsOf(e), bad: true }); }
@@ -41,7 +41,7 @@ export function Contacts({ store, people, habits, setPeople, reload, say }: Prop
       {people.length > 0 && (
         <>
           <div className={styles.search}>
-            <label>Search<input type="search" value={find} placeholder="Name or email" onChange={(e) => setFind(e.target.value)} /></label>
+            <label>Search<input type="search" value={find} placeholder="Name, email or tag" onChange={(e) => setFind(e.target.value)} /></label>
             <label>Show<select value={show} onChange={(e) => setShow(e.target.value as Show)}><option value="active">Subscribed ({many("active")})</option><option value="unsubscribed">Unsubscribed ({many("unsubscribed")})</option><option value="all">Everyone ({people.length})</option></select></label>
           </div>
           {shown.length === 0 && <p>Nobody matches. Clear the search or show everyone.</p>}
@@ -50,13 +50,14 @@ export function Contacts({ store, people, habits, setPeople, reload, say }: Prop
               const h = read.get(p.id);
               return (
                 <li key={p.id}>
-                  <span><b>{p.name ? <><bdi>{p.name}</bdi> <span className={styles.address}>{p.email}</span></> : p.email}</b><small>{p.status === "unsubscribed" ? `Unsubscribed ${p.unsubscribed_at ? day(p.unsubscribed_at) : ""}` : `${p.page === "import" ? "Imported" : "Joined"} ${day(p.created_at)}${p.page && p.page !== "import" ? ` from ${p.page}` : ""}`}{h && `, opened ${h.opened} of ${h.sent}`}</small></span>
+                  <span><b>{p.name ? <><bdi>{p.name}</bdi> <span className={styles.address}>{p.email}</span></> : p.email}</b><small>{p.status === "unsubscribed" ? `Unsubscribed ${p.unsubscribed_at ? day(p.unsubscribed_at) : ""}` : `${p.page === "import" ? "Imported" : "Joined"} ${day(p.created_at)}${p.page && p.page !== "import" ? ` from ${p.page}` : ""}`}{h && `, opened ${h.opened} of ${h.sent}`}</small>{p.tags.length > 0 && <span className={styles.chips}>{p.tags.map((t) => <i key={t}>{t}</i>)}</span>}</span>
                   <button type="button" className={styles.more} aria-expanded={open === p.id} aria-label={`Edit ${p.email}`} onClick={() => setOpen(open === p.id ? "" : p.id)}>{open === p.id ? "Close" : "Edit"}</button>
                   {open === p.id && (
-                    <form className={styles.edit} onSubmit={(e) => { e.preventDefault(); const name = String(new FormData(e.currentTarget).get("name") ?? "").trim(); void act(() => store.rename(p.id, name), (all) => all.map((x) => (x.id === p.id ? { ...x, name } : x)), "Name saved."); }}>
+                    <form className={styles.edit} onSubmit={(e) => { e.preventDefault(); const form = new FormData(e.currentTarget), about = { name: String(form.get("name") ?? "").trim(), tags: readTags(String(form.get("tags") ?? "")) }; void act(() => store.describe(p.id, about), (all) => all.map((x) => (x.id === p.id ? { ...x, ...about } : x)), "Saved."); }}>
                       <label>Name<input name="name" defaultValue={p.name} dir="auto" maxLength={120} /></label>
+                      <label>Tags<input name="tags" defaultValue={p.tags.join(", ")} dir="auto" placeholder="vip, student" /></label>
                       <div className={shared.tools}>
-                        <button>Save name</button>
+                        <button>Save</button>
                         {p.status === "active" && <button type="button" onClick={() => act(() => store.unsubscribe(p.id), (all) => all.map((x) => (x.id === p.id ? { ...x, status: "unsubscribed", unsubscribed_at: new Date().toISOString() } : x)), `${p.email} won’t get the next issue.`)}>Unsubscribe</button>}
                         <button type="button" onClick={() => act(() => store.removeContact(p.id), (all) => all.filter((x) => x.id !== p.id), `${p.email} is deleted.`)}>Delete for good</button>
                       </div>
@@ -76,6 +77,7 @@ export function Contacts({ store, people, habits, setPeople, reload, say }: Prop
 
 function AddContacts({ store, people, onDone, onCancel }: { store: NewsletterStore; people: readonly Subscriber[]; onDone(note: string): Promise<void>; onCancel(): void }) {
   const [text, setText] = useState("");
+  const [tags, setTags] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -88,7 +90,7 @@ function AddContacts({ store, people, onDone, onCancel }: { store: NewsletterSto
     e.preventDefault();
     setBusy(true); setError("");
     try {
-      const n = await store.addContacts(fresh);
+      const n = await store.addContacts(fresh, readTags(tags));
       await onDone(`${count(n, "contact")} added.`);
     } catch (x) {
       setError(wordsOf(x));
@@ -108,6 +110,7 @@ function AddContacts({ store, people, onDone, onCancel }: { store: NewsletterSto
           {unreadable.length > 0 && <li><b>{unreadable.length}</b> without a readable address{unreadable.length <= 5 && `: ${unreadable.map((u) => u.slice(0, 60)).join(" · ")}`}</li>}
         </ul>
       )}
+      <label className={shared.alt}>Tag them (optional)<input dir="auto" value={tags} placeholder="from brevo, students" onChange={(e) => setTags(e.target.value)} /></label>
       <label className={shared.check}><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />These people agreed to get my newsletter</label>
       {error && <p role="alert" className={shared.error}>{error}</p>}
       <div className={shared.tools}><button className="btn" disabled={busy || !agreed || !fresh.length || !fresh.every((c) => readEmail(c.email))}>{busy ? "Adding…" : fresh.length ? `Add ${count(fresh.length, "contact")}` : "Add contacts"}</button><button type="button" className="btn quiet" onClick={onCancel}>Cancel</button></div>

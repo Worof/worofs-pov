@@ -1,5 +1,9 @@
+import { after } from "next/server";
 import { SUPABASE_KEY, SUPABASE_URL, cmsReady } from "@/cms/env";
 import { readEmail } from "@/domain/subscriber";
+import { runNow } from "@/server/automation-world";
+
+export const maxDuration = 60;
 
 /** Adds an address to the newsletter list. The answer is the same for a new address and one already on the list. */
 export async function POST(request: Request) {
@@ -14,5 +18,7 @@ export async function POST(request: Request) {
     headers: { apikey: SUPABASE_KEY, "content-type": "application/json", prefer: "return=minimal" },
     body: JSON.stringify({ email, page: typeof body?.page === "string" ? body.page.slice(0, 200) : "" }),
   }).then((r) => r.ok).catch(() => false);
+  // A welcome email shouldn't wait for the clock.
+  if (saved) after(() => runNow());
   return new Response(null, { status: saved ? 204 : 502 });
 }

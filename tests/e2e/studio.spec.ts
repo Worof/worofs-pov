@@ -253,9 +253,79 @@ test("an issue can be a file or pasted HTML", async ({ page, isMobile }) => {
   await expect(page.getByLabel("HTML code")).toHaveValue(/Pasted/);
 });
 
+test("an automation: draw it, rehearse it, turn it on, and it runs", async ({ page, isMobile, request }) => {
+  test.skip(isMobile, "the desktop run covers the whole flow");
+  test.slow();
+  expect((await request.post("/api/automation", { data: { action: "state" } })).status()).toBe(401);
+  await signIn(page);
+  await page.goto("/studio#automation/new");
+  await page.getByRole("button", { name: /^Welcome/ }).click();
+  await page.getByLabel("Name of the automation").fill("Hello there");
+  const cards = page.locator("main ol [draggable]");
+  await expect(cards).toHaveCount(6);
+
+  // Add a step, see what it lacks, take it back, bring it back, fill it in, move it.
+  await page.getByRole("button", { name: "Add a step here" }).last().click();
+  await page.getByRole("button", { name: /^Add a tag/ }).last().click();
+  await expect(cards).toHaveCount(7);
+  await expect(page.getByText("Say which tag.")).toBeVisible();
+  await page.getByRole("button", { name: "Turn on" }).click();
+  await expect(page.getByText("One step needs your attention before it can run.")).toBeVisible();
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(cards).toHaveCount(6);
+  await page.getByRole("button", { name: "Redo" }).click();
+  await cards.last().click();
+  await page.getByRole("complementary", { name: "Details" }).getByLabel("Tag").fill("Greeted");
+  await page.setViewportSize({ width: 1280, height: 1700 }); // both ends of the drag in view
+  await cards.last().dragTo(page.getByRole("button", { name: "Add a step here" }).nth(1));
+  await expect(cards.nth(1)).toContainText("Greeted");
+  await cards.first().click();
+  await page.getByRole("complementary", { name: "Details" }).getByLabel(/^Subject/).fill("Welcome {{name|friend}}");
+  await page.getByRole("button", { name: "Send me a test" }).click();
+  await expect(page.getByText("A test is on its way to worofyousef@gmail.com.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Rehearse" }).click();
+  await expect(page.getByText("Wait for a reaction: They did", { exact: true })).toBeVisible();
+  await page.getByLabel("With your emails, they").selectOption("nothing");
+  await expect(page.getByText("Wait for a reaction: They didn’t")).toBeVisible();
+
+  await page.getByRole("button", { name: "Rules" }).click();
+  await page.getByLabel("Send emails from").selectOption("00:00");
+  await page.getByLabel("until").selectOption("00:00");
+  await page.getByRole("button", { name: "Turn on" }).click();
+  await expect(page.getByText("It’s on.")).toBeVisible();
+
+  // Someone subscribes: the email leaves at once, and opening it moves them on.
+  expect((await request.post("/api/subscribe", { data: { email: "layla@example.com", page: "/" } })).status()).toBe(204);
+  const letter = async () => ((await (await request.get("http://localhost:54399/brevo/outbox")).json()) as { to: { email: string }[]; subject: string; htmlContent: string }[]).filter((m) => m.to[0]!.email === "layla@example.com");
+  await expect.poll(async () => (await letter()).map((m) => m.subject)).toEqual(["Welcome friend"]);
+  await page.getByRole("button", { name: "People" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: "layla@example.com" })).toContainText("Wait for a reaction");
+  await request.get(/src="([^"]+open[^"]+)"/.exec((await letter())[0]!.htmlContent)![1]!.replace(/&amp;/g, "&"));
+  expect((await request.post("/api/automation/run")).status()).toBe(202);
+  await page.waitForTimeout(1500);
+  await page.reload();
+  await expect(page.getByText("1 entered, 1 inside now, 0 finished.")).toBeVisible();
+  await page.goto("/studio#newsletter/contacts");
+  await expect(page.getByRole("listitem").filter({ hasText: "layla@example.com" })).toContainText("reader");
+  expect(await letter()).toHaveLength(1);
+
+  await page.goto("/studio#automation");
+  await page.getByRole("link", { name: /Hello there/ }).click();
+  await page.getByRole("button", { name: "People" }).click();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.getByText("Stopped by you")).toBeVisible();
+  await page.getByRole("button", { name: "Pause" }).click();
+  await expect(page.getByText("Paused. People inside wait")).toBeVisible();
+  await page.getByRole("button", { name: "Rules" }).click();
+  await page.getByRole("button", { name: "Delete this automation" }).click();
+  await page.getByRole("button", { name: "Delete automation" }).click();
+  await expect(page.getByText("None yet.")).toBeVisible();
+});
+
 test("the studio fits a phone", async ({ page }) => {
   await signIn(page);
-  for (const at of ["project", "settings", "post/new", "certificate/new", "newsletter", "newsletter/contacts", "newsletter/new"]) {
+  for (const at of ["project", "settings", "post/new", "certificate/new", "newsletter", "newsletter/contacts", "newsletter/new", "automation", "automation/new"]) {
     await page.goto(`/studio#${at}`);
     await expect(page.locator("main h1")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

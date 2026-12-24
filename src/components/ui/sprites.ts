@@ -28,6 +28,8 @@ const drawings = {
   ghost: "/...######/..#wwwwww#/.#wwwwwwww#/.#w##ww##w#/.#w##ww##w#/.#wwwwwwww#/.#wwwwwwww#/.#wwwwwwww#/.#w#ww#ww#w/.##.##.##.#",
   // Teaching machines
   brain: "/...##.##/..#pp#pp#/.#p#ppp#p#/#pppp#pppp#/#p##p#p##p#/#pppp#pppp#/#p#pp#pp#p#/.#ppp#ppp#/..#pp#pp#/...##.##",
+  hourglass: "/.##########/..#wwwwww#/..#yyyyyy#/...#yyyy#/....#yy#/....#wy#/...#wyww#/..#wwywww#/..#wyyyyw#/.##########",
+  dice: "/.##########/.#wwwwwwww#/.#w##ww##w#/.#w##ww##w#/.#wwwwwwww#/.#wwwwwwww#/.#w##ww##w#/.#w##ww##w#/.#wwwwwwww#/.##########",
   book: "/....yy/.y..yy..y/..y....y//#####.#####/#www###www#/#w#w#w#w#w#/#www#w#www#/#w#w#w#w#w#/#####w#####/....###",
   robots: "...#/..###.....#/.#w#w#...###/.#####..#w#w/..###...####/.#ooo#...##/.#ooo#..#dd#/.#ooo#..#dd#/..#.#...#dd#/..#.#....##/.##.##..#..#",
   chain: "/.####/#gggg#/#g##g#/#g#.#g#/#gg##gg#/.##gg##gg#/...#gg##gg#/....#g#.#g#/.....#g##g#/.....#gggg#/......####",

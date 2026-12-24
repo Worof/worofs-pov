@@ -1,5 +1,6 @@
 import type { Entry } from "@/cms/fields";
 import type { Clip, Shot } from "@/domain/media";
+import type { AutomationStore } from "./automation/automation-store";
 import type { NewsletterStore } from "./newsletter/newsletter-store";
 
 export interface Row extends Entry {
@@ -24,6 +25,7 @@ export interface StudioStore {
   remove(id: string): Promise<void>;
   upload(file: Blob, name: string): Promise<string>;
   readonly newsletter: NewsletterStore;
+  readonly automation: AutomationStore;
   /** Asks the public site to show the change now. False means it will follow within a few minutes. */
   publish(): Promise<boolean>;
 }

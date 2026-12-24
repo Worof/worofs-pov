@@ -21,8 +21,8 @@ export interface NewsletterStore {
   deliveries(id: string): Promise<Delivery[]>;
   contacts(): Promise<Subscriber[]>;
   contactResults(): Promise<ContactResults[]>;
-  addContacts(people: readonly NewContact[]): Promise<number>;
-  rename(id: string, name: string): Promise<void>;
+  addContacts(people: readonly NewContact[], tags?: readonly string[]): Promise<number>;
+  describe(id: string, about: { name: string; tags: readonly string[] }): Promise<void>;
   unsubscribe(id: string): Promise<void>;
   removeContact(id: string): Promise<void>;
   sending(): Promise<SendingState>;
@@ -71,17 +71,17 @@ export function newsletterStore(db: SupabaseClient, token: () => Promise<string 
     async showOnSite(id, on_site) { check(await db.from("newsletters").update({ on_site }).eq("id", id).select("id")); },
     async remove(id) { check(await db.from("newsletters").delete().eq("id", id).select("id")); },
     deliveries: (id) => everything<Delivery>((a, b) => db.from("deliveries").select("id,email,status,error,opened_at,opens,clicked,unsubscribed_at").eq("newsletter_id", id).order("email").range(a, b)),
-    contacts: () => everything<Subscriber>((a, b) => db.from("subscribers").select("id,email,name,status,page,created_at,unsubscribed_at").order("created_at", { ascending: false }).order("id").range(a, b)),
+    contacts: () => everything<Subscriber>((a, b) => db.from("subscribers").select("id,email,name,status,page,created_at,unsubscribed_at,tags").order("created_at", { ascending: false }).order("id").range(a, b)),
     contactResults: () => everything<ContactResults>((a, b) => db.from("contact_results").select("*").order("subscriber_id").range(a, b)),
-    async addContacts(people) {
+    async addContacts(people, tags = []) {
       let added = 0;
       for (let i = 0; i < people.length; i += 500) {
-        const rows = people.slice(i, i + 500).map((p) => ({ email: p.email, name: p.name, page: "import", status: p.status, unsubscribed_at: p.status === "unsubscribed" ? new Date().toISOString() : null }));
+        const rows = people.slice(i, i + 500).map((p) => ({ email: p.email, name: p.name, page: "import", tags, status: p.status, unsubscribed_at: p.status === "unsubscribed" ? new Date().toISOString() : null }));
         added += check(await db.from("subscribers").upsert(rows, { onConflict: "email", ignoreDuplicates: true }).select("id")).length;
       }
       return added;
     },
-    async rename(id, name) { check(await db.from("subscribers").update({ name }).eq("id", id).select("id")); },
+    async describe(id, about) { check(await db.from("subscribers").update(about).eq("id", id).select("id")); },
     async unsubscribe(id) { check(await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: new Date().toISOString() }).eq("id", id).select("id")); },
     async removeContact(id) { check(await db.from("subscribers").delete().eq("id", id).select("id")); },
     sending: () => ask<SendingState>("state"),

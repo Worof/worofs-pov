@@ -47,3 +47,4 @@
   .list { margin-inline: -4px; } .list img, .blank { width: 56px; height: 44px; } .list li > a { gap: 12px; } .image { grid-template-columns: 96px minmax(0, 1fr); } .image img { width: 96px; }
 }
 .people { list-style: none; border-top: 2px solid var(--line); margin-top: 14px; } .people li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding: 12px 0; border-bottom: 1.5px solid color-mix(in srgb, var(--line) 30%, transparent); } .people b, .people small { display: block; overflow-wrap: anywhere; } .people b { font-weight: 600; } .people small { color: var(--soft); font-size: 0.9375rem; }
+.main[data-wide] { max-width: none; }
