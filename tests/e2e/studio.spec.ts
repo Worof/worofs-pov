@@ -99,7 +99,7 @@ test("a page, its section, an Arabic post and a logo all reach the site", async 
   await expect(visitor.getByRole("heading", { name: "First talk" })).toBeVisible();
   await expect(visitor.locator("strong", { hasText: "river" })).toBeVisible();
   await visitor.goto("/pov");
-  await visitor.getByRole("link", { name: /تجربة/ }).click();
+  await visitor.getByRole("link", { name: /تجربة مقدمة/ }).click();
   await expect(visitor.locator("article")).toHaveAttribute("dir", "rtl");
   await visitor.goto("/work/muzdan");
   await expect(visitor.getByAltText("مُزدان")).toBeAttached();

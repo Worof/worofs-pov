@@ -32,7 +32,7 @@ test("every link in the menu goes where it says", async ({ page, isMobile }) => 
   }
 });
 
-for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/pov/chatgpt-industry-researcher", "/work/kwefi", "/work/apexstallion", "/about"]) {
+for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/pov/chatgpt-industry-researcher", "/pov/tiktok-ai-customer-journey", "/pov/spotify-saktak-khadra", "/work/kwefi", "/work/apexstallion", "/about"]) {
   test(`${path} loads without errors or sideways scrolling`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
