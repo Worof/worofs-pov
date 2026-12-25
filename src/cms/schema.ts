@@ -92,8 +92,8 @@ export const TYPES: readonly EntryType[] = [
     fields: [
       title,
       { name: "issuer", label: "Issued by", kind: "text" },
-      { name: "when", label: "Year", kind: "text" },
-      { name: "topic", label: "Topic", kind: "select", options: [{ value: "ai", label: "AI" }, { value: "data", label: "Data" }, { value: "marketing", label: "Marketing" }, { value: "creative", label: "Creative" }] },
+      { name: "when", label: "Date", kind: "text" },
+      { name: "topic", label: "Topic", kind: "select", options: [{ value: "ai", label: "AI" }, { value: "data", label: "Data" }, { value: "marketing", label: "Marketing" }, { value: "creative", label: "Creative" }, { value: "engineering", label: "Engineering" }] },
       { name: "brand", label: "Logo", kind: "ref", to: "brand", help: "Logos are added once, under Brands and logos." },
       { name: "image", label: "Picture of the certificate", kind: "image" },
       { name: "href", label: "Link to check it", kind: "url" },

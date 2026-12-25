@@ -11,3 +11,5 @@
 .badge svg { width: 44px; } .badge:has(img) { background: #fff !important; } .badge img { width: 100%; height: 100%; object-fit: contain; }
 .badge::after { content: ""; position: absolute; inset: -20% auto -20% -60%; width: 16px; background: #fff9; rotate: 20deg; } .box li:hover .badge::after { animation: shine 0.5s steps(7); }
 @keyframes shine { to { left: 130%; } } @keyframes got { from { translate: 0 14px; opacity: 0; } }
+.box li[data-topic="engineering"] .badge { background: #c9d6e4; }
+.box li .proof { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; } .more { margin-top: 28px; }

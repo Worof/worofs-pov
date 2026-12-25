@@ -19,7 +19,7 @@ export interface Certificate {
   title: string;
   issuer: string;
   when: string;
-  topic: "ai" | "data" | "marketing" | "creative";
+  topic: "ai" | "data" | "marketing" | "creative" | "engineering";
   brand?: Brand;
   image?: Shot;
   href: string;
