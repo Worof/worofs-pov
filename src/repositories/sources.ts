@@ -18,7 +18,8 @@ export class SupabaseSource implements ContentSource {
 
   async published() {
     const res = await this.get(`${this.url}/rest/v1/entries?select=type,slug,position,status,data&status=eq.published&order=position.asc,slug.asc`, {
-      headers: { apikey: this.key },
+      // Next keeps answers between builds. Naming the release here makes each new version of the site read fresh content.
+      headers: { apikey: this.key, "x-release": process.env.VERCEL_GIT_COMMIT_SHA ?? "local" },
       signal: AbortSignal.timeout(10_000),
       cache: "force-cache",
       next: { tags: [CONTENT_TAG], revalidate: 300 },
