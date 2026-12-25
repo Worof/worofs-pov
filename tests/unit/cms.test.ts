@@ -64,7 +64,7 @@ describe("content sources", () => {
     await new SupabaseSource("https://db", "key", get as typeof fetch).published();
     const [url, init] = get.mock.calls[0]!;
     expect(String(url)).toContain("status=eq.published");
-    expect(init!.headers).toEqual({ apikey: "key" });
+    expect(init!.headers).toEqual({ apikey: "key", "x-release": expect.any(String) });
   });
 });
 
