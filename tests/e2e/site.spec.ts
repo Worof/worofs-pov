@@ -142,3 +142,19 @@ test("she never stands on the section below her", async ({ page, isMobile }) => 
     expect(lowest, `${width} × ${height}`).toBeLessThan(-30);
   }
 });
+
+test("the certificate map can be sailed, by hand and by itself", async ({ page }) => {
+  await page.goto("/about");
+  const map = page.locator("#certifications"), first = map.getByRole("radio", { name: /^Level 1:/ });
+  await first.click();
+  await expect(first).toBeChecked();
+  await expect(map.getByText("Level 1 cleared")).toBeVisible();
+  await first.press("ArrowRight");
+  await expect(map.getByRole("radio", { name: /^Level 2:/ })).toBeFocused();
+  await expect(map.getByRole("link", { name: /^Verify/ })).toHaveAttribute("href", /^https:/);
+  await map.getByRole("button", { name: "Sail the whole way" }).click();
+  await expect(map.getByRole("heading", { name: "Still trying" })).toBeVisible({ timeout: 25_000 });
+  await expect(map.getByRole("radio", { name: /still loading/ })).toBeInViewport();
+  await map.getByRole("button", { name: "Yes", exact: true }).click();
+  await expect(map.getByText("Good. Same here.")).toBeVisible();
+});

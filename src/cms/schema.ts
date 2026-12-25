@@ -88,11 +88,12 @@ export const TYPES: readonly EntryType[] = [
   },
   { id: "education", name: "Education", one: "course", about: "Degrees and courses in progress, on the About page.", addTo: "start", fields: [title, { name: "place", label: "Where", kind: "text" }, { name: "when", label: "When", kind: "text" }] },
   {
-    id: "certificate", name: "Certifications", one: "certificate", about: "The badges on the About page. Add an image or a link so people can check them.", addTo: "start",
+    id: "certificate", name: "Certifications", one: "certificate", about: "The levels on the About page’s river map. Add an image or a link so people can check them.", addTo: "start",
     fields: [
       title,
       { name: "issuer", label: "Issued by", kind: "text" },
-      { name: "when", label: "Date", kind: "text" },
+      { name: "when", label: "Date", kind: "text", help: "Month and year, such as December 2026. It decides the place on the map. Without a year it becomes a side quest." },
+      { name: "line", label: "One playful line", kind: "text", help: "What you would tell a friend about it." },
       { name: "topic", label: "Topic", kind: "select", options: [{ value: "ai", label: "AI" }, { value: "data", label: "Data" }, { value: "marketing", label: "Marketing" }, { value: "creative", label: "Creative" }, { value: "engineering", label: "Engineering" }] },
       { name: "brand", label: "Logo", kind: "ref", to: "brand", help: "Logos are added once, under Brands and logos." },
       { name: "image", label: "Picture of the certificate", kind: "image" },

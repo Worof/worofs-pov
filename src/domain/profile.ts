@@ -23,6 +23,8 @@ export interface Certificate {
   brand?: Brand;
   image?: Shot;
   href: string;
+  /** One playful sentence, shown when its level is picked. */
+  line: string;
 }
 
 export interface Interest {
