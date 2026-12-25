@@ -4,3 +4,6 @@ ol.flow { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10p
 .flow li:last-child { background: var(--coral); color: #101f31; }
 .image { width: 100%; height: auto; border: 4px solid var(--line); }
 .rule { width: 100%; border: 0; border-top: 2px solid var(--line); margin: 10px 0; }
+.copy { background: #101f31; margin: 4px; box-shadow: var(--frame); min-width: 0; }
+.copy button { display: block; width: 100%; min-height: 48px; padding: 8px 20px; text-align: start; font: 400 1.25rem/1.3 var(--ui); background: #ff765e; color: #101f31; border: 0; cursor: pointer; } .copy button:hover { background: #ffd35c; } .copy button:focus-visible { outline-offset: -5px; outline-color: #101f31; }
+.copy pre { margin: 0; max-height: 30rem; overflow: auto; padding: 22px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 0.9375rem/1.7 var(--body); color: #f4f0e8; } .copy pre:focus-visible { outline-offset: -4px; }

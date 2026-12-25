@@ -32,7 +32,7 @@ test("every link in the menu goes where it says", async ({ page, isMobile }) => 
   }
 });
 
-for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/work/kwefi", "/work/apexstallion", "/about"]) {
+for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/pov/chatgpt-industry-researcher", "/work/kwefi", "/work/apexstallion", "/about"]) {
   test(`${path} loads without errors or sideways scrolling`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -116,4 +116,29 @@ test("every newsletter button opens the Brevo form", async ({ page, request }) =
   const old = await request.get("/newsletter", { maxRedirects: 0 });
   expect(old.status()).toBe(307);
   expect(old.headers().location).toMatch(form);
+});
+
+test("a prompt can be copied whole", async ({ page, context, isMobile }) => {
+  test.skip(isMobile, "the clipboard can only be read on desktop here");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/pov/chatgpt-industry-researcher");
+  await page.getByRole("button", { name: "انسخ" }).first().click();
+  await expect(page.getByRole("button", { name: "اتنسخ!" })).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toMatch(/^Act as my Personal Industry Intelligence Researcher[^]*no metric or outcome has been invented\.$/);
+});
+
+test("she never stands on the section below her", async ({ page, isMobile }) => {
+  test.skip(isMobile, "sets its own sizes");
+  for (const [width, height] of [[1280, 600], [1366, 768], [1536, 730], [1024, 768], [820, 1180]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/about");
+    const lowest = await page.evaluate(async () => {
+      const her = document.querySelector('[aria-label^="Illustration of Worof"]')!, next = [...document.querySelectorAll("h2")].find((h) => h.textContent === "Certifications")!;
+      let worst = -Infinity;
+      for (let y = 0; y < document.body.scrollHeight; y += 80) { scrollTo(0, y); await new Promise(requestAnimationFrame); worst = Math.max(worst, her.getBoundingClientRect().bottom - next.getBoundingClientRect().top); }
+      return worst;
+    });
+    expect(lowest, `${width} × ${height}`).toBeLessThan(-30);
+  }
 });

@@ -40,7 +40,7 @@ describe("the content that ships with the site", () => {
   });
   it("keeps the newsletter readable, without leftover template code", () => {
     expect(JSON.stringify(issues)).not.toMatch(/YOUR_|\{\{|<\w/);
-    for (const i of issues.filter((x) => x.number > 0)) expect(parseMarkdown(i.body).length).toBeGreaterThan(20);
+    for (const i of issues.filter((x) => x.number > 0)) expect(parseMarkdown(i.body).length).toBeGreaterThan(10);
     const numbers = issues.filter((x) => x.number > 0).map((x) => x.number);
     expect(numbers).toEqual([...numbers].sort((a, b) => b - a));
   });

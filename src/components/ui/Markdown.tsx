@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { parseInline, parseMarkdown, type Inline } from "@/cms/markdown";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import { isArabic } from "@/lib/text";
+import { CopyBox } from "./CopyBox";
 import styles from "./Markdown.module.css";
 
 function Inlines({ nodes }: { nodes: readonly Inline[] }) {
@@ -21,6 +22,7 @@ export const Line = ({ text }: { text: string }) => <Inlines nodes={parseInline(
 
 /** Prose from the studio, drawn as React elements. */
 export function Markdown({ text }: { text: string }) {
+  const arabic = isArabic(text);
   return parseMarkdown(text).map((b, i) => {
     switch (b.type) {
       case "p": return <p key={i}><Inlines nodes={b.children} /></p>;
@@ -30,9 +32,10 @@ export function Markdown({ text }: { text: string }) {
       case "ul": return <ul key={i}>{b.items.map((x, j) => <li key={j}><Inlines nodes={x} /></li>)}</ul>;
       case "ol": return <ol key={i}>{b.items.map((x, j) => <li key={j}><Inlines nodes={x} /></li>)}</ol>;
       case "flow": {
-        const arabic = b.items.some((x) => x[0]?.type === "text" && isArabic(x[0].text));
-        return <ol key={i} className={styles.flow} dir={arabic ? "rtl" : "ltr"}>{b.items.map((x, j) => <li key={j}><Inlines nodes={x} /></li>)}</ol>;
+        const rtl = b.items.some((x) => x[0]?.type === "text" && isArabic(x[0].text));
+        return <ol key={i} className={styles.flow} dir={rtl ? "rtl" : "ltr"}>{b.items.map((x, j) => <li key={j}><Inlines nodes={x} /></li>)}</ol>;
       }
+      case "copy": return <CopyBox key={i} text={b.text} arabic={arabic} />;
       // eslint-disable-next-line @next/next/no-img-element -- its size isn't known until it loads
       case "image": return <img key={i} src={b.src} alt={b.alt} loading="lazy" className={styles.image} />;
       case "rule": return <hr key={i} className={styles.rule} />;

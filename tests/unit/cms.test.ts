@@ -45,6 +45,7 @@ describe("markdown", () => {
     expect(parseInline("[x](javascript:alert)")).toEqual([{ type: "text", text: "x" }]);
     expect(parseMarkdown("<script>alert(1)</script>")).toEqual([{ type: "p", children: [{ type: "text", text: "<script>alert(1)</script>" }] }]);
   });
+  it("keeps text to copy exactly as written", () => expect(parseMarkdown("a\n\n```\n1. X\n\n- [Y] **z**\n```\nb")).toMatchObject([{ type: "p" }, { type: "copy", text: "1. X\n\n- [Y] **z**" }, { type: "p" }]));
   it("copes with a step list that was never closed", () => expect(parseMarkdown(":::flow\nA")).toHaveLength(1));
 });
 

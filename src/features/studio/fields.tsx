@@ -213,7 +213,7 @@ function VideosInput({ value: clips, onChange, tools }: Props<Clip[]>) {
 }
 
 const MARKS: readonly [label: string, before: string, after: string, sample: string][] = [
-  ["Bold", "**", "**", "bold"], ["Heading", "\n\n## ", "\n\n", "Heading"], ["List", "\n\n- ", "\n- \n\n", "First point"], ["Quote", "\n\n> ", "\n\n", "A line worth stopping at"], ["Link", "[", "](https://)", "text"], ["Steps", "\n\n:::flow\n", "\nSecond\nThird\n:::\n\n", "First"],
+  ["Bold", "**", "**", "bold"], ["Heading", "\n\n## ", "\n\n", "Heading"], ["List", "\n\n- ", "\n- \n\n", "First point"], ["Quote", "\n\n> ", "\n\n", "A line worth stopping at"], ["Link", "[", "](https://)", "text"], ["Steps", "\n\n:::flow\n", "\nSecond\nThird\n:::\n\n", "First"], ["Text to copy", "\n\n```\n", "\n```\n\n", "A prompt, for example"],
 ];
 
 function MarkdownInput({ id, value, onChange, tools }: Props<string> & { id: string }) {

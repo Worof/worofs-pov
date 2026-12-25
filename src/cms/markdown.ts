@@ -10,6 +10,7 @@ export type Block =
   | { type: "p" | "h2" | "h3" | "quote"; children: Inline[] }
   | { type: "ul" | "ol" | "flow"; items: Inline[][] }
   | { type: "image"; src: string; alt: string }
+  | { type: "copy"; text: string }
   | { type: "rule" };
 
 const INLINE = /\*\*(.+?)\*\*|\*(.+?)\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/;
@@ -51,6 +52,14 @@ export function parseMarkdown(source: string): Block[] {
       const items: Inline[][] = [];
       while (++i < lines.length && lines[i]!.trim() !== ":::") if (lines[i]!.trim()) items.push(parseInline(lines[i]!.trim()));
       if (items.length) blocks.push({ type: "flow", items });
+      continue;
+    }
+    // ``` … ``` is text to copy, kept exactly as written.
+    if (line.startsWith("```")) {
+      flush();
+      const text: string[] = [];
+      while (++i < lines.length && lines[i]!.trim() !== "```") text.push(lines[i]!);
+      if (text.join("").trim()) blocks.push({ type: "copy", text: text.join("\n") });
       continue;
     }
     const picture = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(line);
