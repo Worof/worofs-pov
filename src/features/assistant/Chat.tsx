@@ -91,7 +91,7 @@ export function Chat({ me, email, booking, thinks, onClose }: AssistantProps & {
       <div ref={log} className={styles.log} role="log" aria-busy={busy} onClickCapture={follow} tabIndex={0} aria-label={me.name}>
         <div className={styles.said}><Markdown text={me.greeting} /></div>
         {turns.length === 0 && me.questions.length > 0 && <ul className={styles.questions}>{me.questions.map((q) => <li key={q}><button type="button" onClick={() => send(q)}>{q}</button></li>)}</ul>}
-        {turns.map((turn, i) => turn.from === "visitor" ? <p key={i} className={styles.asked} data-from="visitor" dir="auto"><span className="sr">{t.askYou}: </span>{turn.text}</p> : (
+        {turns.map((turn, i) => turn.from === "visitor" ? <p key={i} className={styles.asked} data-from="visitor" dir={dirOf(mostly(turn.text))}><span className="sr">{t.askYou}: </span>{turn.text}</p> : (
           <div key={i} className={styles.answer} data-from="assistant">
             {turn.text && <div className={styles.said} dir={dirOf(mostly(turn.text))} lang={mostly(turn.text)}><Markdown text={turn.text} /></div>}
             {turn.draft && <EmailCard draft={turn.draft} sent={Boolean(turn.sent)} email={email} onChange={(draft) => change(i, { draft })} onSent={() => change(i, { sent: true })} />}
