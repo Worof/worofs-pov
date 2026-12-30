@@ -55,7 +55,41 @@
       "title": "Worof’s POV",
       "intro": "",
       "menuLabel": "Home",
-      "description": "The portfolio of Worof Ahmed: an Egyptian computer engineer who writes, leads creative teams, and builds AI and data systems."
+      "description": "The portfolio of Worof Ahmed: an Egyptian computer engineer who writes, leads creative teams, and builds AI and data systems.",
+      "parts": [
+        {
+          "id": "story",
+          "hidden": false
+        },
+        {
+          "id": "section:painting",
+          "hidden": false
+        },
+        {
+          "id": "featured",
+          "hidden": false
+        },
+        {
+          "id": "hire",
+          "hidden": false
+        },
+        {
+          "id": "brands",
+          "hidden": false
+        },
+        {
+          "id": "film",
+          "hidden": false
+        },
+        {
+          "id": "issue",
+          "hidden": false
+        },
+        {
+          "id": "join",
+          "hidden": false
+        }
+      ]
     }
   },
   {
@@ -2313,6 +2347,73 @@
   },
   {
     "type": "project",
+    "slug": "painting",
+    "position": 41,
+    "status": "published",
+    "data": {
+      "title": "My acrylic painting, moving",
+      "kind": "Painted by me, animated by Claude under my direction",
+      "year": "2026",
+      "disciplines": [
+        "made-with-ai"
+      ],
+      "featured": false,
+      "brands": [],
+      "slides": [],
+      "shots": [
+        {
+          "src": "/work/painting-1.webp",
+          "alt": "A dark figure with a flower for a head sits on a wall between lit windows, under a red sun",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "src": "/work/painting-2.webp",
+          "alt": "The figure flies past the sun, which has turned yellow",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "src": "/work/painting-3.webp",
+          "alt": "The figure’s shadow behind the lit window",
+          "width": 900,
+          "height": 1200
+        }
+      ],
+      "videos": [
+        {
+          "title": "",
+          "src": "/video/painting.mp4",
+          "poster": "/work/painting-1.webp",
+          "width": 1080,
+          "height": 1440,
+          "text": "42 seconds. Turn the sound on: it’s only the city."
+        }
+      ],
+      "summary": "A lost human being sits on a fence at the edge of the world. He’s lonely, and he’s waiting for something, but he doesn’t know what it is. So he gets up and flies around, searching for himself.",
+      "question": "What is he waiting for?",
+      "did": [
+        "Painted it by hand, in acrylic",
+        "Directed Claude through each frame and each movement",
+        "Kept the sound to the city and nothing else"
+      ],
+      "outcome": "A painting that sits, stands, walks and flies.",
+      "stack": [
+        "Acrylic paint",
+        "Claude",
+        "Creative direction"
+      ],
+      "links": [],
+      "story": [
+        {
+          "title": "What happens",
+          "text": "He sits on the wall, swinging his legs. He stands, takes a few steps, and starts to fly. While he’s in the air, the red sun turns yellow. When he lands, it’s red again.\n\nThen he goes in through the door. You see his shadow at the window for a moment, and the lights upstairs go out."
+        }
+      ]
+    }
+  },
+  {
+    "type": "project",
     "slug": "muzdan-films",
     "position": 42,
     "status": "published",
@@ -3467,6 +3568,114 @@
   },
   {
     "type": "post",
+    "slug": "places-we-carry",
+    "position": 24,
+    "status": "published",
+    "data": {
+      "number": 0,
+      "title": "The Places We Carry; Can Our Memories Have Roots?",
+      "titleEn": "",
+      "lang": "en",
+      "shelf": "unscripted",
+      "topic": "Poem",
+      "excerpt": "On envying a tree by the river for knowing where it belongs.",
+      "image": {
+        "src": "/work/essay-places-we-carry.webp",
+        "alt": "Cover of The Places We Carry: a potted plant with a long winding stem on green",
+        "width": 673,
+        "height": 871
+      },
+      "slides": [],
+      "body": "I remember the first time I felt lost,\nGot dressed up, went out, and I saw it there,\nStanding still, alongside the running waters,\nLeaned up to it,\nWished I was one of the leaves,\nTo feel the breeze of summer,\nFeel the sunlight on my skin…",
+      "paperLink": "",
+      "elsewhere": "https://sugarfreetalks.blogspot.com/2026/10/the-places-we-carry-can-our-memories.html",
+      "question": "",
+      "sources": []
+    }
+  },
+  {
+    "type": "post",
+    "slug": "between-the-lines",
+    "position": 26,
+    "status": "published",
+    "data": {
+      "number": 0,
+      "title": "Between the Lines: Finding Myself in Their Words",
+      "titleEn": "",
+      "lang": "en",
+      "shelf": "unscripted",
+      "topic": "Essay",
+      "excerpt": "On growing up quiet, and finding myself in books.",
+      "image": {
+        "src": "/work/essay-between-the-lines.webp",
+        "alt": "Cover of the essay Between the Lines: blue handwriting and flowers on lined paper",
+        "width": 654,
+        "height": 871
+      },
+      "slides": [],
+      "body": "## My childhood behind the scenes\n\nBorn in 2001, I was the older child with one brother, a quiet kid lost in hundreds of thoughts.\n\nMy biggest problem was that I had never been able to express myself, my feelings, or even play with other kids.\n\nOne thing was always there: I didn’t belong.\n\nIn fact, I remember my first chosen book—not a novel—Mustafa Mahmoud’s. I can’t recall the book’s title, but I vividly remember the way it made me feel.\n\nIt was like a window had been flung open in my mind, letting in the light I hadn’t realised I needed.\n\nI wasn’t just missing out on reading a good book; I was missing a way to see myself reflected to me—a mirror I never knew I needed.\n\nAnd since then, I can say books have become my sanctuary. They didn’t judge me for being quiet or for not having an interest in playing a silly game.\n\nThey gave me a space to exist, to feel understood.",
+      "paperLink": "",
+      "elsewhere": "https://sugarfreetalks.blogspot.com/2026/09/between-lines-finding-myself-in-their.html",
+      "question": "",
+      "sources": []
+    }
+  },
+  {
+    "type": "post",
+    "slug": "between-stations",
+    "position": 28,
+    "status": "published",
+    "data": {
+      "number": 0,
+      "title": "Between Stations",
+      "titleEn": "",
+      "lang": "en",
+      "shelf": "unscripted",
+      "topic": "Poem",
+      "excerpt": "On the stretch between who you were and who you’re becoming.",
+      "image": {
+        "src": "/work/essay-between-stations.webp",
+        "alt": "Cover of the poem Between Stations: an empty metro platform with a sign that says See You Soon",
+        "width": 870,
+        "height": 870
+      },
+      "slides": [],
+      "body": "That strange period in life when you are no longer who you used to be,\nBut you are not entirely sure who you are becoming either,\nYou notice it in small things first,\nThe things you enjoy start to change.\nSome people feel closer,\nOthers slowly stop feeling like home.\nPlaces you once loved suddenly feel unfamiliar\nAlso, somewhere completely new can feel strangely right.\nYou become less interested in explaining yourself.\nLess interested in being understood by everyone.\nFor a long time, I thought growing meant becoming more certain,\nKnowing what I wanted,\nKnowing where I was going,\nHaving answers when people asked about the future.\nBut life has made me question that so badly,\nMaybe growing is not about becoming certain,\nMaybe it is about becoming honest…",
+      "paperLink": "",
+      "elsewhere": "https://sugarfreetalks.blogspot.com/2026/09/between-stations.html",
+      "question": "",
+      "sources": []
+    }
+  },
+  {
+    "type": "post",
+    "slug": "rephrased-voices",
+    "position": 29,
+    "status": "published",
+    "data": {
+      "number": 0,
+      "title": "Rephrased Voices",
+      "titleEn": "",
+      "lang": "en",
+      "shelf": "unscripted",
+      "topic": "Poem",
+      "excerpt": "On a child, and what kind words turn into when she hears them again.",
+      "image": {
+        "src": "/work/essay-rephrased-voices.webp",
+        "alt": "Cover of the poem Rephrased Voices: orange flowers on pale blue",
+        "width": 872,
+        "height": 871
+      },
+      "slides": [],
+      "body": "A thousand years ago inside a child’s head,\nIt seemed so easy,\nSeemed too bright,\nIt repeated to her all the time:\n\n‘You is different\nYou is beautiful\nYou is smart’\n\nShe tried to believe,\nTried to listen,\nTried to do,\nTried to carry the world on her shoulder and go on…",
+      "paperLink": "",
+      "elsewhere": "https://sugarfreetalks.blogspot.com/2026/09/rephrased-voices.html",
+      "question": "",
+      "sources": []
+    }
+  },
+  {
+    "type": "post",
     "slug": "stitched-in",
     "position": 30,
     "status": "published",
@@ -3484,7 +3693,7 @@
         "width": 480,
         "height": 483
       },
-      "body": "What local fashion brands say about who we are.",
+      "body": "**We don’t usually think of clothes as a language.**\n\nWe think of them as practical things: something to wear to work, a wedding, a night out, or a day when we simply want to feel good about ourselves.\n\nBut look a little closer, and clothing has always been saying something.\n\nSometimes it tells people where we come from.\n\nSometimes it tells them who we want to be.\n\nSometimes it tells them which jokes we understand, which communities we belong to, or even which values we refuse to compromise on.\n\nIn Egypt, that language is becoming especially interesting.\n\nA new generation of local fashion brands is moving beyond the idea that Egyptian identity has to mean pyramids, hieroglyphics, and pharaonic symbols.\n\nInstead, they are looking at the Egypt people actually live in: its neighbourhoods, dialects, crafts, subcultures, rituals, communities, and contradictions.",
       "elsewhere": "https://sugarfreetalks.blogspot.com/2026/09/stitched-in-what-egyptian-local-brands.html",
       "question": "",
       "sources": []
@@ -3509,7 +3718,7 @@
         "width": 760,
         "height": 1145
       },
-      "body": "Why jewellery is a choice before it’s an ornament.",
+      "body": "**Before jewellery is gold, silver, stone, or resin, it is a choice.**\n\nThe piece we reach for can say something about where we come from, what we value, what we remember, or how we want to be seen.\n\nIn Egypt, that choice has always carried meaning.\n\nJewellery can be part of a wedding, a family tradition, a craft passed between generations, or a way of holding onto value.\n\nBut it can also be much more personal: a strange shape you cannot stop thinking about, a stone whose colour feels like you, or a piece that simply becomes part of your everyday identity.",
       "elsewhere": "https://sugarfreetalks.blogspot.com/2026/09/what-we-wear-what-we-carry-jewellery.html",
       "question": "",
       "sources": []
@@ -5521,6 +5730,7 @@
       "includes": [],
       "proof": [
         "muzdan-films",
+        "painting",
         "planner"
       ]
     }
@@ -5538,6 +5748,30 @@
       "images": [],
       "linkLabel": "Read the issue behind it",
       "linkHref": "/pov/market-before-product"
+    }
+  },
+  {
+    "type": "section",
+    "slug": "painting",
+    "position": 20,
+    "status": "published",
+    "data": {
+      "page": "home",
+      "title": "I painted this. Now it moves.",
+      "layout": "image-right",
+      "body": "A lost human being sits on a fence at the edge of the world. He’s lonely, and he’s waiting for something, but he doesn’t know what it is. So he gets up and flies around, searching for himself.",
+      "images": [],
+      "videos": [
+        {
+          "title": "A clip of my painting: the figure flying past the sun",
+          "src": "/video/painting-clip.mp4",
+          "poster": "/work/painting-clip.webp",
+          "width": 660,
+          "height": 880
+        }
+      ],
+      "linkLabel": "Watch it with sound",
+      "linkHref": "/work/painting"
     }
   }
 ]

@@ -1,4 +1,4 @@
-import type { Shot } from "./media";
+import type { Clip, Shot } from "./media";
 
 export interface SitePage {
   slug: string;
@@ -64,6 +64,8 @@ export interface Section {
   body: string;
   layout: SectionLayout;
   images: readonly Shot[];
+  /** A short clip that plays by itself, silently. It stands where the picture would. */
+  videos: readonly Clip[];
   linkLabel: string;
   linkHref: string;
 }

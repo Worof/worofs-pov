@@ -7,7 +7,7 @@ import type { Lang } from "./lang";
  */
 const EN = {
   "Header and footer": {
-    skip: "Skip to content", home: "Worof’s POV, home", sound: "Sound", soundOn: "Sound is on", soundOff: "Sound is off", menu: "Menu", close: "Close", main: "Main",
+    skip: "Skip to content", home: "Worof’s POV, home", sound: "Sound", soundOn: "Sound is on", soundOff: "Sound is off", playClip: "Play", pauseClip: "Pause", menu: "Menu", close: "Close", main: "Main",
     toDay: "Switch to day", toNight: "Switch to night", otherLanguage: "عربي", otherLanguageShort: "عربي", otherLanguageHint: "Read the site in Arabic",
   },
   "Page not found": { lostTitle: "Out of frame", lostText: "There’s nothing at this address. The river is this way.", lostGo: "Back to the Nile" },
@@ -45,7 +45,7 @@ const EN = {
   },
   "Message pop-up": { writeText: "Two lines are enough. Tell me what you’re working on, or what’s bothering you.", yourName: "Your name", yourEmail: "Your email", yourMessage: "Your message", send: "Send", sending: "Sending…", writePromise: "I use your email only to answer you.", sentTitle: "It’s on its way", sentText: "Thank you. I read every message myself, and I’ll answer to the email you left.", sendFailed: "It didn’t send. Try again, or write to" },
   Blog: { blogSections: "Blog sections", emptyShelf: "Nothing on this shelf yet.", morePosts: "More posts", posts: "Posts", loose: "Loose pages", on: "On {host}", subscribe: "Subscribe" },
-  "Inside a post": { postAsk: "A question for you", postReply: "Continue on LinkedIn", postSources: "Sources and further reading", postPaper: "Open the paper", postAll: "All posts", postJoin: "Get the next issue", postJoinText: "One idea from between marketing, AI and engineering, and something to try with it." },
+  "Inside a post": { postAsk: "A question for you", postReply: "Continue on LinkedIn", postSources: "Sources and further reading", postPaper: "Open the paper", postPart: "That was one part of it. The rest is on {host}.", postFull: "Read the full blog", postAll: "All posts", postJoin: "Get the next issue", postJoinText: "One idea from between marketing, AI and engineering, and something to try with it." },
 } as const;
 
 type Texts = typeof EN;
@@ -54,7 +54,7 @@ type Base = EnglishKey extends infer K ? (K extends `${infer B}.many` ? B : neve
 type ArabicKey = EnglishKey | `${Base}.two` | `${Base}.few`;
 
 const AR: Record<ArabicKey, string> = {
-  skip: "انتقل إلى المحتوى", home: "Worof’s POV، الرئيسية", sound: "الصوت", soundOn: "الصوت يعمل", soundOff: "الصوت مغلق", menu: "القائمة", close: "إغلاق", main: "القائمة الرئيسية",
+  skip: "انتقل إلى المحتوى", home: "Worof’s POV، الرئيسية", sound: "الصوت", soundOn: "الصوت يعمل", soundOff: "الصوت مغلق", playClip: "تشغيل", pauseClip: "إيقاف", menu: "القائمة", close: "إغلاق", main: "القائمة الرئيسية",
   toDay: "بدّل إلى النهار", toNight: "بدّل إلى الليل", otherLanguage: "English", otherLanguageShort: "EN", otherLanguageHint: "اقرأ الموقع بالإنجليزية",
   lostTitle: "خارج الكادر", lostText: "لا يوجد شيء في هذا العنوان. النهر من هنا.", lostGo: "عودة إلى النيل",
   scene: "وروف على النيل وحولها أشياؤها",
@@ -85,7 +85,7 @@ const AR: Record<ArabicKey, string> = {
   subject: "بخصوص: {t}",
   writeText: "سطران يكفيان. احكِ لي عمّا تعمل عليه، أو عمّا يشغلك.", yourName: "اسمك", yourEmail: "بريدك الإلكتروني", yourMessage: "رسالتك", send: "أرسل", sending: "جارٍ الإرسال…", writePromise: "أستخدم بريدك للرد عليك فقط.", sentTitle: "رسالتك في الطريق", sentText: "شكرًا لك. أقرأ كل رسالة بنفسي، وسأردّ على البريد الذي تركته.", sendFailed: "لم تُرسَل. حاول مرة أخرى، أو اكتب إلى",
   blogSections: "أقسام المدونة", emptyShelf: "هذا الرف فارغ حتى الآن.", morePosts: "مقالات أخرى", posts: "المقالات", loose: "أوراق متفرقة", on: "على {host}", subscribe: "اشترك",
-  postAsk: "سؤال ليك", postReply: "نكمّل على LinkedIn", postSources: "مصادر وقراءة أكتر", postPaper: "اقرأ الورقة", postAll: "كل المدونة", postJoin: "العدد الجاي يوصلك", postJoinText: "فكرة واحدة من بين التسويق والـ AI والهندسة، وحاجة تجربها بنفسك.",
+  postAsk: "سؤال ليك", postReply: "نكمّل على LinkedIn", postSources: "مصادر وقراءة أكتر", postPaper: "اقرأ الورقة", postPart: "ده كان جزء منها. الباقي على {host}.", postFull: "اقرأ المدونة كاملة", postAll: "كل المدونة", postJoin: "العدد الجاي يوصلك", postJoinText: "فكرة واحدة من بين التسويق والـ AI والهندسة، وحاجة تجربها بنفسك.",
 };
 
 export type TextKey = ArabicKey;

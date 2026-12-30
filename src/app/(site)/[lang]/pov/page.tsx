@@ -23,7 +23,7 @@ function PostCard({ post: i, t }: { post: Issue; t: Words }) {
       <span><h3 lang={i.lang}>{i.title}</h3><p>{i.excerpt}</p>{i.lang === "ar" && i.titleEn && <p lang="en" dir="ltr" className={styles.en}>{i.titleEn}</p>}{i.elsewhere && <p className={styles.en}>{t.on(new URL(i.elsewhere).hostname.replace(/^www\./, ""))}</p>}</span>
     </>
   );
-  return i.elsewhere ? <a href={i.elsewhere} {...look}>{inside}</a> : <ShutterLink href={`/pov/${i.slug}`} {...look}>{inside}</ShutterLink>;
+  return <ShutterLink href={`/pov/${i.slug}`} {...look}>{inside}</ShutterLink>;
 }
 
 /** The blog as shelves. Each one, its order and its words come from the studio. */

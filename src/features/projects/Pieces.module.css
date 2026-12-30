@@ -12,6 +12,7 @@
 .pieces h4, .reels h4 { margin: 0; font: 400 1.75rem/1.1 var(--display); } .pieces p, .reels p { margin-top: 0; color: var(--soft); font-size: 1rem; margin-bottom: 6px; }
 .pieces :global(.btn), .reels :global(.btn) { margin-top: auto; }
 .reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 330px)); gap: 44px 36px; margin-block: 8px clamp(40px, 6vw, 72px); }
+.reels:has(> :only-child) { grid-template-columns: minmax(0, 440px); }
 .reels video { display: block; margin: 4px; width: calc(100% - 8px); height: auto; background: #101f31; box-shadow: var(--frame-ink); }
 /* On a phone a set of pieces is swiped sideways, so the page stays a sensible length. */
 @media (max-width: 620px) {

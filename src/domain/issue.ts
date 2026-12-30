@@ -19,7 +19,7 @@ export interface Issue {
   shelf: string;
   file?: Paper;
   paperLink: string;
-  /** Where it was published, if not here. */
+  /** Where the full piece was published, if not here. This page then holds a part of it. */
   elsewhere: string;
   image?: Shot;
   /** Pages of a carousel. A post that has them shows them in place of its cover. */

@@ -214,3 +214,21 @@ test("a carousel can be stepped through to its last slide", async ({ page }) => 
   await expect(carousel.getByText("5 / 5")).toBeVisible();
   await expect(carousel.getByRole("button", { name: "Next" })).toBeDisabled();
 });
+
+test("an essay from another site shows a part and leads to the rest", async ({ page }) => {
+  await page.goto("/pov");
+  await page.getByRole("link", { name: /Between Stations/ }).click();
+  await expect(page.getByText("no longer who you used to be")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Read the full blog" })).toHaveAttribute("href", "https://sugarfreetalks.blogspot.com/2026/09/between-stations.html");
+});
+
+test("the painting moves on the home page, can be stopped, and leads to the film", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const clip = page.locator("#painting");
+  await clip.scrollIntoViewIfNeeded();
+  await clip.getByRole("button", { name: "Pause" }).click();
+  await expect(clip.getByRole("button", { name: "Play" })).toBeVisible();
+  await clip.getByRole("link", { name: "Watch it with sound" }).click();
+  await expect(page.locator("video[controls]")).toBeVisible();
+});

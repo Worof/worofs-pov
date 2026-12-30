@@ -167,7 +167,8 @@ test("the studio fits a phone", async ({ page }) => {
 /** Drags a grip with a real mouse, a little at a time. */
 async function dragTo(page: Page, grip: RegExp | string, y: (box: { y: number; height: number }) => number, over: string) {
   const from = page.getByRole("button", { name: grip });
-  await from.scrollIntoViewIfNeeded();
+  // Clear of the save bar at the bottom.
+  await from.evaluate((el) => el.scrollIntoView({ block: "center" }));
   const a = (await from.boundingBox())!, b = (await page.getByRole("button", { name: over }).boundingBox())!;
   await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
   await page.mouse.down();

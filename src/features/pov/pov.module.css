@@ -8,5 +8,5 @@
 .text .sources { list-style: none; padding: 0; gap: 16px; } .sources a { display: block; text-align: start; line-height: 1.5; font-weight: 600; } .sources span { font-size: 1rem; color: var(--soft); }
 .issue .cover { max-width: 60rem; height: auto; border: 4px solid var(--line); margin-bottom: 48px; }
 .issue[dir="ltr"] { line-height: 1.7; } .issue[dir="ltr"] .text { line-height: 1.75; }
-.text h3 { font-size: 1.35rem; margin-top: 14px; }
+.text > p { white-space: pre-line; } .text h3 { font-size: 1.35rem; margin-top: 14px; }
 .issue .end { max-width: 60rem; margin-top: 64px; }

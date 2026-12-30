@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { IssueView } from "@/features/pov/IssueView";
 import { readSlug } from "@/lib/text";
 import type { Lang } from "@/i18n/lang";
@@ -11,7 +11,7 @@ export const generateStaticParams = async () => (await content("en").issues.all(
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   const i = await content(lang).issues.bySlug(readSlug(slug));
-  return i ? { title: i.title, description: i.excerpt, alternates: { canonical: `/pov/${i.slug}` }, openGraph: i.image ? { title: i.title, description: i.excerpt, images: [i.image.src] } : undefined } : {};
+  return i ? { title: i.title, description: i.excerpt, alternates: { canonical: i.elsewhere || `/pov/${i.slug}` }, openGraph: i.image ? { title: i.title, description: i.excerpt, images: [i.image.src] } : undefined } : {};
 }
 
 export default async function IssuePage({ params }: Props) {
@@ -19,6 +19,5 @@ export default async function IssuePage({ params }: Props) {
   const { issues, profile } = content(lang);
   const [issue, settings] = await Promise.all([issues.bySlug(readSlug(slug)), profile.settings()]);
   if (!issue) notFound();
-  if (issue.elsewhere) redirect(issue.elsewhere);
   return <IssueView issue={issue} linkedin={settings.linkedin} newsletter={settings.newsletterLink} t={await content(issue.lang).frame.words()} />;
 }
