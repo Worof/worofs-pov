@@ -22,6 +22,9 @@ function tooMany(who: string, now = Date.now()): boolean {
   return false;
 }
 
+/** "The draft is below", in either language. */
+const PROMISE = /\bdraft\b[^.\n]{0,40}\bbelow\b|\bbelow\b[^.\n]{0,40}\bdraft\b|مسود[ةه]/i;
+
 /** Good answers to the ready-made questions, kept for an hour. Only those: nothing a visitor typed is ever kept. */
 const ready = new Map<string, { at: number; pieces: Piece[] }>();
 
@@ -82,6 +85,8 @@ export async function POST(request: Request) {
         const { text: held, letter } = letters.end();
         const rest = gate.push(held + (spoken || held.trim() ? "" : answer)) + gate.end();
         if (letter && !cards.some((c) => "draft" in c)) cards.unshift({ draft: readDraft(letter, turns!) });
+        // A promise is kept: the visitor's own words stand in for the draft that never came.
+        if (PROMISE.test(pieces.map((p) => ("text" in p ? p.text : "")).join("") + rest) && !cards.some((c) => "draft" in c)) cards.unshift({ draft: readDraft({ message: question }, turns!) });
         if (rest) { spoken = true; pieces.push({ text: rest }); yield { text: rest }; }
         if (seen && spoken) ready.set(seen, { at: Date.now(), pieces: [...pieces, ...cards] });
       } catch (e) {

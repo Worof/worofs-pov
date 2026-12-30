@@ -148,6 +148,11 @@ describe("the route", () => {
     expect(await pieces(await ask(question("Is she a fit to lead our team?")))).toEqual([{ text: "Yes. She led a team at [Kwefi](/work/kwefi)." }, draft]);
     expect(await pieces(await ask(question("Is she a fit to lead our team?")))).toEqual([{ text: "She does." }, draft]);
   });
+  it("keeps a promise of a draft that the model forgot", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "secret");
+    vi.stubGlobal("fetch", google(event({ content: "Yes, she fits. A draft is below for you to check." })));
+    expect(await pieces(await ask(question("Is she a fit for our team?")))).toContainEqual({ draft: { name: "", email: "", about: "", message: "Is she a fit for our team?" } });
+  });
   it("puts words beside a card that came alone", async () => {
     vi.stubEnv("GEMINI_API_KEY", "secret");
     vi.stubGlobal("fetch", google(event({ tool_calls: [{ index: 0, function: { name: "offer_call", arguments: "" } }] })));
