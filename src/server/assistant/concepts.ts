@@ -1,0 +1,23 @@
+/** Families of words visitors use for the same thing, in both languages. A question with one of them also looks for the others. */
+export const CONCEPTS: readonly string[] = [
+  "kid kids child children school pupil أطفال طفل للأطفال أولاد مدرسة مدرستنا تلاميذ",
+  "chatbot bot conversational rag شات بوت شاتبوت روبوت محادثة",
+  "agent agents multi-agent orchestration automate automation وكيل وكلاء أتمتة",
+  "video videos film films reel teaser documentary فيديو فيديوهات فيلم فيلمان تيزر مونتاج",
+  "saudi gulf khaleeji emirates uae kuwait qatar سعودي السعودية خليج الخليج خليجي الخليجية خليجية الإمارات",
+  "jewelry jewellery gold مجوهرات ذهب دهب إكسسوارات",
+  "loyal loyalty retention return repeat churn leave segment segmentation rfm ولاء عملاء عملائي يرجع بيرجع يشتري شريحة تقسيم",
+  "budget channel spend mix mmm attribution ميزانية قناة قنوات الإعلانات",
+  "image images photo recognition classifier classify vision صور صورة مصنف تصنيف",
+  "google seo search rank ranked ranking سيو جوجل محركات بحث تصدر",
+  "shop store ecommerce e-commerce order orders product products متجر محل منتج منتجات للمنتجات أونلاين",
+  "description descriptions copy copywriter copywriting slogan website وصف كتابة كاتبة إعلانية نصوص",
+  "convert conversion conversions buys sell sales مبيعات بيع البيع تحويل",
+  "hotel travel booking airbnb appointment appointments clinic patient patients reservation حجز حجوزات فندق سفر عيادة مرضى مواعيد",
+  "app application mobile تطبيق تطبيقات",
+  "campaign campaigns ad ads advertising حملة حملات إعلان إعلانات",
+  "brand branding identity علامة براند هوية",
+  "lead led team manager leadership فريق فريقا قائدة قادت قيادة إدارة",
+  "data analysis analytics analyst dashboard بيانات تحليل تحليلات",
+  "newsletter article articles blog write written مقال مقالات مدونة نشرة",
+];

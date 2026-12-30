@@ -1,12 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/assistant/route";
-import { readDraft, readTurns, type Piece } from "@/domain/assistant";
+import { readDraft, readTurns, type Piece, type Turn } from "@/domain/assistant";
 import { mostly } from "@/lib/text";
 import { words } from "@/i18n/words";
 import { find, know, terms } from "@/server/assistant/knowledge";
 import { LinkGate } from "@/server/assistant/links";
 import { brief } from "@/server/assistant/model";
-import { answerPlainly } from "@/server/assistant/plain";
+import { focus, route } from "@/server/assistant/focus";
+import { answerPlainly, reflex } from "@/server/assistant/plain";
+import { QUESTIONS } from "../fixtures/questions";
 
 const en = await know("en"), ar = await know("ar");
 const plainly = (q: string) => answerPlainly(en, q, words("en"));
@@ -29,10 +31,11 @@ describe("what the assistant knows", () => {
     expect(terms("الخدمات والشركة")).toEqual(terms("خدمات شركه"));
   });
   it("goes to the model with the rules, and stays a reasonable size", () => {
-    const [system, last] = brief(en, [{ from: "visitor", text: "Tell me about Hadota" }], "en");
+    const asked: Turn[] = [{ from: "visitor", text: "Tell me about Hadota" }];
+    const [system, last] = brief(en, asked, "en", focus(en, asked));
     expect(system!.content).toContain("never promise anything for her");
     expect(system!.content).toContain("### Hadota (/work/hadota)");
-    expect(system!.content.length).toBeLessThan(70_000);
+    expect(system!.content.length).toBeLessThan(26_000);
     expect(last).toEqual({ role: "user", content: "Tell me about Hadota" });
   });
 });
@@ -119,5 +122,31 @@ describe("the route", () => {
     const all = [];
     for (let i = 0; i < 11; i++) all.push((await ask(question("hi"), { "x-real-ip": "flood" })).status);
     expect([all[9], all[10]]).toEqual([200, 429]);
+  });
+});
+
+describe("focus", () => {
+  const talk = (...said: string[]) => said.map((text, i) => ({ from: i % 2 ? "assistant" as const : "visitor" as const, text }));
+  const knowing = (q: string) => (/[\u0600-\u06ff]/.test(q) ? ar : en);
+  it("sends each question to the right expert", () => {
+    expect(QUESTIONS.filter(([q, expert]) => route(question(q) as Turn[]) !== expert).map(([q, e]) => `${q} (${e}) → ${route(question(q) as Turn[])}`)).toEqual([]);
+  });
+  it("puts a page that holds the answer in front of the model", () => {
+    const missed = QUESTIONS.filter(([q, , ...pages]) => pages.length && !pages.some((p) => focus(knowing(q), question(q) as Turn[]).facts.includes(`(${p})\n`))).map(([q]) => `${q} → ${[...focus(knowing(q), question(q) as Turn[]).facts.matchAll(/^### .*\((.*)\)$/gm)].map((m) => m[1])}`);
+    expect(missed).toEqual([]);
+  });
+  it("follows the conversation: a short follow-up keeps its expert and the page just named", () => {
+    const f = focus(en, talk("What is Fahman?", "A reading tutor: [Fahman](/work/fahman).", "How did she test it?") as Turn[]);
+    expect(f.facts).toContain("(/work/fahman)\n");
+    expect(route(talk("I run a clinic and need help with bookings", "What gets in the way?", "it is mostly phone calls") as Turn[])).toBe("idea");
+  });
+  it("starts small questions on the lightest model, and thinks longer about ideas", () => {
+    expect(focus(en, question("Where did she study?") as Turn[])).toMatchObject({ light: true, effort: "minimal" });
+    expect(focus(en, question("I run a clinic and patients miss appointments") as Turn[])).toMatchObject({ light: false, effort: "low" });
+  });
+  it("answers a hello and a booking at once", () => {
+    expect(reflex(en, "hi", words("en"))).toEqual([{ text: en.me.greeting }]);
+    expect(reflex(en, "Can I book a call?", words("en"))).toContainEqual({ call: true });
+    expect(reflex(en, "hi, does she do SEO?", words("en"))).toBeNull();
   });
 });

@@ -30,6 +30,7 @@ export function Chat({ me, email, booking, thinks, onClose }: AssistantProps & {
   // On a phone it fills the screen and holds the focus; on a wide screen the page beside it stays in use.
   useEffect(() => {
     const el = box.current!;
+    void fetch("/api/assistant").catch(() => {});
     if (small()) el.showModal(); else el.show();
     if (matchMedia("(pointer: fine)").matches) field.current?.focus(); else el.focus();
     // The keyboard of a phone covers the page without telling it, so the window follows the part that is still visible.

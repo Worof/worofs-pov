@@ -1,5 +1,6 @@
 import { plain, type Lang } from "@/i18n/lang";
 import { content } from "@/repositories";
+import { CONCEPTS } from "./concepts";
 
 /** One page of the site, as the assistant knows it. */
 export interface Doc {
@@ -10,6 +11,8 @@ export interface Doc {
   brief: string;
   /** Everything it says. */
   text: string;
+  /** Its title and line in the other language, so a question in Arabic finds a page by its English words too. */
+  also?: string;
 }
 
 export type Knowledge = Awaited<ReturnType<typeof know>>;
@@ -17,6 +20,12 @@ const join = (parts: readonly (string | undefined)[], by = " ") => parts.filter(
 
 /** Everything published on the site, in one language. It is read again for each question, so an edit in the studio is known at once. */
 export async function know(lang: Lang) {
+  const [here, there] = await Promise.all([read(lang), read(lang === "ar" ? "en" : "ar")]);
+  // Both languages list the same entries in the same order.
+  return { ...here, docs: here.docs.map((d, i): Doc => { const o = there.docs[i]; return o?.kind === d.kind && o.title + o.brief !== d.title + d.brief ? { ...d, also: `${o.title} ${o.brief}` } : d; }) };
+}
+
+async function read(lang: Lang) {
   const { projects, issues, profile, services, frame } = content(lang);
   const [settings, me, all, posts, offers, roles, education, certificates, tools, interests] = await Promise.all([
     profile.settings(), frame.assistant(), projects.all(), issues.all(), services.all(), profile.roles(), profile.education(), profile.certificates(), profile.tools(), profile.interests(),
@@ -47,20 +56,54 @@ export function tidy(href: string): string {
   return h.startsWith("/") ? plain(h).replace(/(.)\/$/, "$1") : h.replace(/\/$/, "");
 }
 
-const SMALL = new Set("a about an and any are as at be been by can could did do does for from give had has have he her hers him his how i im in is it its know like make me more most my of on one or our out please s she show so some tell than that the their them there these they this to us want was we were what when where which who why will with work worked worof would you your في من على عن الى إلى هل ما ماذا هي هو مع عند كان كانت ايه إيه ازاي إزاي انا أنا عايز عايزة عاوز اريد أريد وروف التي الذي هذا هذه او أو ان أن لي لها عمل اعمال".split(" "));
+const SMALL = new Set("a about an and any are as at be been by can could did do does for from give had has have he her hers him his how i im in is it its know like make me more most my of on one or our out please s she show so some tell than that the their them there these they this to us want was we were what when where which who why will with work worked worof would you your في من على عن الى إلى هل ما ماذا هي هو مع عند كان كانت ايه إيه ازاي إزاي انا أنا عايز عايزة عاوز اريد أريد وروف التي الذي هذا هذه او أو ان أن لي لها عمل اعمال عملت شغل عندها عنده حاجه شيء قبل كده ده دي اللي فيه اكتر فين مين منين تاني يا".split(" "));
 /** Words as they are compared: no accents, one spelling of alef and taa marbuta, no "the", no plural s. */
 export function terms(text: string): string[] {
   return (text.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u0640’']/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").match(/[\p{L}\p{N}+#]+/gu) ?? [])
     .filter((w) => !SMALL.has(w)).map((w) => w.replace(/^(?:وال|بال|لل|ال)(?=.{3})/, "").replace(/(?<=[a-z]{3})(?:ies)$/, "y").replace(/(?<=[a-z]{3}[^s])s$/, "")).filter((w) => w.length > 1 && !SMALL.has(w));
 }
 
+/** What each word of a question weighs. Its close relatives weigh half: someone who asks about "kids" also means "children". */
+export function weigh(question: string, share = 1, into = new Map<string, number>()): Map<string, number> {
+  const add = (w: string, n: number) => into.set(w, Math.max(into.get(w) ?? 0, n));
+  const asked = new Set(terms(question));
+  for (const w of asked) add(w, share);
+  for (const group of FAMILIES) if ([...group].some((w) => asked.has(w))) for (const w of group) add(w, share / 2);
+  return into;
+}
+const FAMILIES = CONCEPTS.map((words) => new Set(terms(words)));
+
+/** A question, or the words it is made of with the weight of each. */
+export type Asked = string | ReadonlyMap<string, number>;
+const seen = new WeakMap<Doc, { title: Set<string>; brief: Set<string>; text: Set<string> }>();
+const wordsOf = (d: Doc) => { let w = seen.get(d); if (!w) seen.set(d, w = { title: new Set(terms(d.title)), brief: new Set(terms(`${d.brief} ${d.also ?? ""}`)), text: new Set(terms(d.text)) }); return w; };
+
 /** The pages closest to what was asked, best first. A rare word counts for more, and a word in the title counts most. */
-export function find(docs: readonly Doc[], question: string, most: number): Doc[] {
-  const asked = [...new Set(terms(question))];
+export function find(docs: readonly Doc[], question: Asked, most: number): Doc[] {
+  const asked = [...(typeof question === "string" ? weigh(question) : question)];
   if (!asked.length) return [];
-  const read = docs.map((d) => ({ d, title: new Set(terms(d.title)), brief: new Set(terms(d.brief)), text: new Set(terms(d.text)) }));
-  const weight = new Map(asked.map((w) => [w, Math.log(1 + docs.length / (1 + read.filter((r) => r.text.has(w) || r.title.has(w)).length))]));
-  // One shared word in a long text is chance. Two, or one in the title, is a match.
-  return read.filter((r) => asked.some((w) => r.title.has(w)) || asked.filter((w) => r.text.has(w)).length >= Math.min(2, asked.length)).map(({ d, title, brief, text }) => ({ d, score: asked.reduce((sum, w) => sum + weight.get(w)! * (title.has(w) ? 4 : brief.has(w) ? 2 : text.has(w) ? 1 : 0), 0) }))
-    .filter((r) => r.score > 1.5).sort((a, b) => b.score - a.score).slice(0, most).map((r) => r.d);
+  const read = docs.map((d) => ({ d, ...wordsOf(d) }));
+  const rare = new Map(asked.map(([w]) => [w, Math.log(1 + docs.length / (1 + read.filter((r) => r.text.has(w) || r.brief.has(w) || r.title.has(w)).length))]));
+  return read.flatMap(({ d, title, brief, text }) => {
+    let score = 0, met = 0, direct = false;
+    for (const [w, share] of asked) {
+      const place = title.has(w) ? 4 : brief.has(w) ? 2.5 : text.has(w) ? 1 : 0;
+      if (!place) continue;
+      met += share; direct ||= place > 1;
+      score += rare.get(w)! * share * place;
+    }
+    // One shared word in a long text is chance. Two, or one in what the page is about, is a match.
+    return direct || met >= Math.min(2, asked.length) ? [{ d, score }] : [];
+  }).filter((r) => r.score > 1.5).sort((a, b) => b.score - a.score).slice(0, most).map((r) => r.d);
+}
+
+/** The parts of a page that speak to the question, in their own order. The first line always stays: it says what the page is. */
+export function passages(d: Doc, asked: ReadonlyMap<string, number>, longest: number): string {
+  if (d.text.length <= longest) return d.text;
+  const lines = d.text.split(/\n+/).filter((l) => l.trim());
+  const ranked = lines.map((line, i) => ({ line, i, score: i < 2 ? Infinity : terms(line).reduce((n, w) => n + (asked.get(w) ?? 0), 0) / Math.sqrt(20 + line.length) })).sort((a, b) => b.score - a.score || a.i - b.i);
+  const kept: typeof ranked = [];
+  let size = 0;
+  for (const r of ranked) { const line = r.line.slice(0, 900); if (size + line.length > longest) continue; kept.push({ ...r, line }); size += line.length; }
+  return kept.sort((a, b) => a.i - b.i).map((r) => r.line).join("\n");
 }

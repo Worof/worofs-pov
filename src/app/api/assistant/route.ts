@@ -2,10 +2,11 @@ import { readDraft, readTurns, type Piece } from "@/domain/assistant";
 import { isLang } from "@/i18n/lang";
 import { isArabic } from "@/lib/text";
 import { content } from "@/repositories";
+import { focus } from "@/server/assistant/focus";
 import { know } from "@/server/assistant/knowledge";
 import { LinkGate } from "@/server/assistant/links";
 import { brief, canThink, think } from "@/server/assistant/model";
-import { answerPlainly } from "@/server/assistant/plain";
+import { answerPlainly, reflex } from "@/server/assistant/plain";
 
 export const maxDuration = 30;
 
@@ -18,6 +19,15 @@ function tooMany(who: string, now = Date.now()): boolean {
   if (times.length >= PER_DAY || times.filter((t) => now - t < MINUTE).length >= PER_MINUTE) return true;
   seen.set(who, [...times, now]);
   return false;
+}
+
+/** Good answers to the ready-made questions, kept for an hour. Only those: nothing a visitor typed is ever kept. */
+const ready = new Map<string, { at: number; pieces: Piece[] }>();
+
+/** The chat calls this as it opens, so the site is awake and the content read before the first question. */
+export async function GET() {
+  await Promise.all([know("en"), know("ar")]).catch(() => {});
+  return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
 }
 
 /** Answers a visitor, one JSON line at a time. Conversations are not kept anywhere. */
@@ -40,18 +50,26 @@ export async function POST(request: Request) {
   if (knowledge.me.hidden) return new Response(null, { status: 404 });
 
   async function* pieces(): AsyncGenerator<Piece> {
+    const quick = reflex(knowledge, question, t);
+    if (quick) return yield* quick;
     let spoken = false;
     if (canThink()) {
+      // An edit in the studio changes the facts, and with them the key.
+      const seen = turns!.length === 1 && knowledge.me.questions.includes(question) ? `${page}\n${question}\n${JSON.stringify(knowledge.docs).length}\n${JSON.stringify(knowledge.settings)}` : "";
+      const kept = ready.get(seen);
+      if (kept && Date.now() - kept.at < 60 * MINUTE) return yield* kept.pieces;
+      const pieces: Piece[] = [], began = performance.now(), look = focus(knowledge, turns!);
       const gate = new LinkGate(knowledge.links);
       const cards: Piece[] = [];
       try {
-        for await (const said of think(brief(knowledge, turns!, page as "en" | "ar"), request.signal)) {
-          if ("text" in said) { const text = gate.push(said.text); if (text) { spoken = true; yield { text }; } }
+        for await (const said of think(brief(knowledge, turns!, page as "en" | "ar", look), look, request.signal)) {
+          if ("text" in said) { const text = gate.push(said.text); if (text) { if (!spoken) console.info(`assistant: ${look.expert}, first words after ${Math.round(performance.now() - began)} ms`); spoken = true; pieces.push({ text }); yield { text }; } }
           else if (said.tool === "offer_call" && knowledge.settings.booking) cards.push({ call: true });
           else if (said.tool === "write_email") cards.push({ draft: readDraft(said.input, turns!) });
         }
         const rest = gate.end();
-        if (rest) { spoken = true; yield { text: rest }; }
+        if (rest) { spoken = true; pieces.push({ text: rest }); yield { text: rest }; }
+        if (seen && spoken) ready.set(seen, { at: Date.now(), pieces: [...pieces, ...cards] });
       } catch (e) {
         if (request.signal.aborted) return;
         console.error("The assistant answered without a model:", e);

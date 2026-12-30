@@ -9,27 +9,30 @@ const quote = (s: string) => `> ${s.replace(/\s*\n+\s*/g, " ")}`;
 /** The first sentence or so. */
 const short = (s: string) => { const one = /^.{20,}?[.!?؟](?=\s|$)/.exec(s)?.[0] ?? s; return one.length > 170 ? `${one.slice(0, 165).replace(/\s+\S*$/, "")}…` : one; };
 
-const ABOUT = {
+/** What a question is about, by the words people use for it. */
+export const ABOUT = {
   call: /\b(call|meet(ing)?|book|appointment|calendly|zoom|talk to (her|worof))\b|مكالم|ميعاد|موعد|احجز|أحجز|اجتماع|اكلمها|أكلمها/i,
   write: /\b(contact|e-?mail|message|write to|reach|get in touch|hire (her|you|worof))\b|تواصل|اتواصل|ايميل|إيميل|بريد|رسال|راسل/i,
-  money: /\b(price|pricing|cost|costs|rate|rates|salary|budget|fee|fees|charge|how much)\b|سعر|أسعار|اسعار|تكلف|مرتب|راتب|بكام|ميزاني/i,
+  money: /\b(price|pricing|cost|costs|rate|rates|salary|my budget|what budget|fee|fees|charge|how much)\b|سعر|أسعار|اسعار|تكلف|مرتب|راتب|بكام|ميزانيتي/i,
   open: /\b(available|availability|open to|notice period|relocat\w*|remote|full[- ]?time|part[- ]?time|freelance|start date|visa)\b|متاح|دوام|ريموت|عن بعد|فريلانس|تنتقل/i,
-  hiring: /\b(hiring|recruit\w*|vacancy|candidate|position|interview)\b|توظيف|موظف|وظيفة|مقابلة/i,
-  cv: /\b(cv|resume|résumé|experience|career|jobs?|worked (at|for)|background|companies)\b|سيرة|خبرة|خبرات|خبرتها|وظائف|شركات|اشتغلت/i,
+  hiring: /\b(hiring|(to|want to|need to) hire (a|an|someone)|recruit\w*|vacancy|candidate|position|interview|for (a|the|this) role)\b|توظيف|موظف|وظيفة|مقابلة|نبحث عن قائد/i,
+  cv: /\b(cv|resume|résumé|experience(?! (with|in|on)\b)|career|(her|last|current|previous|past) jobs?|jobs|worked (at|for)|background|which companies)\b|سيرة|خبرة|خبرات|خبرتها|وظائف|شركات|اشتغلت (فين|مع)/i,
   study: /\b(degree|study|studied|education|university|graduat\w*|certificat\w*|courses?)\b|دراس|درست|جامع|شهاد|كورس|تخرج/i,
   skills: /\b(skills?|tools?|stack|tech(nolog\w+)?|software|good at)\b|مهارات|أدوات|ادوات|برامج|تقنيات/i,
   tongues: /\b(languages?|speak|arabic|english|french|german)\b|لغات|تتكلم|تتحدث|بتتكلم/i,
   offers: /\b(services?|offer|help (me|us|my|our|with)|can (she|you|worof) (do|help)|what does she do|hire)\b|خدمات|تساعد|تقدم|تعمل ايه|تفعل/i,
   who: /\b(who (is|are)|about (her|worof|you)|herself|introduce)\b|مين|من هي|عنها|عرفني|عرّفني/i,
-  idea: /\b(i|we)( a|')?(m| am|re| are|ve| have)?\s+(need|want|looking|building|planning|thinking|trying|struggling|have|run|own|got)\b|\b(my|our) (shop|store|brand|business|company|clinic|app|idea|project|startup|team|website|product)\b|عايز|عاوز|محتاج|أحتاج|احتاج|أريد|اريد|نحتاج|عندي|عندنا|فكرة|فكرتي|مشروعي|شركتي|متجري/i,
+  idea: /\b(i|we)( a|')?(m| am|re| are|ve| have)?\s+(need|want|looking|building|planning|thinking|trying|struggling|have|run|own|got)\b|\b(my|our) (\w+ )?(shop|store|brand|business|company|clinic|restaurant|school|app|idea|project|startup|team|website|product|customers|clients)\b|\b(we.?re|i.?m) (a|an|running|launching|opening)\b|عايز|عاوز|محتاج|أحتاج|احتاج|أريد|اريد|نحتاج|عندي|عندنا|فكرة|فكرتي|مشروعي|شركتي|متجري/i,
 };
+
+/** Without the marks that change a word’s spelling but not its meaning. */
+export const bare = (question: string) => question.replace(/[\u064b-\u065f\u0640]/g, "").replace(/’/g, "'");
 
 /** Answers without a language model: it finds what was asked about and says it in the site’s own words. Used when there is no key, or when no model answers. */
 export function answerPlainly(k: Knowledge, question: string, t: Words): Piece[] {
   const { docs, settings: s, me } = k;
   const of = (kind: Doc["kind"]) => docs.filter((d) => d.kind === kind);
-  const bare = question.replace(/[\u064b-\u065f\u0640]/g, "").replace(/’/g, "'");
-  const is = (about: keyof typeof ABOUT) => ABOUT[about].test(bare);
+  const is = (about: keyof typeof ABOUT) => ABOUT[about].test(bare(question));
   const best = (kind: Doc["kind"]) => find(docs, question, docs.length).find((d) => d.kind === kind);
   const say = (...parts: string[]): Piece => ({ text: parts.filter(Boolean).join("\n\n") });
   const draft = (about = "", message = ""): Piece => ({ draft: { name: "", email: /[^@\s,;<>"]+@[^@\s,;<>"]+\.[a-z]{2,}/i.exec(question)?.[0] ?? "", about, message } satisfies Draft });
@@ -61,6 +64,14 @@ export function answerPlainly(k: Knowledge, question: string, t: Words): Piece[]
   const named = near.find((d) => terms(d.title).length > 0 && terms(d.title).every((w) => terms(question).includes(w)));
   if (named) return [say(`**${link(named)}**`, quote(named.brief))];
   if (near.length) return [say(t.plainNear, list(near.slice(0, 3)))];
-  if (/^\W*(hi|hey|hello|salam|good (morning|evening)|السلام|سلام|اهلا|أهلا|مرحبا|هاي|صباح|مساء)/i.test(question)) return [say(me.greeting)];
+  if (HELLO.test(question)) return [say(me.greeting)];
   return [say(t.plainUnknown), draft("", question.length > 12 ? question : "")];
+}
+const HELLO = /^\W*(hi|hey|hello|salam|good (morning|evening)|السلام|سلام|اهلا|أهلا|مرحبا|هاي|صباح|مساء)/i;
+
+/** Some things need no thought, with or without a model: a hello, and "book a call". */
+export function reflex(k: Knowledge, question: string, t: Words): Piece[] | null {
+  const short = terms(question).length;
+  if (short <= 1 && question.length < 25 && HELLO.test(question)) return [{ text: k.me.greeting }];
+  return short <= 2 && k.settings.booking && question.length < 60 && /\b(book|schedule)\b.*\b(call|meeting)\b|(احجز|أحجز).*(مكالمة|ميعاد|موعد|اجتماع)/i.test(question) ? answerPlainly(k, question, t) : null;
 }
