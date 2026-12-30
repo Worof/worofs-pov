@@ -140,6 +140,14 @@ describe("the route", () => {
     vi.stubGlobal("fetch", google(500, 500, 500));
     expect(await pieces(await ask(question("Can I book a call?")))).toContainEqual({ call: true });
   });
+  it("shows the answer a card brought along when nothing else was said, and only then", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "secret");
+    const card = event({ tool_calls: [{ index: 0, function: { name: "write_email", arguments: JSON.stringify({ answer: "Yes. She led a team at [Kwefi](/work/kwefi).", about: "A role", message: "We have a role." }) } }] });
+    vi.stubGlobal("fetch", google(card, event({ content: "She does." }) + card));
+    const draft = { draft: { name: "", email: "", about: "A role", message: "We have a role." } };
+    expect(await pieces(await ask(question("Is she a fit to lead our team?")))).toEqual([{ text: "Yes. She led a team at [Kwefi](/work/kwefi)." }, draft]);
+    expect(await pieces(await ask(question("Is she a fit to lead our team?")))).toEqual([{ text: "She does." }, draft]);
+  });
   it("puts words beside a card that came alone", async () => {
     vi.stubEnv("GEMINI_API_KEY", "secret");
     vi.stubGlobal("fetch", google(event({ tool_calls: [{ index: 0, function: { name: "offer_call", arguments: "" } }] })));

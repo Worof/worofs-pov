@@ -59,17 +59,28 @@ export async function POST(request: Request) {
       const seen = turns!.length === 1 && knowledge.me.questions.includes(question) ? `${page}\n${question}\n${JSON.stringify(knowledge.docs).length}\n${JSON.stringify(knowledge.settings)}` : "";
       const kept = ready.get(seen);
       if (kept && Date.now() - kept.at < 60 * MINUTE) return yield* kept.pieces;
+      let answer = "";
       const pieces: Piece[] = [], began = performance.now(), look = focus(knowledge, turns!);
       const gate = new LinkGate(knowledge.links), letters = new LetterGate();
       const cards: Piece[] = [];
       try {
         for await (const said of think(brief(knowledge, turns!, page as "en" | "ar", look), look, request.signal)) {
-          if ("text" in said) { const text = gate.push(letters.push(said.text)); if (text) { if (!spoken) console.info(`assistant: ${look.expert}, first words after ${Math.round(performance.now() - began)} ms`); spoken = true; pieces.push({ text }); yield { text }; } }
-          else if (said.tool === "offer_call" && knowledge.settings.booking) cards.push({ call: true });
+          if ("text" in said) {
+            const text = gate.push(letters.push(said.text));
+            if (!text || (!spoken && !text.trim())) continue;
+            if (!spoken) console.info(`assistant: ${look.expert}, first words after ${Math.round(performance.now() - began)} ms`);
+            spoken = true;
+            pieces.push({ text });
+            yield { text };
+            continue;
+          }
+          const brought = (said.input as { answer?: unknown } | null)?.answer;
+          if (!answer && typeof brought === "string") answer = brought.trim().slice(0, 1500);
+          if (said.tool === "offer_call" && knowledge.settings.booking) cards.push({ call: true });
           else if (said.tool === "write_email") cards.push({ draft: readDraft(said.input, turns!) });
         }
         const { text: held, letter } = letters.end();
-        const rest = gate.push(held) + gate.end();
+        const rest = gate.push(held + (spoken || held.trim() ? "" : answer)) + gate.end();
         if (letter && !cards.some((c) => "draft" in c)) cards.unshift({ draft: readDraft(letter, turns!) });
         if (rest) { spoken = true; pieces.push({ text: rest }); yield { text: rest }; }
         if (seen && spoken) ready.set(seen, { at: Date.now(), pieces: [...pieces, ...cards] });

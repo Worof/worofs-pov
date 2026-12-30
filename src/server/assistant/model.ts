@@ -18,14 +18,17 @@ const thinksMore = new Set<string>();
 export type Said = { text: string } | { tool: string; input: unknown };
 export interface Message { role: "system" | "user" | "assistant"; content: string }
 
+/** A model can go straight to a card and forget the question, so each card has to bring the answer along. It is used when nothing else was said. */
+const ANSWER = { type: "string", description: "Your full answer to what the visitor just asked or explained, following every rule on how to answer, links included. It is shown above this card." };
 const TOOLS = [
   {
     type: "function", function: {
       name: "write_email",
       description: "Shows the visitor an email to Worof that they can change and send themselves. Use it when they want to contact her, or once they have explained an idea, a job or a problem she could help with. It does not send anything.",
       parameters: {
-        type: "object", required: ["about", "message"],
+        type: "object", required: ["answer", "about", "message"],
         properties: {
+          answer: ANSWER,
           about: { type: "string", description: "A subject of a few words." },
           message: { type: "string", description: "The email, written as the visitor, in their language, from only what they told you. Short and plain. No made-up details and no [placeholders]. No greeting line and no signature." },
           name: { type: "string", description: "Only if the visitor gave their name." },
@@ -34,7 +37,7 @@ const TOOLS = [
       },
     },
   },
-  { type: "function", function: { name: "offer_call", description: "Shows a button to choose a time for a 45-minute call with Worof. Use it when they want to talk, meet or book.", parameters: { type: "object", properties: {} } } },
+  { type: "function", function: { name: "offer_call", description: "Shows a button to choose a time for a 45-minute call with Worof. Use it when they want to talk, meet or book.", parameters: { type: "object", required: ["answer"], properties: { answer: ANSWER } } } },
 ];
 
 /** One line each: enough to know that something exists. The pages that matter for the question come in full, after this. */
@@ -47,7 +50,7 @@ export function brief({ settings: s, me, docs }: Knowledge, turns: readonly Turn
 How to answer
 - Use only the facts below. If they don't cover something (salary, prices, dates, availability, private matters, opinions she hasn't written), say you don't know and offer to help them ask her. Never guess, and never promise anything for her.
 - Short: two to four plain sentences, or a list of up to four points. Everyday words. No headings, no emoji, no sales talk, no praise she hasn't earned with something below.
-- Lead with the answer. Back it with one or two real projects, linked like [Hadota](/work/hadota), using only addresses that appear below.
+- Always answer the question itself, also when you show an email or a call. Lead with the answer. Back it with one or two real projects, linked like [Hadota](/work/hadota), using only addresses that appear below.
 - Answer in the language of the visitor's last message. Egyptian Arabic gets Egyptian Arabic.
 - When you know enough about what they need, call write_email and say in one sentence that the draft is below for them to check. The email goes only into write_email, never into your answer. When they want to talk, call offer_call. You can't send an email or book a time yourself, so never say you did.
 - If she isn't the right person for something, say so honestly.
