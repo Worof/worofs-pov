@@ -40,7 +40,7 @@ const EN = {
   },
   "Work with me": {
     services: "What I can make for you", advice: "When you need a second head", adviceText: "You keep the work in your hands. I bring the questions, the plan and an honest opinion.", youGet: "What you get", seeIt: "See it in", ask: "Ask about this", steps: "How it goes",
-    contactTitle: "Not sure which one it is?", contactText: "Most people aren’t. Write what’s bothering you in two lines and I’ll tell you what I think it needs, even if it isn’t me.", copyEmail: "Copy my email", copied: "Copied!", onLinkedin: "Message me on LinkedIn", book: "Book a 30-minute call",
+    contactTitle: "Not sure which one it is?", contactText: "Most people aren’t. Write what’s bothering you in two lines and I’ll tell you what I think it needs, even if it isn’t me.", copyEmail: "Copy my email", copied: "Copied!", onLinkedin: "Message me on LinkedIn", book: "Book a 45-minute call",
     subject: "About: {t}",
   },
   "Message pop-up": { writeText: "Two lines are enough. Tell me what you’re working on, or what’s bothering you.", yourName: "Your name", yourEmail: "Your email", yourMessage: "Your message", send: "Send", sending: "Sending…", writePromise: "I use your email only to answer you.", sentTitle: "It’s on its way", sentText: "Thank you. I read every message myself, and I’ll answer to the email you left.", sendFailed: "It didn’t send. Try again, or write to" },
@@ -81,7 +81,7 @@ const AR: Record<ArabicKey, string> = {
   whatIDid: "ما قمتُ به", whereItGot: "إلى أين وصل", madeWith: "صُنع بـ", moreProjects: "مشاريع أخرى", previous: "السابق", following: "التالي",
   wantOne: "تريد شيئًا كهذا؟", wantOneText: "احكِ لي عمّا تعمل عليه، وسأردّ بالأسئلة أولًا.",
   services: "ما أصنعه لك", advice: "حين تحتاج إلى عقل ثانٍ", adviceText: "يبقى العمل بين يديك، وأحضر أنا الأسئلة والخطة والرأي الصريح.", youGet: "ما ستحصل عليه", seeIt: "شاهده في", ask: "اسأل عن هذه الخدمة", steps: "كيف نعمل",
-  contactTitle: "لا تعرف أيّها يناسبك؟", contactText: "معظم الناس كذلك. اكتب ما يشغلك في سطرين، وسأخبرك بما أظن أنه يحتاج إليه، حتى لو لم أكن أنا.", copyEmail: "انسخ بريدي", copied: "نُسخ!", onLinkedin: "راسلني على لينكدإن", book: "احجز مكالمة 30 دقيقة",
+  contactTitle: "لا تعرف أيّها يناسبك؟", contactText: "معظم الناس كذلك. اكتب ما يشغلك في سطرين، وسأخبرك بما أظن أنه يحتاج إليه، حتى لو لم أكن أنا.", copyEmail: "انسخ بريدي", copied: "نُسخ!", onLinkedin: "راسلني على لينكدإن", book: "احجز مكالمة 45 دقيقة",
   subject: "بخصوص: {t}",
   writeText: "سطران يكفيان. احكِ لي عمّا تعمل عليه، أو عمّا يشغلك.", yourName: "اسمك", yourEmail: "بريدك الإلكتروني", yourMessage: "رسالتك", send: "أرسل", sending: "جارٍ الإرسال…", writePromise: "أستخدم بريدك للرد عليك فقط.", sentTitle: "رسالتك في الطريق", sentText: "شكرًا لك. أقرأ كل رسالة بنفسي، وسأردّ على البريد الذي تركته.", sendFailed: "لم تُرسَل. حاول مرة أخرى، أو اكتب إلى",
   blogSections: "أقسام المدونة", emptyShelf: "هذا الرف فارغ حتى الآن.", morePosts: "مقالات أخرى", posts: "المقالات", loose: "أوراق متفرقة", on: "على {host}", subscribe: "اشترك",

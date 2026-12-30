@@ -185,7 +185,7 @@ test("the header turns the page into Arabic and back, without losing your place"
 
 test("the services page leads to a call and an email", async ({ page }) => {
   await page.goto("/services");
-  await expect(page.getByRole("link", { name: /^Book a 30-minute call/ }).first()).toHaveAttribute("href", /^https:\/\/calendly\.com\//);
+  await expect(page.getByRole("link", { name: /^Book a 45-minute call/ }).first()).toHaveAttribute("href", /^https:\/\/calendly\.com\//);
   await expect(page.getByRole("link", { name: /^Ask about this/ }).first()).toHaveAttribute("href", /^mailto:.+subject=/);
 });
 
