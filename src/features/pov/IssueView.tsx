@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Line, Markdown } from "@/components/ui/Markdown";
+import { Slides } from "@/components/ui/Slides";
 import type { Issue } from "@/domain/issue";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import { Subscribe } from "@/features/newsletter/Subscribe";
@@ -12,7 +13,7 @@ export function IssueView({ issue, linkedin, newsletter, t = words(issue.lang) }
   return (
     <article className={`wrap ${styles.issue}`} lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
       <header>{issue.number > 0 && <p className={styles.meta}>{t.issue(issue.number.toLocaleString(lang === "ar" ? "ar-EG" : "en"))}</p>}<h1 lang={lang}>{issue.title}</h1><p>{issue.excerpt}</p></header>
-      {issue.image && <Image className={styles.cover} src={issue.image.src} alt={issue.image.alt} width={issue.image.width} height={issue.image.height} sizes="(max-width: 1000px) 92vw, 960px" priority />}
+      {issue.slides.length > 0 ? <Slides slides={issue.slides} name={issue.title} t={{ slides: t.slides, previous: t.previous, following: t.following }} /> : issue.image && <Image className={styles.cover} src={issue.image.src} alt={issue.image.alt} width={issue.image.width} height={issue.image.height} sizes="(max-width: 1000px) 92vw, 960px" priority />}
       <div className={styles.text}>
         <Markdown text={issue.body} />
         {(issue.file || issue.paperLink) && <p><a className="btn" href={issue.file?.src ?? issue.paperLink} target="_blank" rel="noreferrer">{t.postPaper}{issue.file && " (PDF)"}</a></p>}

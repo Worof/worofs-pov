@@ -1,5 +1,6 @@
 import type { Category, Project } from "@/domain/project";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { Slides } from "@/components/ui/Slides";
 import { Markdown } from "@/components/ui/Markdown";
 import { Typed } from "@/features/effects/Typed";
 import { ShutterLink } from "@/features/transition/ShutterLink";
@@ -42,6 +43,7 @@ export function CaseView({ project: p, categories, lang = "en", t = words(lang) 
           {p.story.map((s) => <section key={s.title} data-fx="hop"><h2 lang={langOf(s.title)}>{s.title}</h2><div><Markdown text={s.text} /></div></section>)}
         </div>
       )}
+      <Slides slides={p.slides} name={p.title} t={{ slides: t.slides, previous: t.previous, following: t.following }} />
       <Pieces shots={p.shots.filter(isPiece)} />
       <Gallery shots={p.shots.filter((s) => !isPiece(s))} />
     </article>

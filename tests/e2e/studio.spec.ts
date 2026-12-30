@@ -37,7 +37,7 @@ test("a new project goes from draft to live to gone, without touching code", asy
   await page.getByLabel("What it is").fill("A test");
   await page.getByLabel("Summary").fill("Made by a test.");
   await page.getByLabel("Tools and systems").check();
-  await page.getByLabel("Upload images").setInputFiles("public/photos/iron-bridge.webp");
+  await page.getByLabel("Upload images or a PDF").first().setInputFiles("public/photos/iron-bridge.webp");
   await page.getByLabel("Describe the image").fill("A bridge");
 
   // Unsaved work survives a reload.
@@ -134,12 +134,16 @@ test("a blog section can be added, filled and deleted without losing its post", 
   await page.getByLabel(/^Text/).fill("Water.");
   await page.getByLabel("Upload a PDF").setInputFiles({ name: "paper.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4") });
   await expect(page.getByRole("link", { name: "paper.pdf" })).toBeVisible();
+  // A carousel comes in as one PDF and leaves as slides.
+  await page.getByLabel("Upload images or a PDF").setInputFiles("tests/fixtures/two-slides.pdf");
+  await expect(page.getByLabel("Describe the image").nth(1)).toHaveValue("Second slide");
   await publish(page);
   const visitor = await page.context().browser()!.newPage();
   await visitor.goto("/pov");
   await expect(visitor.getByRole("region", { name: "River notes" }).getByRole("link", { name: /On water/ })).toBeVisible();
   await visitor.goto("/pov/on-water");
   await expect(visitor.getByRole("link", { name: "Open the paper (PDF)" })).toBeVisible();
+  await expect(visitor.getByRole("img", { name: "First slide" })).toBeVisible();
   await page.goto("/studio#shelf");
   await page.getByRole("link", { name: "River notes" }).click();
   await page.getByRole("button", { name: "Delete", exact: true }).click();

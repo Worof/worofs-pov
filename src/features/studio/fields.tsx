@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import type { Field, Option } from "@/cms/fields";
 import type { Clip, Paper, Shot } from "@/domain/media";
 import { ORIGINAL } from "./Contrast";
+import { pagesOf } from "./pdf";
 import { useSortableList } from "./sortable";
 import { StudioError, type Uploader, type VideoUploader } from "./store";
 import styles from "./studio.module.css";
@@ -113,12 +114,13 @@ function ColorInput({ id, label, original, value, onChange }: { id: string; labe
 function useUpload(upload: Uploader) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  /** A PDF among them is taken apart into its pages first. */
   const run = async (files: readonly File[]) => {
     setBusy(true);
     setError("");
     const done: Shot[] = [];
     try {
-      for (const file of files) done.push({ ...(await upload(file)), alt: "" });
+      for (const file of files) for (const page of file.type === "application/pdf" ? await pagesOf(file) : [{ file, alt: "" }]) done.push({ ...(await upload(page.file)), alt: page.alt });
     } catch (e) {
       setError(e instanceof StudioError ? e.message : "The image didn’t upload. Try again.");
     }
@@ -184,7 +186,7 @@ function ImagesInput({ value: shots, onChange, tools }: Props<Shot[]>) {
           </div>
         </div>
       ))}
-      <Picker label="Upload images" multiple busy={busy} onFiles={async (files) => { const done = await run(files); if (done.length) onChange((now) => [...arr<Shot>(now), ...done]); }} />
+      <Picker label="Upload images or a PDF" accept="image/*,application/pdf" multiple busy={busy} onFiles={async (files) => { const done = await run(files); if (done.length) onChange((now) => [...arr<Shot>(now), ...done]); }} />
       {error && <p role="alert" className={styles.error}>{error}</p>}
     </>
   );

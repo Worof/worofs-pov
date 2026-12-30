@@ -34,6 +34,8 @@ export interface Project {
   stack: readonly string[];
   links: readonly ExternalLink[];
   shots: readonly Shot[];
+  /** Pages of a carousel, in order. */
+  slides: readonly Shot[];
   videos: readonly Clip[];
   brands: readonly Brand[];
   featured: boolean;

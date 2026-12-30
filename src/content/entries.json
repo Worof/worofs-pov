@@ -600,6 +600,68 @@
           "title": "Where it is now",
           "text": "I kept to the SOLID principles as far as I could. After many failed attempts, it’s an MVP I’m fairly happy with. The [README](https://github.com/Worof/Hadota-AI-Barista-App#readme) has the architecture in full, boring detail."
         }
+      ],
+      "slides": [
+        {
+          "src": "/slides/hadota-1.webp",
+          "alt": "THE APP, UP CLOSE A COFFEE EXPERIENCE THAT LEARNS YOU Meet Hadota. Not just another coffee recommender. A personal barista that gets to know your taste, one cup at a time. A look inside the app — from your first answers to your coffee community. HADOTA — INSIDE THE APP 01 / 10",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/hadota-2.webp",
+          "alt": "01 / PERSONALIZATION START WITH YOUR TASTE Tell Hadota how you take your coffee. Answer a set of branching questions about your drink, brewing method, strength, flavours and preferences. The questions adapt to your choices, so you only see what matters for your cup. YOUR TASTE, YOUR WAY 02 / 10",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/hadota-3.webp",
+          "alt": "02 / RECOMMENDATION A BLEND BUILT AROUND YOU Your next cup has a recipe. Hadota combines coffee rules with your preferences to recommend a blend and its brewing details. The result can include beans, roast, grind, dose, water, temperature and more — based on the drink you chose. FROM ANSWERS TO A BLEND 03 / 10",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/hadota-4.webp",
+          "alt": "03 / FEEDBACK LOOP YOUR OPINION MATTERS Rate it. Tell it what you think. Give your cup a rating, choose taste tags or write a note in your own words. Your feedback updates the taste preferences Hadota uses for future recommendations. EVERY CUP TEACHES SOMETHING 04 / 10",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/hadota-5.webp",
+          "alt": "04 / TASTE PROFILE A PROFILE THAT EVOLVES See what Hadota has learned about your taste. Your ratings and feedback shape a personal taste model that can influence what comes next. The learning happens per user, so recommendations can become more personal over time. PERSONAL, NOT GENERIC 05 / 10",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/hadota-6.webp",
+          "alt": "05 / RECIPE MORE THAN A RECOMMENDATION Your recipe, ready to revisit. Open a full recipe page with the details behind the cup, so you can come back to it whenever you like. Your generated recipes stay in your history, along with their ratings and feedback. FROM DISCOVERY TO REPEATABLE BREWS 06 / 10",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/hadota-7.webp",
+          "alt": "06 / FAVOURITES KEEP THE GOOD CUPS CLOSE Your favourite recipes, all in one place. Save the blends you love and return to them without starting from scratch. A growing collection of your own coffee discoveries. YOUR PERSONAL COFFEE COLLECTION 07 / 10",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/hadota-8.webp",
+          "alt": "07 / COMMUNITY قهوة الحكواتية A coffeehouse, not just a recommender. Hadota also brings coffee lovers together through a shared community space and member tables. A place to share stories, exchange ideas and connect over coffee. GOOD COFFEE. GOOD STORIES. 08 / 10",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/hadota-9.webp",
+          "alt": "08 / NEWS FEED آخر الأخبار Catch up with the coffeehouse. A community feed where members can post, react, comment and share updates. Because the coffee experience can be about people and conversations, too. THE COMMUNITY SIDE OF HADOTA 09 / 10",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/hadota-10.webp",
+          "alt": "YOUR NEXT CUP STARTS HERE A PERSONAL BARISTA, BUILT AROUND YOUR TASTE Every cup has a story. What's yours? Hadota brings together coffee knowledge, personalization and community — one cup at a time. Explore Hadota on GitHub ↗ Built by Worof Ahmed Hadota AI Barista HADOTA — AI BARISTA 10 / 10",
+          "width": 1080,
+          "height": 1350
+        }
       ]
     }
   },
@@ -929,7 +991,103 @@
           "height": 977
         }
       ],
-      "brands": []
+      "brands": [],
+      "slides": [
+        {
+          "src": "/slides/mmm-1.webp",
+          "alt": "OPEN-SOURCE · PYTHON MMM Toolkit Bayesian marketing mix modeling, measurement and budget allocation. What works, and where to put the next dollar. Swipe",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-2.webp",
+          "alt": "THE IDEA From a weekly CSV to a budget decision. IN Weekly marketing data FIT Bayesian MMM OUT Decisions you can inspect Revenue, channel spend, non-media controls and events. Carry-over and saturation per channel, with posterior uncertainty. Channel contribution, ROAS, marginal ROAS and constrained budget scenarios. 02 / 14",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-3.webp",
+          "alt": "THE WORKFLOW One pipeline, seven steps. 1 Validate and audit the weekly data 2 Feature design: train-only scaling, event dummies 3 Expanding-window time-series cross-validation 4 Fit the Bayesian MMM and check sampling diagnostics 5 ROAS, marginal ROAS, decomposition, response curves 6 Constrained budget optimiser 7 HTML report, Streamlit dashboard, REST API",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-4.webp",
+          "alt": "THE MODEL How every channel is modeled. Geometric adstock Logistic saturation Carry-over of spend, 8-week lag window by default Diminishing returns on extra spend Yearly seasonality Linear trend Fourier terms, order 2 by default Enabled by default Standardised controls Event indicators Statistics learned from the training window Dummies from the configured events column Built with pymc-marketing a",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-5.webp",
+          "alt": "THE DASHBOARD · CHANNEL EFFICIENCY Every channel, with its uncertainty. 0.92 7.5% 90% in-sample R² out-of-sample MAPE vs 21.3% seasonal-naive credible intervals on every ROAS",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-6.webp",
+          "alt": "REVENUE DECOMPOSITION How much of revenue is media, really? ~14% 9% low of revenue is driven by media (9% to 20% at 90% confidence). The rest is baseline demand, seasonality and non-media factors. 14% estimate 20% high",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-7.webp",
+          "alt": "WIDE INTERVALS ARE INFORMATION Not point estimates. Probabilities. ooh_S facebook_S ROAS ROAS 90% interval: 0.11 to 1.46 90% interval: 2.28 to 24.50 0.72 12.75 P(PROFITABLE) P(PROFITABLE) 62% of spend marginal ROAS 13.59 24% 98% Same data, same model: one channel probably isn't paying back, the other very likely is.",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-8.webp",
+          "alt": "RESPONSE CURVES Where each channel starts to flatten. Posterior mean (pink) with lo / hi bands per channel. 08 / 14",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-9.webp",
+          "alt": "BUDGET OPTIMISER Set the budget. Set the bounds. Compare. $169,120 $8.79M 100% expected weekly gain vs proportional mix annualised P(beats current mix) Total weekly budget, per-channel bounds (x current) and risk aversion are adjustable.",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-10.webp",
+          "alt": "THE RECOMMENDATION Same total budget. Different mix. +$169.1K per week $97.1K to $263.3K · about $8.79M a year Moves money out of ooh_S and into the channels with the best marginal ROAS. +66% -50% +100% +100% +100% tv_S ooh_S print_S facebook_S search_S",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-11.webp",
+          "alt": "SCENARIO TESTING Test your own plan. Flattening at high budgets partly reflects the per-channel spend caps. 11 / 14",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-12.webp",
+          "alt": "MODEL HEALTH Can you trust the model? 6/6 checks pass: R-hat, ESS, divergences, R², Durbin–Watson, obs per parameter 3/3 expanding-window folds beat the seasonal-naive baseline",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-13.webp",
+          "alt": "HONEST LIMITS What this does not claim. Observational data. Estimates are associations, not experimentally identified causal effects. Simulated example. 208 weeks of Robyn tutorial data, not a real advertiser. Heuristic verdict. DECISION-GRADE comes from six internal checks, not proof of causality. Bounded advice. The optimiser stays within 50–200% of today's spend: phase big moves. Widest uncerta",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/mmm-14.webp",
+          "alt": "MMM TOOLKIT 14 / 14 SHIPS AS Run it your way. mmm-run Streamlit CLI that writes params, results and the HTML report Dashboard with five tabs FastAPI Docker + CI /health, /summary and /optimize Compose setup and GitHub Actions Open source, code and docs github.com/Worof/MMM-Toolkit Questions or feedback? Drop them in the comments. github.com/Worof/MMM-Toolkit",
+          "width": 1080,
+          "height": 1350
+        }
+      ],
+      "story": [
+        {
+          "title": "What it found in the sample data",
+          "text": "- **Media drove about 14% of revenue.** The honest range is 9% to 20%. The rest is normal demand, seasons and everything that isn’t advertising.\n- **The channel with most of the money was probably not paying back.** Outdoor took 62% of spend, with a 24% chance of being profitable. Facebook had a 98% chance.\n- **Same budget, different mix.** Moving money out of outdoor was worth an expected $169,100 a week, somewhere between $97,100 and $263,300.\n\nThese are the numbers on the slides. The report below comes from another run, so it differs by a hair."
+        },
+        {
+          "title": "What it doesn’t claim",
+          "text": "The data is simulated: 208 weeks from the Robyn tutorial, not a real advertiser. The estimates show what moves together, not proof of cause. And the optimiser stays between half and double of today’s spend, so big moves should happen in steps."
+        }
+      ]
     }
   },
   {
@@ -2725,6 +2883,85 @@
     }
   },
   {
+    "type": "project",
+    "slug": "hbnb",
+    "position": 25,
+    "status": "published",
+    "data": {
+      "title": "hbnb",
+      "kind": "An Airbnb clone that grew up",
+      "year": "2024 to 2026",
+      "disciplines": [
+        "engineering",
+        "ai"
+      ],
+      "featured": false,
+      "shots": [
+        {
+          "src": "/work/hbnb-home.webp",
+          "alt": "The hbnb home page: a street of drawn houses under the line Every door on this street is a place to stay",
+          "width": 1350,
+          "height": 838
+        },
+        {
+          "src": "/work/hbnb-stays.webp",
+          "alt": "Twelve places to stay, with photos, prices and a map",
+          "width": 1350,
+          "height": 846
+        }
+      ],
+      "videos": [],
+      "slides": [],
+      "brands": [],
+      "summary": "Two years ago this was my ALX software engineering project: a simple web app with nothing behind its search button. Now it’s a demo where you can search, book with pretend money, host, and let five AI agents plan the trip.",
+      "question": "What would the student who built the first version have built, if she’d known what I know now?",
+      "did": [
+        "Wrote the first version in 2024: a Python command interpreter, JSON storage and static pages",
+        "Came back in December 2026 and directed AI to help me fix its bugs and rebuild it",
+        "Added real booking: dates, payments in test mode, messages, reviews, and pages for hosts",
+        "Gave it an assistant that searches, and only books after you press Confirm",
+        "Split the trip planner between five agents, each with one job"
+      ],
+      "outcome": "Live, in English and Arabic. It’s a demo with nothing to do with Airbnb: the stays are made up, the sample reviews are labelled, and no real money is taken.",
+      "stack": [
+        "Python",
+        "Flask",
+        "Postgres",
+        "Gemini",
+        "Multi-agent planning",
+        "Vercel"
+      ],
+      "links": [
+        {
+          "label": "Open hbnb",
+          "href": "https://worof-hbnb.vercel.app"
+        },
+        {
+          "label": "Code on GitHub",
+          "href": "https://github.com/Worof/AirBnB_clone"
+        }
+      ],
+      "story": [
+        {
+          "title": "2024: the school version",
+          "text": "This was the Airbnb clone from my ALX software engineering training, and it was simple. You typed commands to create, change and delete users, cities and places, and everything was saved in one JSON file. The website was a set of static HTML and CSS pages. It had a search button. The button did nothing.\n\n![The 2024 version: a static page with two boxes, My home for $80 and Tiny House for $65](/work/hbnb-2024.webp)"
+        },
+        {
+          "title": "2026: somebody can stay there",
+          "text": "Now you can search by date, price and area, see the places on a map, and book one. The database refuses two bookings for the same night, even if two people confirm at the same moment. Hosts add places and answer guests, and the whole site switches to Arabic."
+        },
+        {
+          "title": "Five agents, one schedule",
+          "text": ":::flow\nCalendar agent\nStay scout\nLocal guide\nBudget agent\nCoordinator\n:::\n\nThe calendar agent finds what’s free. The scout picks places that suit you, while the local guide picks things to do from a travel guide. The budget agent does the arithmetic, with no AI in it. The coordinator turns it all into a day-by-day plan, and code checks that plan before you see it.\n\n![The trip planner and its five agents](/work/hbnb-planner.webp)"
+        },
+        {
+          "title": "What the AI isn’t allowed to do",
+          "text": "It can’t book, cancel or change anything by itself. It prepares the booking, the code writes on a card exactly what will happen, and nothing moves until a person presses Confirm. It’s the same rule I use everywhere: a person has the last word."
+        }
+      ]
+    }
+  },
+  {
     "type": "post",
     "slug": "tiktok-ai-customer-journey",
     "position": 1,
@@ -3276,6 +3513,129 @@
       "elsewhere": "https://sugarfreetalks.blogspot.com/2026/09/what-we-wear-what-we-carry-jewellery.html",
       "question": "",
       "sources": []
+    }
+  },
+  {
+    "type": "post",
+    "status": "published",
+    "slug": "same-team-same-tools",
+    "position": 5,
+    "data": {
+      "number": 0,
+      "titleEn": "Same team, same tools, different results every time",
+      "topic": "AI workflows",
+      "paperLink": "",
+      "elsewhere": "",
+      "question": "وإنت، إيه الخطوة اللي لازم إنسان يقف عندها في شغلك مع الـ AI؟",
+      "sources": [],
+      "slides": [],
+      "title": "نفس التيم، ونفس الأدوات… ليه النتيجة كل مرة مختلفة؟",
+      "lang": "ar",
+      "shelf": "talking-to-machines",
+      "excerpt": "المشكلة مش في الـ AI tools، ولا في الناس. المشكلة في غياب system واضح.",
+      "body": "هو إيه اللي بيخلي ناس كتير بتشتكي من جودة الشغل اللي بيطلع بالـ AI، على الرغم إن فيه ناس تانية كتير أرباحها اتضاعفت عشرات المرات بسبب الـ AI برضو؟\n\nهتكلم هنا بشكل عام عن الأخطاء اللي لاحظتها في بعض الـ AI-powered environments، بغض النظر عن المجال اللي إنت فيه، وبما إني برضو بقالي حوالي خمس سنين كل الشغل اللي كنت فيه كان AI-powered.\n\nالحقيقة المشكلة مش في الـ AI tools نفسها، حتى لو كانت أوقات بتطلع output شكله فيه أخطاء شنيعة، ولا حتى في الناس اللي مش بتتقن استخدامه أحيانًا ومفيش عندها المهارة الكافية لتوجيهه.\n\n## نفس الناس الشاطرة، ونتيجة مختلفة كل مرة\n\nهنفترض إنك عندك تيم كلهم عندهم الـ AI essentials، ومش بس كده، عندهم كمان خلفية تقنية محترمة عن الـ AI ومعظم الأدوات المستخدمة. غالبًا إنت هتقابل نفس المشكلة: أغلب الشغل اللي بيطلع فيه inconsistency واضحة.\n\nنفس الناس الشاطرة أوقات يطلع منها نتائج تحفة، وأوقات مش أفضل حاجة، على الرغم من إن مفيش حاجة اتغيرت. هم نفس التيم بنفس الأدوات.\n\n## طب إيه المشكلة؟\n\n**غياب system واضح.** أو في السياق بتاعنا، SOP (Standard Operating Procedure).\n\nطالما إنت قررت إنك هتدير تيم في أي مجال، وهتكون البيئة دي AI-powered، فلازم يكون عندك نظام واضح لأفراد التيم: إزاي الـ workflow بتاعنا هيمشي في كل الـ routine operations اللي هتكون عندنا.\n\nده اللي بيضمن جودة العمل على طول المسار، من غير أي inconsistency في الـ performance أو الوقت أو الجودة، وبيحقق الغرض الأساسي من استخدام الـ AI أصلًا: الـ optimization في المقام الأول، قبل أي حاجة.\n\n> مينفعش الأعمال تكون روتينية، وكل مرة بتتعمل بطريقة مختلفة من كل فرد في الفريق، وأستنى إني مقعش!\n\n## إيه اللي لازم يكون مكتوب في الـ SOP؟\n\n1. **الـ intent:** مع كل خطوة، الهدف منها يكون واضح.\n2. **الـ input والـ output:** هيكونوا إزاي بالظبط.\n3. **الـ prompts:** لازم تكون customized لكل tool صح، حسب الـ architecture بتاعت الـ tool دي. الـ prompt engineered صح = الـ AI اتوجه بشكل صحيح.\n4. **نقاط الـ human review:** اللي هنقف عندها لازم تكون واضحة.\n\nودي أهم خطوة في الـ workflow تقريبًا. مهم كل فرد يقف عند نقاط معينة، يراجع الـ output كويس، وياخد ملاحظاته ويكتبها بإيده.\n\n## والـ SOP نفسه بيكبر\n\nويا سلام لو ناخد feedback من أفراد التيم عن الـ SOP اللي استخدمناه والأدوات، وبناءً عليها كل فترة نعمل version أقوى وأحسن!"
+    }
+  },
+  {
+    "type": "post",
+    "status": "published",
+    "slug": "simpsons-paradox",
+    "position": 6,
+    "data": {
+      "number": 0,
+      "titleEn": "Simpson’s paradox: the ad that won every channel and lost the total",
+      "topic": "Marketing analysis",
+      "paperLink": "",
+      "elsewhere": "",
+      "question": "",
+      "sources": [
+        {
+          "title": "Mixpanel: Simpson’s paradox and segmenting data",
+          "url": "https://mixpanel.com/blog/avoiding-data-fallacies-and-biases-simpsons-paradox-and-the-importance-of-segmenting-data/",
+          "note": "كلام Sam Richard عن الـ segments"
+        }
+      ],
+      "slides": [],
+      "title": "الإعلان كسب في كل channel… وخسر في المجموع",
+      "lang": "ar",
+      "shelf": "talking-to-machines",
+      "excerpt": "الرقمين صح رياضيًا، والاستنتاج غلط. ده اسمه Simpson’s Paradox.",
+      "image": {
+        "src": "/posts/simpsons-paradox.webp",
+        "alt": "مشهد من The Simpsons: بارت بيكتب على السبورة إن الـSimpson’s paradox مش بتاعته",
+        "width": 800,
+        "height": 400
+      },
+      "body": "عمرك حصل معاك إنك تقارن أداء إعلانين، وتلاقي إن الـ blended metric بتاع واحد فيهم أحسن، بس أول ما تبص على الـ breakdown الحقيقي، تكتشف إن الصورة معكوسة تمامًا؟\n\nافترض مثلًا إن عندك إعلانين: A و B.\n\n- الـ blended CTR بتاع **B = 2%**\n- الـ blended CTR بتاع **A = 1.5%**\n\nفمبدئيًا ممكن تقول إن B أحسن. لكن لما نقسم الـ CTR حسب الـ channel هنلاقي إن:\n\n- **الـ Feed:** A = 3.5%، وB = 2.3%\n- **الـ Stories:** A = 1%، وB = 0.8%\n\nيعني A أحسن من B في الـ Feed، وأحسن منه كمان في الـ Stories.\n\n## طب إزاي B طلع أحسن في الـ blended CTR؟\n\nاللي حصل ده بنسميه **Simpson’s Paradox**. وهي ظاهرة إحصائية بتحصل لما نمط معين يظهر في البيانات وهي متجمعة ككل (aggregate)، لكن يتغير أو ينعكس لما نقسم البيانات لـ segments أصغر.\n\nوالأهم: **الرقمين صح رياضيًا.** طيب فين المشكلة؟\n\n## الموضوع كله في الـ weights\n\nالـ blended CTR في المثال ده هو weighted average للـ CTR في كل channel، والـ weight هنا هو عدد الـ impressions اللي الإعلان أخدها في كل channel. خلينا نحسبها:\n\n### Ad A: 10,000 impressions\n\n- Stories: 8,000 impressions × 1% = 80 clicks\n- Feed: 2,000 impressions × 3.5% = 70 clicks\n- إجمالي الـ clicks = 150، يعني blended CTR = **1.5%**\n\n### Ad B: 10,000 impressions\n\n- Stories: 2,000 impressions × 0.8% = 16 clicks\n- Feed: 8,000 impressions × 2.3% = 184 clicks\n- إجمالي الـ clicks = 200، يعني blended CTR = **2%**\n\nده معناه إن A كسب B في كل placement لوحده، لكن B كسب A في الـ aggregate.\n\nبس ليه؟ لأن A أخد 80% من الـ impressions في Stories، وهو الأضعف في المثال، بينما B أخد 80% من الـ impressions في Feed، وهو الأقوى.\n\n> المتوسط النهائي مش بيعكس جودة الإعلان بس؛ هو كمان بيعكس فين الإعلان ظهر، وقد إيه ظهر هناك.\n\nوده بالظبط اللي بيخلي الـ aggregate data أحيانًا مضللة لو بصينا لها لوحدها.\n\nحتى Sam Crowell Richard، الـ Director of Growth في OpenView Ventures، قالت إنها بتشوف النوع ده من المشكلة باستمرار، ومنه تحليل الـ paid channels، لما البيانات ما تتقسمش حسب عوامل مؤثرة زي الـ ICP، والـ value metric، والـ cohort.\n\n## طيب أتجنبها إزاي؟\n\nقبل ما تبني insight على blended metric، اسأل نفسك: إيه الـ segments اللي ممكن تكون مخفية جوه الرقم ده؟ ممكن تكون:\n\n- Channel\n- Audience type\n- Age group\n- Cohort\n- أو أي variable له علاقة بالنتيجة اللي بتحاول تقيسها\n\nوبعدها قارن:\n\n- CTR في نفس الـ channel\n- Conversion rate لنفس الـ audience\n- Revenue per user في نفس الـ cohort\n\nودي من أهم الـ concepts في الـ marketing analysis والـ data-driven decision making، لأن أحيانًا المشكلة الأساسية اللي بتخلينا منوصلش للأرقام اللي إحنا عايزينها هي إننا بصينا على الـ data من الـ wrong level of aggregation."
+    }
+  },
+  {
+    "type": "post",
+    "status": "published",
+    "slug": "levis-still-handmade",
+    "position": 7,
+    "data": {
+      "number": 0,
+      "titleEn": "",
+      "topic": "Campaign breakdown",
+      "paperLink": "",
+      "elsewhere": "",
+      "question": "If you took the product out of your last ad, would the story still work?",
+      "sources": [
+        {
+          "title": "Levi Strauss & Co.: When Clay Met Levi’s",
+          "url": "https://www.levistrauss.com/2025/09/24/clayman-levis-global-ad/",
+          "note": "The 1995 film"
+        },
+        {
+          "title": "Marketing Dive: Levi’s claymation holiday campaign",
+          "url": "https://www.marketingdive.com/news/levis-claymation-holiday-campaign-celebrates-handmade-craft-amid-ai-bloat/873496/",
+          "note": "The 2026 film"
+        }
+      ],
+      "slides": [
+        {
+          "src": "/slides/levis-1.webp",
+          "alt": "30 years apart. Still handmade. Clayman 1995 and Let’s Get Fuzzy 2026.",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/levis-2.webp",
+          "alt": "The product was the plot. The 501 becomes the rescue line. Frame from Clayman: double stitched for Xtra strength.",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/levis-3.webp",
+          "alt": "The sweater changes the story. From feared outsider to welcome guest. The yeti in a red sweater.",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/levis-4.webp",
+          "alt": "4 hours. 1 second. Every second of animation took four hours of filming.",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "src": "/slides/levis-5.webp",
+          "alt": "When content is easy to generate, craft stands out. The making is part of the message.",
+          "width": 1080,
+          "height": 1350
+        }
+      ],
+      "title": "30 years apart. Still handmade.",
+      "lang": "en",
+      "shelf": "why-you-clicked",
+      "excerpt": "Levi’s made a clay film in 1995 and another in 2026. In both, the product is the plot.",
+      "image": {
+        "src": "/slides/levis-1.webp",
+        "alt": "30 years apart. Still handmade. Clayman 1995 and Let’s Get Fuzzy 2026.",
+        "width": 1080,
+        "height": 1350
+      },
+      "body": "Levi’s made “Clayman” in 1995. It was a one-minute film by the agency BBH, all in clay, set to Shaggy’s “Boombastic”. This November it came back to clay with “Let’s Get Fuzzy”, about a yeti who breaks into a cabin party and stays for the sweater.\n\nI put the two side by side because they make the same choice, 30 years apart.\n\n## The product does something\n\nIn 1995, the 501 becomes the rescue line: the hero needs a way out, and the jeans are strong enough to be it. In 2026, the sweater changes the story. The yeti goes from feared outsider to welcome guest the moment he puts it on.\n\nTake the product out of either film and there’s no story left. That’s a good test for any ad.\n\n## The making is part of the message\n\nEvery second of the new film took four hours to shoot. A computer could have made something close to it much faster, and that’s the point. When content is easy to generate, craft stands out."
     }
   },
   {
@@ -5154,8 +5514,8 @@
           "text": "I watch, I write what’s wrong and why, and it goes again. One of those films ended on version 8."
         },
         {
-          "title": "The last word",
-          "text": "AI makes versions quickly. Knowing which one is yours is still a person’s job."
+          "title": "A system, not luck",
+          "text": "The same good team gives you great work one day and average work the next when there’s no clear system. So I write down each step, its prompt, and the points where a person stops and reviews."
         }
       ],
       "includes": [],

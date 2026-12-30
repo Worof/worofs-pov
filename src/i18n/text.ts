@@ -35,7 +35,7 @@ const EN = {
     showIn: "Show projects in", everything: "Everything", "shown.one": "{n} project shown", "shown.many": "{n} projects shown", moreGroup: "More",
     fullStory: "The full story", "seePieces.one": "See the piece", "seePieces.many": "See all {n} pieces", seeLive: "See it live", onThisPage: "On this page",
     photographs: "Photographs", lens: "Through my lens", lensText: "This isn’t client work. It’s an eye for a frame, a mood, a moment worth keeping. Pick a frame to focus.", moreInstagram: "More on Instagram",
-    whatIDid: "What I did", whereItGot: "Where it got to", madeWith: "Made with", moreProjects: "More projects", previous: "Previous", following: "Next",
+    whatIDid: "What I did", whereItGot: "Where it got to", madeWith: "Made with", slides: "Swipe through it", moreProjects: "More projects", previous: "Previous", following: "Next",
     wantOne: "Want something like this?", wantOneText: "Tell me what you’re working on. I’ll answer with questions first.",
   },
   "Work with me": {
@@ -78,7 +78,7 @@ const AR: Record<ArabicKey, string> = {
   showIn: "اعرض مشاريع", everything: "الكل", "shown.one": "المعروض: مشروع واحد", "shown.two": "المعروض: مشروعان", "shown.few": "المعروض: {n} مشاريع", "shown.many": "المعروض: {n} مشروعًا", moreGroup: "المزيد",
   fullStory: "الحكاية كاملة", "seePieces.one": "شاهد العمل", "seePieces.two": "شاهد العملين", "seePieces.few": "شاهد {n} أعمال", "seePieces.many": "شاهد {n} عملًا", seeLive: "شاهده", onThisPage: "في هذه الصفحة",
   photographs: "صور", lens: "من عدستي", lensText: "هذا ليس عملًا لعميل. إنها عين تبحث عن كادر، أو مزاج، أو لحظة تستحق أن تبقى. اختر صورة لتركّز عليها.", moreInstagram: "المزيد على إنستجرام",
-  whatIDid: "ما قمتُ به", whereItGot: "إلى أين وصل", madeWith: "صُنع بـ", moreProjects: "مشاريع أخرى", previous: "السابق", following: "التالي",
+  whatIDid: "ما قمتُ به", whereItGot: "إلى أين وصل", madeWith: "صُنع بـ", slides: "قلّب الصفحات", moreProjects: "مشاريع أخرى", previous: "السابق", following: "التالي",
   wantOne: "تريد شيئًا كهذا؟", wantOneText: "احكِ لي عمّا تعمل عليه، وسأردّ بالأسئلة أولًا.",
   services: "ماذا أفعل، وكيف", how: "كيف أفعل ذلك", youGet: "ما ستحصل عليه", seeIt: "شاهده في", ask: "اسأل عن هذه الخدمة", steps: "كيف نعمل",
   contactTitle: "لا تعرف أيّها يناسبك؟", contactText: "معظم الناس كذلك. اكتب ما يشغلك في سطرين، وسأخبرك بما أظن أنه يحتاج إليه، حتى لو لم أكن أنا.", copyEmail: "انسخ بريدي", copied: "نُسخ!", onLinkedin: "راسلني على لينكدإن", book: "احجز مكالمة 45 دقيقة",

@@ -202,3 +202,15 @@ test("Write to me opens a pop-up that fits, checks what is typed, and closes", a
     await expect(box).toBeHidden();
   }
 });
+
+test("a carousel can be stepped through to its last slide", async ({ page }) => {
+  await page.goto("/pov/levis-still-handmade");
+  const carousel = page.getByRole("region", { name: /^Swipe through it/ });
+  await expect(carousel.getByText("1 / 5")).toBeVisible();
+  await expect(carousel.getByRole("button", { name: "Previous" })).toBeDisabled();
+  await carousel.getByRole("button", { name: "Next" }).click();
+  await expect(carousel.getByText("2 / 5")).toBeVisible();
+  await carousel.getByRole("list").evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+  await expect(carousel.getByText("5 / 5")).toBeVisible();
+  await expect(carousel.getByRole("button", { name: "Next" })).toBeDisabled();
+});

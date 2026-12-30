@@ -22,6 +22,8 @@ export interface Issue {
   /** Where it was published, if not here. */
   elsewhere: string;
   image?: Shot;
+  /** Pages of a carousel. A post that has them shows them in place of its cover. */
+  slides: readonly Shot[];
   body: string;
   question: string;
   sources: readonly IssueSource[];
