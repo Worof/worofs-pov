@@ -18,14 +18,18 @@ export const generateMetadata = ({ params }: Props) => metadataFor("services", p
 function Offer({ service: s, email, booking, lang, t }: { service: Service; email: string; booking: string; lang: Lang; t: Words }) {
   return (
     <article id={s.slug} className={styles.offer} data-fx="hop">
-      <header><PixelIcon name={iconOf(s.icon)} /><h3>{s.title}</h3></header>
-      <p>{s.text}</p>
-      {s.includes.length > 0 && <div><h4>{t.youGet}</h4><ul>{s.includes.map((x) => <li key={x}>{x}</li>)}</ul></div>}
-      <footer>
-        {s.proof.length > 0 && <p className={styles.proof}>{t.seeIt} {s.proof.map((p, i) => <span key={p.slug}>{i > 0 && (lang === "ar" ? "، " : ", ")}<ShutterLink href={`/work/${p.slug}`} lang={langOf(p.title)}>{p.title}</ShutterLink></span>)}</p>}
+      <header>
+        <PixelIcon name={iconOf(s.icon)} />
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
         {/* Advice starts with a conversation; work starts with a message. */}
         {s.kind === "advice" && booking ? <a className="btn quiet" href={booking} target="_blank" rel="noopener">{t.book}<span className="sr">: {s.title}</span></a> : <Write className="btn quiet" email={email} about={s.title} subject={t.subject(s.title)}>{t.ask}<span className="sr">: {s.title}</span></Write>}
-      </footer>
+      </header>
+      <div className={styles.detail}>
+        {s.how.length > 0 && <><h4 className="sr">{t.how}</h4><ol>{s.how.map((h) => <li key={h.title}><b>{h.title}</b>{h.text && <p>{h.text}</p>}</li>)}</ol></>}
+        {s.includes.length > 0 && <><h4>{t.youGet}</h4><ul>{s.includes.map((x) => <li key={x}>{x}</li>)}</ul></>}
+        {s.proof.length > 0 && <p className={styles.proof}>{t.seeIt} {s.proof.map((p, i) => <span key={p.slug}>{i > 0 && (lang === "ar" ? "، " : ", ")}<ShutterLink href={`/work/${p.slug}`} lang={langOf(p.title)}>{p.title}</ShutterLink></span>)}</p>}
+      </div>
     </article>
   );
 }
@@ -36,17 +40,16 @@ export default async function ServicesPage({ params }: Props) {
   const t = await content(lang).frame.words();
   const { profile, services: offers } = content(lang);
   const [page, all, settings] = await Promise.all([builtInPage("services", lang), offers.all(), profile.settings()]);
-  const parts = [{ kind: "service", title: t.services, text: "" }, { kind: "advice", title: t.advice, text: t.adviceText }].map((p) => ({ ...p, offers: all.filter((s) => s.kind === p.kind) })).filter((p) => p.offers.length);
   return (
     <>
       <Intro page={page}><div className={styles.go}>{settings.booking && <a className="btn" href={settings.booking} target="_blank" rel="noopener">{t.book}</a>}<Write className={settings.booking ? "btn quiet" : "btn"} email={settings.email}>{t.writeToMe}</Write></div></Intro>
       <Parts page={page} lang={lang} own={{
-      ...Object.fromEntries(parts.map((p) => [p.kind, (
-        <section key={p.kind} id={p.kind} className={`wrap ${styles.part}`} aria-labelledby={`${p.kind}-title`}>
-          <div className={styles.head}><h2 id={`${p.kind}-title`} data-fx="wipe">{p.title}</h2>{p.text && <p>{p.text}</p>}</div>
-          <div className={styles.offers}>{p.offers.map((s) => <Offer key={s.slug} service={s} email={settings.email} booking={settings.booking} lang={lang} t={t} />)}</div>
+      service: all.length > 0 && (
+        <section id="service" className={`wrap ${styles.part}`} aria-labelledby="service-title">
+          <div className={styles.head}><h2 id="service-title" data-fx="wipe">{t.services}</h2></div>
+          <div className={styles.offers}>{all.map((s) => <Offer key={s.slug} service={s} email={settings.email} booking={settings.booking} lang={lang} t={t} />)}</div>
         </section>
-      )])),
+      ),
       steps: settings.steps.length > 0 && (
         <section className={`wrap ${styles.part}`} aria-labelledby="steps-title">
           <div className={styles.head}><h2 id="steps-title" data-fx="wipe">{t.steps}</h2></div>

@@ -75,11 +75,11 @@ describe("projects", () => {
 });
 
 describe("services", () => {
-  it("each say what people get, and point only at published work", async () => {
+  it("each say how she does it, and point only at published work", async () => {
     const all = await services.all();
     expect(all.length).toBeGreaterThan(5);
     for (const s of all) {
-      expect(s.includes.length, s.slug).toBeGreaterThan(0);
+      expect(s.how.length, s.slug).toBeGreaterThan(2);
       for (const p of s.proof) expect(await projectRepository.bySlug(p.slug), `${s.slug} → ${p.slug}`).not.toBeNull();
     }
   });

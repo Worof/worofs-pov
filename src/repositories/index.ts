@@ -107,7 +107,7 @@ function open(lang: Lang): Content {
     services: {
       all: async () => {
         const [services, all] = await Promise.all([library.list<Omit<Service, "proof"> & { proof: string[] }>("service"), projects.all()]);
-        return services.map((s) => ({ ...s, proof: s.proof.flatMap((slug) => all.filter((p) => p.slug === slug).map(({ title }) => ({ slug, title }))) }));
+        return services.map((s) => ({ ...s, how: s.how ?? [], proof: s.proof.flatMap((slug) => all.filter((p) => p.slug === slug).map(({ title }) => ({ slug, title }))) }));
       },
     },
   };

@@ -238,7 +238,7 @@ test("a message from the pop-up reaches the studio", async ({ page, isMobile }) 
   test.skip(isMobile, "the pop-up itself is tested on both");
   const visitor = await page.context().browser()!.newPage();
   await visitor.goto("/services");
-  await visitor.getByRole("link", { name: /^Ask about this ?: SEO/ }).click();
+  await visitor.getByRole("link", { name: /^Ask about this ?: Copywriter/ }).click();
   await visitor.getByLabel("Your name").fill("Sara");
   await visitor.getByLabel("Your email").fill("sara@example.com");
   await visitor.getByLabel("Your message").fill("Can you write for our blog?");
@@ -248,7 +248,7 @@ test("a message from the pop-up reaches the studio", async ({ page, isMobile }) 
   await expect(page.getByRole("link", { name: "Messages 1 new" })).toBeVisible();
   await page.goto("/studio#messages");
   await expect(page.getByText("Can you write for our blog?")).toBeVisible();
-  await expect(page.getByText("About: SEO articles people finish")).toBeVisible();
+  await expect(page.getByText("About: Copywriter")).toBeVisible();
   await page.getByRole("button", { name: "Send me a test email" }).click();
   await expect(page.getByText(/BREVO_API_KEY|Brevo refused it/)).toBeVisible();
   await page.getByRole("button", { name: "Delete", exact: true }).click();

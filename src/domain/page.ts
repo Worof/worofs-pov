@@ -33,7 +33,7 @@ export const PARTS: Record<string, readonly Part[]> = {
     { id: "film", label: "Moving film of photos", edit: "photo" }, { id: "issue", label: "The latest newsletter issue", edit: "post" }, { id: "join", label: "Newsletter sign-up", edit: "settings" },
   ],
   about: [{ id: "path", label: "Timeline and your drawing", edit: "role" }, { id: "certificates", label: "Certificates map", edit: "certificate" }, { id: "school", label: "Still learning, languages and buttons", edit: "education" }],
-  services: [{ id: "service", label: "Services", edit: "service" }, { id: "advice", label: "Consultations", edit: "service" }, { id: "steps", label: "How it goes", edit: "settings" }, { id: "write", label: "Contact box", edit: "words" }],
+  services: [{ id: "service", label: "Services", edit: "service" }, { id: "steps", label: "How it goes", edit: "settings" }, { id: "write", label: "Contact box", edit: "words" }],
   work: [{ id: "projects", label: "Projects", edit: "project" }],
   creative: [{ id: "contents", label: "Links to each part", edit: "category" }, { id: "campaigns", label: "Creative projects", edit: "project" }, { id: "photos", label: "Your photographs", edit: "photo" }],
   life: [{ id: "interests", label: "Life and hobbies", edit: "interest" }],

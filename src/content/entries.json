@@ -4770,237 +4770,26 @@
     "status": "published",
     "data": {
       "title": "Bring me the messy version",
-      "intro": "A half-idea, a page nobody reads, a hundred tabs of data, a brand that sounds like everyone else. I write, design the plan, direct the film or build the thing, in Arabic and in English.",
+      "intro": "I’m a marketer who engineers, and an engineer who writes. Pick the part you need, or bring the whole mess.",
       "menuLabel": "Work with me",
-      "description": "Services and consultations by Worof Ahmed: brand and content strategy, Arabic and English copy, SEO, AI-directed films, AI agents, problem solving and marketing data."
-    }
-  },
-  {
-    "type": "service",
-    "slug": "brand-strategy",
-    "position": 10,
-    "status": "published",
-    "data": {
-      "kind": "service",
-      "icon": "target",
-      "title": "Brand and content strategy",
-      "text": "Who you are talking to, what you want them to remember, and what to post on an ordinary Tuesday.",
-      "includes": [
-        "Research into your audience and market",
-        "Positioning and tone of voice",
-        "Content themes and a plan for each platform",
-        "A workflow your team can keep up with"
-      ],
-      "proof": [
-        "muzdan",
-        "ghumrah"
-      ]
-    }
-  },
-  {
-    "type": "service",
-    "slug": "copywriting",
-    "position": 20,
-    "status": "published",
-    "data": {
-      "kind": "service",
-      "icon": "pencil",
-      "title": "Copy in Arabic, English and Gulf dialects",
-      "text": "Words for ads, social posts, websites and apps. Written for the place they will be read in, never translated word for word.",
-      "includes": [
-        "Social copy and campaign ideas",
-        "Website and UX copy",
-        "Localization for Egypt and the Gulf"
-      ],
-      "proof": [
-        "gulf-arabic",
-        "not-ready-yet"
-      ]
-    }
-  },
-  {
-    "type": "service",
-    "slug": "product-pages",
-    "position": 30,
-    "status": "published",
-    "data": {
-      "kind": "service",
-      "icon": "tag",
-      "title": "Product pages that answer “but…”",
-      "text": "Pages and listicles for online stores, built around the doubts people have before they pay.",
-      "includes": [
-        "Market and competitor research",
-        "The angle, the offer and the page structure",
-        "Full copy, ready for design"
-      ],
-      "proof": [
-        "kwefi"
-      ]
-    }
-  },
-  {
-    "type": "service",
-    "slug": "seo",
-    "position": 40,
-    "status": "published",
-    "data": {
-      "kind": "service",
-      "icon": "search",
-      "title": "SEO articles people finish",
-      "text": "From the keyword to the published page: found by search, and worth reading once it is found.",
-      "includes": [
-        "Keyword and competitor research",
-        "The article, in Arabic or English",
-        "On-page SEO and publishing in WordPress"
-      ],
-      "proof": [
-        "seo-writing"
-      ]
-    }
-  },
-  {
-    "type": "service",
-    "slug": "films",
-    "position": 50,
-    "status": "published",
-    "data": {
-      "kind": "service",
-      "icon": "clapper",
-      "title": "Scripts and AI-directed films",
-      "text": "Short videos for social media, from the idea to the final cut. I direct AI tools through the edit, the motion and the sound, or run the production the usual way.",
-      "includes": [
-        "Concept, script and storyboard",
-        "The edit, visuals and sound",
-        "Versions for each platform"
-      ],
-      "proof": [
-        "muzdan-films",
-        "apexstallion"
-      ]
-    }
-  },
-  {
-    "type": "service",
-    "slug": "ai-agents",
-    "position": 60,
-    "status": "published",
-    "data": {
-      "kind": "service",
-      "icon": "robots",
-      "title": "AI agents and chatbots",
-      "text": "Assistants that answer from your own documents and show where the answer came from, and agents that take a repeated job off your hands.",
-      "includes": [
-        "A clear picture of what AI should and shouldn’t do here",
-        "A working agent or chatbot, tested on your cases",
-        "Notes your team can follow"
-      ],
-      "proof": [
-        "sales-agents",
-        "marketing-assistant"
-      ]
-    }
-  },
-  {
-    "type": "service",
-    "slug": "solutions",
-    "position": 70,
-    "status": "published",
-    "data": {
-      "kind": "service",
-      "icon": "brain",
-      "title": "Finding the solution",
-      "text": "For the thing that’s stuck: a task that eats your week, an idea with no shape, tools that don’t talk to each other. I look for the real problem first, then the simplest way out of it.",
-      "includes": [
-        "The real problem, in one clear page",
-        "Two or three ways to solve it, with what each one costs you",
-        "A small test of the best one before you spend more"
-      ],
-      "proof": [
-        "fahman",
-        "planner",
-        "hadota"
-      ]
-    }
-  },
-  {
-    "type": "service",
-    "slug": "marketing-data",
-    "position": 80,
-    "status": "published",
-    "data": {
-      "kind": "service",
-      "icon": "bars",
-      "title": "Marketing data, explained",
-      "text": "Who your customers are, which ones are slipping away, and what each channel is worth. Said in words you can act on.",
-      "includes": [
-        "Customer segments, such as RFM",
-        "Marketing mix analysis",
-        "Findings, limits and next steps in plain language"
-      ],
-      "proof": [
-        "customer-segments",
-        "mmm-toolkit"
-      ]
-    }
-  },
-  {
-    "type": "service",
-    "slug": "marketing-consultation",
-    "position": 90,
-    "status": "published",
-    "data": {
-      "kind": "advice",
-      "icon": "megaphone",
-      "title": "Marketing consultation",
-      "text": "A conversation about your brand, your content or a campaign that isn’t landing. We look for the real problem before the pretty solution.",
-      "includes": [
-        "Questions before our call, so we don’t waste it",
-        "A written summary with what to do first"
-      ],
-      "proof": [
-        "muzdan",
-        "kwefi"
-      ]
-    }
-  },
-  {
-    "type": "service",
-    "slug": "content-audit",
-    "position": 100,
-    "status": "published",
-    "data": {
-      "kind": "advice",
-      "icon": "eye",
-      "title": "Content and channel audit",
-      "text": "I go through your channel, page or blog and tell you what works, what doesn’t and why.",
-      "includes": [
-        "What the numbers say, and what they can’t",
-        "Priorities, in order",
-        "A growth plan you can start this month"
-      ],
-      "proof": [
-        "youtube-audit"
-      ]
-    }
-  },
-  {
-    "type": "service",
-    "slug": "ai-consultation",
-    "position": 110,
-    "status": "published",
-    "data": {
-      "kind": "advice",
-      "icon": "wand",
-      "title": "AI for your marketing team",
-      "text": "Which tools are worth your time, how to direct them, and where a person should still have the last word.",
-      "includes": [
-        "A look at how you work now",
-        "Tools and prompts for your real tasks",
-        "A practice session with your team"
-      ],
-      "proof": [
-        "muzdan-films",
-        "planner"
+      "description": "Worof Ahmed: marketing engineer, marketing data scientist, marketing consultant, copywriter, content creator and AI creative director. What she does, and how.",
+      "parts": [
+        {
+          "id": "section:my-order",
+          "hidden": false
+        },
+        {
+          "id": "service",
+          "hidden": false
+        },
+        {
+          "id": "steps",
+          "hidden": false
+        },
+        {
+          "id": "write",
+          "hidden": false
+        }
       ]
     }
   },
@@ -5124,6 +4913,236 @@
     "status": "published",
     "data": {
       "headings": "pixel"
+    }
+  },
+  {
+    "type": "service",
+    "slug": "marketing-engineer",
+    "position": 10,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "robots",
+      "title": "Marketing engineer",
+      "text": "I plan AI agents and apps starting from the market. Before any architecture, I want to know who has the problem and what they do about it today.",
+      "how": [
+        {
+          "title": "The market",
+          "text": "Who has the problem, when it happens, and how they solve it now. For Fahman, I mapped the gaps in Arabic reading apps and made the case for selling it to schools."
+        },
+        {
+          "title": "One rule it can’t break",
+          "text": "Fahman never reads the word for the child. My marketing assistant says no when it finds nothing close enough. I set the rule first, and the design follows it."
+        },
+        {
+          "title": "The architecture",
+          "text": "What each agent does, what a fixed rule decides, and where a person signs off. In my sales report system, a model guesses what each column means, and the rules can overrule it."
+        },
+        {
+          "title": "The smallest test",
+          "text": "I test the riskiest guess before the full build. Then I watch what people do with it, because that’s often different from what they said."
+        }
+      ],
+      "includes": [],
+      "proof": [
+        "fahman",
+        "sales-agents",
+        "marketing-assistant"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "marketing-data-scientist",
+    "position": 20,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "bars",
+      "title": "Marketing data scientist",
+      "text": "I find out who your customers are, what each channel brings in, and how sure anyone can be about it.",
+      "how": [
+        {
+          "title": "The decision",
+          "text": "I ask what you’ll do with the answer. Who needs a reward, and who needs a reason to come back? That decides what to measure."
+        },
+        {
+          "title": "More than one method",
+          "text": "I compared five ways of grouping customers and seven models before I picked any. The first method that works isn’t always the right one."
+        },
+        {
+          "title": "A test that can say no",
+          "text": "A paper said one more feature makes loyalty easier to predict. I rebuilt it on other data, and counted as loyal only people who really came back."
+        },
+        {
+          "title": "Names and next steps",
+          "text": "You get groups with names and something to do for each one, and every channel’s share with how certain it is."
+        }
+      ],
+      "includes": [],
+      "proof": [
+        "rfm-classifier",
+        "rfmd-loyalty",
+        "mmm-toolkit"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "marketing-consultant",
+    "position": 30,
+    "status": "published",
+    "data": {
+      "kind": "advice",
+      "icon": "megaphone",
+      "title": "Marketing consultant",
+      "text": "For a brand, a channel or a campaign that isn’t landing. We look for the real problem before the pretty solution.",
+      "how": [
+        {
+          "title": "Who you really reach",
+          "text": "Followers, reach and relevance are three different things. Twenty people who need you can matter more than twenty thousand who don’t."
+        },
+        {
+          "title": "What’s carrying you",
+          "text": "When I analysed one YouTube channel, guest episodes averaged 7.3 times the views of everything else. The plan started there."
+        },
+        {
+          "title": "What to stop",
+          "text": "Before a new tool or campaign, I look for steps you can drop. AI on top of a messy process gives you a faster mess."
+        },
+        {
+          "title": "What to do first",
+          "text": "You leave with a short list in order, and an honest note about what the numbers can’t tell us."
+        }
+      ],
+      "includes": [],
+      "proof": [
+        "youtube-audit",
+        "ghumrah",
+        "muzdan"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "copywriter",
+    "position": 40,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "pencil",
+      "title": "Copywriter",
+      "text": "Arabic, English and Gulf dialects. Every word gets a job, or it goes.",
+      "how": [
+        {
+          "title": "The reader’s starting point",
+          "text": "Someone who has never heard of the problem needs a different first line from someone ready to buy. I choose the angle by where they stand."
+        },
+        {
+          "title": "The “but…”",
+          "text": "I study the market, the competitors, and what people want and fear. Then the page answers the doubt before they say it."
+        },
+        {
+          "title": "Words and picture",
+          "text": "The line carries the message, and the picture shows the rest. Neither one repeats the other."
+        },
+        {
+          "title": "The ear",
+          "text": "For the Gulf, I listen to podcasts, jokes and conversations. That’s where I learn how people really talk."
+        }
+      ],
+      "includes": [],
+      "proof": [
+        "kwefi",
+        "gulf-arabic",
+        "not-ready-yet"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "content-creator",
+    "position": 50,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "camera",
+      "title": "Content creator",
+      "text": "Posts, articles, scripts and a newsletter, from the first idea to the day it’s published.",
+      "how": [
+        {
+          "title": "Something true",
+          "text": "I start from a moment people already know: the traffic, the family car, the morning coffee. Then nobody needs it explained."
+        },
+        {
+          "title": "A real link",
+          "text": "Why this brand, and why on this day? If I can’t answer that, the idea isn’t ready to be designed."
+        },
+        {
+          "title": "The place it’s seen",
+          "text": "A billboard gets two seconds. An article gets one question to answer. I make the idea again for each place."
+        },
+        {
+          "title": "The source",
+          "text": "I check the numbers and link to where they came from. When there’s no number, I say so."
+        }
+      ],
+      "includes": [],
+      "proof": [
+        "muzdan",
+        "seo-writing",
+        "gulf-arabic"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "ai-direction",
+    "position": 60,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "clapper",
+      "title": "Creative direction with AI",
+      "text": "I direct AI tools the way you’d direct a crew: the edit, the motion, the type and the sound.",
+      "how": [
+        {
+          "title": "The idea, before the tool",
+          "text": "Both Muzdan films began with one question: what already means waiting? A roll of film, and a clock."
+        },
+        {
+          "title": "The feeling, with a reason",
+          "text": "“Faster” gives you a faster video. “Like a roll of film slipping out of your hand” gives the tool an idea."
+        },
+        {
+          "title": "Notes, and more notes",
+          "text": "I watch, I write what’s wrong and why, and it goes again. One of those films ended on version 8."
+        },
+        {
+          "title": "The last word",
+          "text": "AI makes versions quickly. Knowing which one is yours is still a person’s job."
+        }
+      ],
+      "includes": [],
+      "proof": [
+        "muzdan-films",
+        "planner"
+      ]
+    }
+  },
+  {
+    "type": "section",
+    "slug": "my-order",
+    "position": 10,
+    "status": "published",
+    "data": {
+      "page": "services",
+      "title": "Marketing first. Then engineering. Then the words.",
+      "layout": "text",
+      "body": "Most products get built, then handed to marketing to sell. I start from the other end, because knowing the market decides what deserves to be built.\n\n:::flow\nThe market\nThe problem\nThe demand\nThe value\nThe architecture\nThe build\nThe words\n:::\n\nI’m an engineer who works in marketing, so the same person who studies your customer plans the system and writes the line. Nothing gets lost on the way from one team to another.",
+      "images": [],
+      "linkLabel": "Read the issue behind it",
+      "linkHref": "/pov/market-before-product"
     }
   }
 ]
