@@ -11,3 +11,4 @@
 .box .trap { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .failed { padding: 10px 14px; background: var(--blush); color: #101f31; } .failed a { color: inherit; font-weight: 600; }
 .end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; } .end small { flex: 1 1 220px; color: var(--soft); font-size: 0.9375rem; } .end button:disabled { opacity: 0.6; }
+.box > button { justify-self: start; }
