@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/assistant/route";
 import { readDraft, readTurns, type Piece } from "@/domain/assistant";
+import { mostly } from "@/lib/text";
 import { words } from "@/i18n/words";
 import { find, know, terms } from "@/server/assistant/knowledge";
 import { LinkGate } from "@/server/assistant/links";
@@ -58,6 +59,8 @@ describe("answers without a model", () => {
     }
   });
 });
+
+it("knows the language of an answer, whatever names are in it", () => expect(["She leads Muzdan (مُزدان).", "تعمل في [Kwefi](/work/kwefi) الآن مع الفريق"].map(mostly)).toEqual(["en", "ar"]));
 
 describe("links", () => {
   const through = (...parts: string[]) => { const g = new LinkGate(new Set(["/work/hadota", "https://github.com/Worof"])); return parts.map((p) => g.push(p)).join("") + g.end(); };

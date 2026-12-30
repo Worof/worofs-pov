@@ -9,14 +9,13 @@
 .chat { position: fixed; inset: auto; inset-block-end: 24px; inset-inline-end: 24px; margin: 0; padding: 0; border: 0; width: min(430px, 100vw - 48px); height: min(680px, 100dvh - 110px); max-width: none; max-height: none; display: flex; flex-direction: column; background: var(--page); color: var(--text); box-shadow: var(--frame), 12px 12px 0 var(--coral); animation: open 0.22s steps(5); outline: 0; }
 .chat::backdrop { background: var(--page); }
 @keyframes open { from { clip-path: inset(48% -20px -20px -20px); } to { clip-path: inset(-20px); } }
-.chat > header { display: flex; align-items: center; gap: 12px; padding: 10px 8px 10px 14px; border-block-end: 4px solid var(--line); background: var(--raise); }
-.chat > header:dir(rtl) { padding: 10px 14px 10px 8px; }
+.chat > header { display: flex; align-items: center; gap: 12px; padding-block: 10px; padding-inline: 14px 8px; border-block-end: 4px solid var(--line); background: var(--raise); }
 .chat > header > svg { width: 36px; flex: none; color: #101f31; } .chat h2 { flex: 1; min-width: 0; font-size: 1.75rem; }
 .close { width: 44px; height: 44px; flex: none; display: grid; place-items: center; background: none; border: 0; } .close svg { width: 18px; fill: currentColor; } .close:hover { color: var(--accent-text); }
 .again { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--soft); font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.2em; } .again:hover { color: var(--text); }
 
 .log { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px 18px; display: flex; flex-direction: column; gap: 18px; font-size: 1rem; line-height: 1.6; } .log:focus-visible { outline-offset: -4px; }
-.said { display: grid; gap: 10px; overflow-wrap: anywhere; } .said :is(ul, ol) { padding-inline-start: 1.2em; display: grid; gap: 8px; } .said li::marker { color: var(--accent-text); } .said :is(h2, h3) { font: 600 1rem/1.5 var(--body); } .said a { font-weight: 600; } .said [class*="quote"] { margin: 0; padding: 0 0 0 14px; background: none; box-shadow: none; border: 0; border-inline-start: 4px solid var(--coral); font: inherit; color: inherit; } .said [class*="quote"]:dir(rtl) { padding: 0 14px 0 0; }
+.said { display: grid; gap: 10px; overflow-wrap: anywhere; } .said :is(ul, ol) { padding-inline-start: 1.2em; display: grid; gap: 8px; } .said li::marker { color: var(--accent-text); } .said :is(h2, h3) { font: 600 1rem/1.5 var(--body); } .said a { font-weight: 600; } .said [class*="quote"] { margin: 0; padding: 0; padding-inline-start: 14px; background: none; box-shadow: none; border: 0; border-inline-start: 4px solid var(--coral); font: inherit; color: inherit; }
 .asked { align-self: flex-end; max-width: 86%; padding: 8px 14px 10px; background: var(--blush); color: #101f31; white-space: pre-wrap; overflow-wrap: anywhere; }
 .answer { display: grid; gap: 16px; justify-items: start; } .answer > * { max-width: 100%; }
 .questions { list-style: none; display: grid; gap: 14px; justify-items: start; padding: 4px; } .questions button { min-height: 44px; padding: 8px 14px; border: 0; background: var(--raise); box-shadow: var(--frame); --px: 2px; text-align: start; line-height: 1.4; } .questions button:hover { background: var(--coral); color: #101f31; }

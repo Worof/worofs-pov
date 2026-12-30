@@ -5,8 +5,9 @@ import { PixelIcon } from "@/components/ui/PixelIcon";
 import { LONGEST_QUESTION } from "@/domain/assistant";
 import { Write } from "@/features/contact/Write";
 import { play } from "@/features/sound/sound";
+import { dirOf } from "@/i18n/lang";
 import { useLang, useWords } from "@/i18n/context";
-import { langOf } from "@/lib/text";
+import { mostly } from "@/lib/text";
 import type { AssistantProps } from "./Assistant";
 import { EmailCard } from "./EmailCard";
 import styles from "./assistant.module.css";
@@ -91,7 +92,7 @@ export function Chat({ me, email, booking, thinks, onClose }: AssistantProps & {
         {turns.length === 0 && me.questions.length > 0 && <ul className={styles.questions}>{me.questions.map((q) => <li key={q}><button type="button" onClick={() => send(q)}>{q}</button></li>)}</ul>}
         {turns.map((turn, i) => turn.from === "visitor" ? <p key={i} className={styles.asked} data-from="visitor" dir="auto"><span className="sr">{t.askYou}: </span>{turn.text}</p> : (
           <div key={i} className={styles.answer} data-from="assistant">
-            {turn.text && <div className={styles.said} dir="auto" lang={langOf(turn.text) ?? "en"}><Markdown text={turn.text} /></div>}
+            {turn.text && <div className={styles.said} dir={dirOf(mostly(turn.text))} lang={mostly(turn.text)}><Markdown text={turn.text} /></div>}
             {turn.draft && <EmailCard draft={turn.draft} sent={Boolean(turn.sent)} email={email} onChange={(draft) => change(i, { draft })} onSent={() => change(i, { sent: true })} />}
             {turn.call && booking && <a className="btn quiet" href={booking} target="_blank" rel="noopener">{t.book}</a>}
           </div>
