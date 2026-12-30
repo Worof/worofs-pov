@@ -4772,7 +4772,7 @@
       "title": "Bring me the messy version",
       "intro": "A half-idea, a page nobody reads, a hundred tabs of data, a brand that sounds like everyone else. I write, design the plan, direct the film or build the thing, in Arabic and in English.",
       "menuLabel": "Work with me",
-      "description": "Services and consultations by Worof Ahmed: brand and content strategy, Arabic and English copy, SEO, AI-directed films, AI agents, web apps and marketing data."
+      "description": "Services and consultations by Worof Ahmed: brand and content strategy, Arabic and English copy, SEO, AI-directed films, AI agents, problem solving and marketing data."
     }
   },
   {
@@ -4902,21 +4902,21 @@
   },
   {
     "type": "service",
-    "slug": "web-apps",
+    "slug": "solutions",
     "position": 70,
     "status": "published",
     "data": {
       "kind": "service",
-      "icon": "laptop",
-      "title": "Websites and web apps",
-      "text": "Sites and small tools you can open, use and update yourself. The one you are on is an example, private studio included.",
+      "icon": "brain",
+      "title": "Finding the solution",
+      "text": "For the thing that’s stuck: a task that eats your week, an idea with no shape, tools that don’t talk to each other. I look for the real problem first, then the simplest way out of it.",
       "includes": [
-        "Design, words and code in one place",
-        "Arabic and English, on phones and computers",
-        "A private area to edit your content"
+        "The real problem, in one clear page",
+        "Two or three ways to solve it, with what each one costs you",
+        "A small test of the best one before you spend more"
       ],
       "proof": [
-        "worofs-pov",
+        "fahman",
         "planner",
         "hadota"
       ]

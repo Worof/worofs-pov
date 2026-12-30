@@ -79,7 +79,7 @@ export const TYPES: readonly EntryType[] = [
     fields: [
       title,
       { name: "kind", label: "What it is", kind: "select", options: [{ value: "service", label: "Service: you do the work" }, { value: "advice", label: "Consultation: you help them do it" }] },
-      { name: "icon", label: "Icon", kind: "select", options: [["target", "Target"], ["pencil", "Pencil"], ["tag", "Price tag"], ["search", "Magnifier"], ["clapper", "Clapperboard"], ["robots", "Robots"], ["laptop", "Laptop"], ["bars", "Chart"], ["megaphone", "Megaphone"], ["wand", "Wand"], ["eye", "Eye"], ["chat", "Conversation"], ["camera", "Camera"], ["palette", "Palette"], ["dallah", "Coffee pot"], ["star", "Star"]].map(([value, label]) => ({ value: value!, label: label! })) },
+      { name: "icon", label: "Icon", kind: "select", options: [["target", "Target"], ["pencil", "Pencil"], ["tag", "Price tag"], ["search", "Magnifier"], ["clapper", "Clapperboard"], ["robots", "Robots"], ["laptop", "Laptop"], ["bars", "Chart"], ["megaphone", "Megaphone"], ["wand", "Wand"], ["eye", "Eye"], ["brain", "Brain"], ["chat", "Conversation"], ["camera", "Camera"], ["palette", "Palette"], ["dallah", "Coffee pot"], ["star", "Star"]].map(([value, label]) => ({ value: value!, label: label! })) },
       { name: "text", label: "In one or two sentences", kind: "long", required: true },
       { name: "includes", label: "What they get", kind: "lines", help: "One point per line." },
       { name: "proof", label: "Projects that show it", kind: "refs", to: "project", help: "Shown as links. Drafts stay hidden." },

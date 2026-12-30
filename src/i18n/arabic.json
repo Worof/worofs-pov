@@ -836,7 +836,6 @@
  "Bring me the messy version": "هاتِ النسخة غير المرتّبة",
  "A half-idea, a page nobody reads, a hundred tabs of data, a brand that sounds like everyone else. I write, design the plan, direct the film or build the thing, in Arabic and in English.": "نصف فكرة، أو صفحة لا يقرؤها أحد، أو مئة جدول من البيانات، أو علامة تشبه غيرها. أكتب، أو أضع الخطة، أو أُخرج الفيلم، أو أبني الشيء نفسه، بالعربية والإنجليزية.",
  "Work with me": "اعمل معي",
- "Services and consultations by Worof Ahmed: brand and content strategy, Arabic and English copy, SEO, AI-directed films, AI agents, web apps and marketing data.": "خدمات واستشارات وروف أحمد: استراتيجية العلامة والمحتوى، والكتابة بالعربية والإنجليزية، والسيو، وأفلام بالذكاء الاصطناعي، والوكلاء، وتطبيقات الويب، وبيانات التسويق.",
  "Brand and content strategy": "استراتيجية العلامة والمحتوى",
  "Who you are talking to, what you want them to remember, and what to post on an ordinary Tuesday.": "مع من تتحدث، وماذا تريدهم أن يتذكروا، وماذا تنشر في يوم ثلاثاء عادي.",
  "Research into your audience and market": "بحث في جمهورك وسوقك",
@@ -868,11 +867,6 @@
  "A clear picture of what AI should and shouldn’t do here": "صورة واضحة لما ينبغي للذكاء الاصطناعي أن يفعله هنا وما لا ينبغي",
  "A working agent or chatbot, tested on your cases": "وكيل أو روبوت يعمل، مُختبَر على حالاتك",
  "Notes your team can follow": "شرح يستطيع فريقك اتباعه",
- "Websites and web apps": "مواقع وتطبيقات ويب",
- "Sites and small tools you can open, use and update yourself. The one you are on is an example, private studio included.": "مواقع وأدوات صغيرة تفتحها وتستخدمها وتحدّثها بنفسك. الموقع الذي أنت فيه مثال، ومعه الاستوديو الخاص.",
- "Design, words and code in one place": "التصميم والكلمات والكود في مكان واحد",
- "Arabic and English, on phones and computers": "العربية والإنجليزية، على الهاتف والكمبيوتر",
- "A private area to edit your content": "مساحة خاصة لتعديل محتواك",
  "Marketing data, explained": "بيانات التسويق، مشروحة",
  "Who your customers are, which ones are slipping away, and what each channel is worth. Said in words you can act on.": "من هم عملاؤك، ومن منهم يبتعد، وكم تساوي كل قناة. بكلام تستطيع أن تتصرف بناءً عليه.",
  "Customer segments, such as RFM": "شرائح للعملاء، مثل RFM",
@@ -1086,5 +1080,11 @@
  "Newsletter": "النشرة",
  "LinkedIn": "LinkedIn",
  "GitHub": "GitHub",
- "Instagram": "Instagram"
+ "Instagram": "Instagram",
+ "Finding the solution": "إيجاد الحل",
+ "For the thing that’s stuck: a task that eats your week, an idea with no shape, tools that don’t talk to each other. I look for the real problem first, then the simplest way out of it.": "لكل ما توقّف: مهمة تأكل أسبوعك، أو فكرة بلا شكل، أو أدوات لا يتحدث بعضها مع بعض. أبحث أولًا عن المشكلة الحقيقية، ثم عن أبسط طريق للخروج منها.",
+ "The real problem, in one clear page": "المشكلة الحقيقية في صفحة واحدة واضحة",
+ "Two or three ways to solve it, with what each one costs you": "طريقان أو ثلاثة لحلها، وما يكلّفك كل منها",
+ "A small test of the best one before you spend more": "تجربة صغيرة لأفضلها قبل أن تنفق أكثر",
+ "Services and consultations by Worof Ahmed: brand and content strategy, Arabic and English copy, SEO, AI-directed films, AI agents, problem solving and marketing data.": "خدمات واستشارات وروف أحمد: استراتيجية العلامة والمحتوى، والكتابة بالعربية والإنجليزية، والسيو، وأفلام بالذكاء الاصطناعي، والوكلاء، وحل المشكلات، وبيانات التسويق."
 }
