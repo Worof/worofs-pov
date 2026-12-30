@@ -1,0 +1,26 @@
+.path { display: grid; grid-template-columns: minmax(180px, 330px) minmax(0, 1fr); gap: clamp(32px, 8vw, 130px); padding-block: 40px 90px; }
+.figure { position: sticky; top: 90px; height: min(82vh, 860px); align-self: start; display: grid; grid-template-rows: minmax(0, 1fr); justify-items: center; }
+/* The drawing takes its size from the box. Its own height would push it over the next section on short screens. */
+.figure > div { height: 100%; min-height: 0; }
+.path h2, .school h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); margin-bottom: 36px; }
+.path ol { list-style: none; border-inline-start: 8px dotted var(--coral); border-image: repeating-linear-gradient(var(--coral) 0 12px, transparent 12px 20px) 8; }
+.path li { position: relative; padding-block-end: 48px; padding-inline-start: clamp(24px, 4vw, 52px); max-width: 44em; }
+.path li::before { content: ""; position: absolute; inset-inline-start: -16px; top: 4px; width: 24px; height: 24px; background: var(--coral); box-shadow: var(--frame), inset 0 0 0 6px var(--page); }
+.path li h3 { font-size: clamp(1.8rem, 2.8vw, 2.4rem); margin: 4px 0 2px; }
+.when { color: var(--soft); font-size: 0.9375rem; } .place { font-weight: 600; color: var(--accent-text); margin-bottom: 8px; }
+.school ul { list-style: none; columns: 2; column-gap: 60px; margin-bottom: 28px; }
+.school li { break-inside: avoid; padding: 12px 0; border-top: 1.5px solid var(--line); } .school li b, .school li span { display: block; } .school li b { font-weight: 600; } .school li span { color: var(--soft); }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+@media (max-width: 760px) {
+  .path { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 8px 64px; }
+  .figure { position: static; height: auto; grid-template-rows: auto; } .figure > div { width: 148px; height: auto; }
+  .path li { padding-inline-start: 30px; padding-bottom: 40px; } .role { gap: 12px; }
+  .school ul { columns: 1; }
+}
+/* Checkpoints: the marker lights up and raises its flag once you get there. */
+.flag { position: absolute; inset-inline-start: -11px; top: -26px; width: 30px; height: 30px; color: var(--text); opacity: 0; pointer-events: none; }
+li[data-seen] .flag { opacity: 1; animation: raise 0.5s steps(5); }
+@keyframes raise { from { translate: 0 26px; opacity: 0; } 60% { translate: 0 -8px; } }
+.path li[data-fx]:not([data-seen])::before { background: var(--soft); }
+.role { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; } .role > div { min-width: 0; }
+.school { padding-top: clamp(56px, 7vw, 90px); }

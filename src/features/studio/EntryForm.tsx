@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { problems, slugify } from "@/cms/clean";
 import type { EntryStatus, EntryType } from "@/cms/fields";
 import { BUILT_IN, RESERVED } from "@/domain/page";
+import { Arabic, tidy } from "./Arabic";
 import { Fields, type Tools } from "./fields";
 import { freeSlug, positionFor } from "./order";
 import { Preview, canPreview } from "./Preview";
@@ -65,7 +66,7 @@ export function EntryForm({ type, row, rows, store, tools, onSaving, onSaved, on
     onSaving();
     try {
       const mine = rows.filter((r) => r.type === type.id);
-      const saved = await store.save({ id: row?.id, type: type.id, slug, status, position: row?.position ?? positionFor(mine, type.addTo), data: work.data });
+      const saved = await store.save({ id: row?.id, type: type.id, slug, status, position: row?.position ?? positionFor(mine, type.addTo), data: tidy(type, work.data) });
       forget(key);
       setWork((w) => ({ ...w, slug: saved.slug }));
       const shows = status === "published" || live;
@@ -108,6 +109,7 @@ export function EntryForm({ type, row, rows, store, tools, onSaving, onSaved, on
       {restored && dirty && <p className={styles.notice}>These are unsaved changes from last time. <button type="button" onClick={() => { setWork(stored); setRestored(false); }}>Discard them</button></p>}
       {errors.length > 0 && <div ref={alert} role="alert" tabIndex={-1} className={styles.errors}><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></div>}
       <Fields fields={type.fields} value={work.data} onChange={(update) => setWork((w) => ({ ...w, data: update(w.data) }))} tools={tools} />
+      <Arabic type={type} data={work.data} onChange={(update) => setWork((w) => ({ ...w, data: update(w.data) }))} />
       {type.addressed && !builtIn && (
         <div className={styles.field}>
           <label htmlFor="address">Address</label>

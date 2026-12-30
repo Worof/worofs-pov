@@ -2,6 +2,9 @@ import { INKS, SPRITES, type Sprite } from "./sprites";
 
 export type { Sprite };
 
+/** An icon chosen in the studio. One that no longer exists becomes a star. */
+export const iconOf = (name: string): Sprite => (name in SPRITES ? (name as Sprite) : "star");
+
 /** One sprite. Neighbouring cells of a colour become one stripe, which keeps the markup small. */
 export function PixelIcon({ name, className }: { name: Sprite; className?: string }) {
   const paths = new Map<string, string>();

@@ -22,7 +22,30 @@
       "blog": "https://sugarfreetalks.blogspot.com/?writer=WOROF",
       "newsletterTitle": "Get the next issue",
       "newsletterText": "One idea from between marketing, AI and engineering, and something to try with it. Written in Egyptian Arabic, sent to your inbox.",
-      "newsletterLink": "https://622a8f3e.sibforms.com/serve/MUIFAGg7IyefrVGvhtimWkQ0Wza4E5P7GXVfZJSmEvaMYe0-VPNQ_WEvrPPtBJGCKAzb9q67RJi2bWDniM1cIP1eqg5xxPs6BxRGyoWaV2gGK58I1-B6-4xOW8LY5N0AXLGpvS0kWw_V3CmcCMUdDXoMfqfXhf_V9ChDRfStkcChcmbzFJzVm6ieaBR_9QiwtboPKGbF4uUdCfAKdg=="
+      "newsletterLink": "https://622a8f3e.sibforms.com/serve/MUIFAGg7IyefrVGvhtimWkQ0Wza4E5P7GXVfZJSmEvaMYe0-VPNQ_WEvrPPtBJGCKAzb9q67RJi2bWDniM1cIP1eqg5xxPs6BxRGyoWaV2gGK58I1-B6-4xOW8LY5N0AXLGpvS0kWw_V3CmcCMUdDXoMfqfXhf_V9ChDRfStkcChcmbzFJzVm6ieaBR_9QiwtboPKGbF4uUdCfAKdg==",
+      "steps": [
+        {
+          "title": "You write",
+          "text": "Two lines are enough. Arabic, English or both."
+        },
+        {
+          "title": "I ask",
+          "text": "What it’s for, who it’s for, and what you’ve already tried."
+        },
+        {
+          "title": "We agree",
+          "text": "You get the scope, the time and the price in writing before anything starts."
+        },
+        {
+          "title": "You see it early",
+          "text": "A first version while it’s still easy to change, then your notes."
+        },
+        {
+          "title": "It’s yours",
+          "text": "The final files, and an explanation of how to use them."
+        }
+      ],
+      "booking": "https://calendly.com/worofyousef/30min"
     }
   },
   {
@@ -2127,7 +2150,48 @@
       "brands": [
         "muzdan"
       ],
-      "shots": [],
+      "shots": [
+        {
+          "src": "/work/films-strip-1.webp",
+          "alt": "A gold bird necklace inside a frame of photographic film",
+          "width": 540,
+          "height": 960,
+          "title": "Film strip: hold",
+          "text": "It opens on one piece, still enough to want."
+        },
+        {
+          "src": "/work/films-strip-2.webp",
+          "alt": "A perfume bottle, a tester and a gold chain by the river, inside a film frame",
+          "width": 540,
+          "height": 960,
+          "title": "Film strip: together",
+          "text": "The longest stop is the first time both brands share a frame."
+        },
+        {
+          "src": "/work/films-strip-3.webp",
+          "alt": "The Muzdan logo on brown above the Dar Fatem logo on pink, with a loading bar between them",
+          "width": 540,
+          "height": 960,
+          "title": "Film strip: loading",
+          "text": "It ends before it finishes, on purpose."
+        },
+        {
+          "src": "/work/films-tick-1.webp",
+          "alt": "A hand lifting a perfume tester to the light, with the Arabic word وأثر",
+          "width": 540,
+          "height": 960,
+          "title": "Clock: a trace",
+          "text": "Each brand gets one word. This one is Dar Fatem’s."
+        },
+        {
+          "src": "/work/films-tick-2.webp",
+          "alt": "The screen split between a hand with two gold rings and a perfume tester against the sky",
+          "width": 540,
+          "height": 960,
+          "title": "Clock: both hands",
+          "text": "Rings above, perfume below, on the same tick."
+        }
+      ],
       "summary": "Two short films for a collaboration between a jewellery label and a perfume house. I directed Claude to do all of it: the edit, the visuals, the motion and the sound. My part was the idea, the direction, and knowing when it felt right.",
       "question": "How far can a clear idea and good direction take a film?",
       "did": [
@@ -2142,7 +2206,24 @@
         "Storyboarding"
       ],
       "links": [],
-      "story": [],
+      "story": [
+        {
+          "title": "Two ideas, one word",
+          "text": "Both films had to say the same thing without saying it: something is coming from Muzdan and Dar Fatem together. So I looked for things that already mean waiting. One is a roll of film that runs past before you can hold on to it. The other is a clock."
+        },
+        {
+          "title": "What I directed",
+          "text": "- **Rhythm first.** The film strip runs, then stops for a breath on a necklace or a bottle, then runs again. In the other film, ticks travel around the frame while the cuts keep time.\n- **The two brands are equal.** Muzdan’s brown and gold, Dar Fatem’s pale pink and black, half a screen each.\n- **Few words.** The film strip only says “Loading…”. The clock says three words across thirteen seconds: لمعة, وأثر, قريبًا. A shine, a trace, soon.\n- **Real footage.** The hands, the river, the friends and the pieces are ours. AI did the editing around them."
+        },
+        {
+          "title": "What Claude did, and what I did",
+          "text": "Claude did the cutting, the film frame and its light leaks, the clock ticks, the type, the logo screens and the sound. I wrote what I wanted, watched, and answered with notes. The film strip’s final file is called v8, which tells you how that went.\n\nAI is fast at making a version. Deciding which version is ours was still my job."
+        },
+        {
+          "title": "What I’d tell you before you try",
+          "text": "Describe the feeling and the reason, not only the effect. “Faster” gives you a faster video. “Like a roll of film slipping out of your hand” gives you an idea to work with."
+        }
+      ],
       "videos": [
         {
           "title": "تِك.. توك..",
@@ -2186,6 +2267,7 @@
       "question": "What would a portfolio look like if it felt like a small game and worked like a proper CMS?",
       "did": [
         "A Next.js site drawn in pixels, with day, night, sounds and an animated character",
+        "Two languages, each with its own reading direction",
         "A private studio for projects, posts, photos, pages and certificates",
         "Database rules in Supabase, so only the owner can write",
         "Unit and browser tests on desktop and phone sizes"
@@ -4687,6 +4769,248 @@
           "note": "Issue 09",
           "href": "/pov/schweppes-7000-years"
         }
+      ]
+    }
+  },
+  {
+    "type": "page",
+    "slug": "services",
+    "position": 25,
+    "status": "published",
+    "data": {
+      "title": "Bring me the messy version",
+      "intro": "A half-idea, a page nobody reads, a hundred tabs of data, a brand that sounds like everyone else. I write, design the plan, direct the film or build the thing, in Arabic and in English.",
+      "menuLabel": "Work with me",
+      "inMenu": true,
+      "description": "Services and consultations by Worof Ahmed: brand and content strategy, Arabic and English copy, SEO, AI-directed films, AI agents, web apps and marketing data."
+    }
+  },
+  {
+    "type": "service",
+    "slug": "brand-strategy",
+    "position": 10,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "target",
+      "title": "Brand and content strategy",
+      "text": "Who you are talking to, what you want them to remember, and what to post on an ordinary Tuesday.",
+      "includes": [
+        "Research into your audience and market",
+        "Positioning and tone of voice",
+        "Content themes and a plan for each platform",
+        "A workflow your team can keep up with"
+      ],
+      "proof": [
+        "muzdan",
+        "ghumrah"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "copywriting",
+    "position": 20,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "pencil",
+      "title": "Copy in Arabic, English and Gulf dialects",
+      "text": "Words for ads, social posts, websites and apps. Written for the place they will be read in, never translated word for word.",
+      "includes": [
+        "Social copy and campaign ideas",
+        "Website and UX copy",
+        "Localization for Egypt and the Gulf"
+      ],
+      "proof": [
+        "gulf-arabic",
+        "not-ready-yet"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "product-pages",
+    "position": 30,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "tag",
+      "title": "Product pages that answer “but…”",
+      "text": "Pages and listicles for online stores, built around the doubts people have before they pay.",
+      "includes": [
+        "Market and competitor research",
+        "The angle, the offer and the page structure",
+        "Full copy, ready for design"
+      ],
+      "proof": [
+        "kwefi"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "seo",
+    "position": 40,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "search",
+      "title": "SEO articles people finish",
+      "text": "From the keyword to the published page: found by search, and worth reading once it is found.",
+      "includes": [
+        "Keyword and competitor research",
+        "The article, in Arabic or English",
+        "On-page SEO and publishing in WordPress"
+      ],
+      "proof": [
+        "seo-writing"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "films",
+    "position": 50,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "clapper",
+      "title": "Scripts and AI-directed films",
+      "text": "Short videos for social media, from the idea to the final cut. I direct AI tools through the edit, the motion and the sound, or run the production the usual way.",
+      "includes": [
+        "Concept, script and storyboard",
+        "The edit, visuals and sound",
+        "Versions for each platform"
+      ],
+      "proof": [
+        "muzdan-films",
+        "apexstallion"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "ai-agents",
+    "position": 60,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "robots",
+      "title": "AI agents and chatbots",
+      "text": "Assistants that answer from your own documents and show where the answer came from, and agents that take a repeated job off your hands.",
+      "includes": [
+        "A clear picture of what AI should and shouldn’t do here",
+        "A working agent or chatbot, tested on your cases",
+        "Notes your team can follow"
+      ],
+      "proof": [
+        "sales-agents",
+        "marketing-assistant"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "web-apps",
+    "position": 70,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "laptop",
+      "title": "Websites and web apps",
+      "text": "Sites and small tools you can open, use and update yourself. The one you are on is an example, private studio included.",
+      "includes": [
+        "Design, words and code in one place",
+        "Arabic and English, on phones and computers",
+        "A private area to edit your content"
+      ],
+      "proof": [
+        "worofs-pov",
+        "planner",
+        "hadota"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "marketing-data",
+    "position": 80,
+    "status": "published",
+    "data": {
+      "kind": "service",
+      "icon": "bars",
+      "title": "Marketing data, explained",
+      "text": "Who your customers are, which ones are slipping away, and what each channel is worth. Said in words you can act on.",
+      "includes": [
+        "Customer segments, such as RFM",
+        "Marketing mix analysis",
+        "Findings, limits and next steps in plain language"
+      ],
+      "proof": [
+        "customer-segments",
+        "mmm-toolkit"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "marketing-consultation",
+    "position": 90,
+    "status": "published",
+    "data": {
+      "kind": "advice",
+      "icon": "megaphone",
+      "title": "Marketing consultation",
+      "text": "A conversation about your brand, your content or a campaign that isn’t landing. We look for the real problem before the pretty solution.",
+      "includes": [
+        "Questions before our call, so we don’t waste it",
+        "A written summary with what to do first"
+      ],
+      "proof": [
+        "muzdan",
+        "kwefi"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "content-audit",
+    "position": 100,
+    "status": "published",
+    "data": {
+      "kind": "advice",
+      "icon": "eye",
+      "title": "Content and channel audit",
+      "text": "I go through your channel, page or blog and tell you what works, what doesn’t and why.",
+      "includes": [
+        "What the numbers say, and what they can’t",
+        "Priorities, in order",
+        "A growth plan you can start this month"
+      ],
+      "proof": [
+        "youtube-audit"
+      ]
+    }
+  },
+  {
+    "type": "service",
+    "slug": "ai-consultation",
+    "position": 110,
+    "status": "published",
+    "data": {
+      "kind": "advice",
+      "icon": "wand",
+      "title": "AI for your marketing team",
+      "text": "Which tools are worth your time, how to direct them, and where a person should still have the last word.",
+      "includes": [
+        "A look at how you work now",
+        "Tools and prompts for your real tasks",
+        "A practice session with your team"
+      ],
+      "proof": [
+        "muzdan-films",
+        "planner"
       ]
     }
   }

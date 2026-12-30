@@ -1,19 +1,17 @@
+"use client";
 import Image from "next/image";
 import type { Clip, Shot } from "@/domain/media";
-import { isArabic } from "@/lib/text";
+import { useWords } from "@/i18n/context";
+import { langOf as lang } from "@/lib/text";
 import styles from "./Pieces.module.css";
 
-const lang = (s?: string) => (s && isArabic(s) ? "ar" : undefined);
-
-/** A picture with a name, a description or a link stands for a piece of work. */
-export const isPiece = (s: Shot) => !!(s.title || s.text || s.href);
-
 function Words({ of }: { of: { title?: string; text?: string; href?: string; label?: string } }) {
+  const t = useWords();
   return (
     <figcaption>
       {of.title && <h4 lang={lang(of.title)} dir="auto">{of.title}</h4>}
       {of.text && <p lang={lang(of.text)} dir="auto">{of.text}</p>}
-      {of.href && <a className="btn" href={of.href} lang={lang(of.label)}>{of.label || "See it live"}<span className="sr">{of.title ? `: ${of.title}` : ""}</span></a>}
+      {of.href && <a className="btn" href={of.href} lang={lang(of.label)}>{of.label || t.seeLive}<span className="sr">{of.title ? `: ${of.title}` : ""}</span></a>}
     </figcaption>
   );
 }

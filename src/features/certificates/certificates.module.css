@@ -9,7 +9,7 @@
 .game { margin: 4px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 28px; align-items: start; }
 
 /* The map: sage banks with a few tufts of grass, and one river that turns back at the end of each row. */
-.map { background: #b9c4a6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 48 48' shape-rendering='crispEdges'%3E%3Cpath fill='%2393a37b' d='M4 6h1v2h1v-1h1v2h-3zM30 3h1v2h1v-1h1v2h-3zM20 44h1v2h1v-1h1v2h-3zM43 25h1v2h1v-1h1v2h-3zM2 28h1v2h1v-1h1v2h-3z'/%3E%3C/svg%3E"); box-shadow: var(--frame); color: #101f31; }
+.map { direction: ltr; background: #b9c4a6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 48 48' shape-rendering='crispEdges'%3E%3Cpath fill='%2393a37b' d='M4 6h1v2h1v-1h1v2h-3zM30 3h1v2h1v-1h1v2h-3zM20 44h1v2h1v-1h1v2h-3zM43 25h1v2h1v-1h1v2h-3zM2 28h1v2h1v-1h1v2h-3z'/%3E%3C/svg%3E"); box-shadow: var(--frame); color: #101f31; }
 .river { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); padding: 26px 10px 10px; }
 .stop { position: relative; aspect-ratio: 1; display: grid; place-items: center; min-width: 0; }
 .river .stop { grid-area: var(--al); --turn: var(--tl); }
@@ -24,7 +24,7 @@
 .stop > b { position: absolute; z-index: 2; left: 50%; top: 0; translate: -50% -35%; padding: 1px 8px 4px; background: #fffdf8; font: 400 1.15rem/1.1 var(--ui); box-shadow: 0 0 0 3px #101f31; }
 .last button { background: #fffdf8; animation: blink 1.2s steps(2, jump-none) infinite alternate; } .last button[aria-checked="true"] { animation: none; }
 .boat { position: absolute; z-index: 3; left: 50%; bottom: 74%; width: 46px; translate: -50% 0; pointer-events: none; animation: float 1.4s steps(3) infinite alternate; }
-.side { margin: 14px 10px 0; padding: 18px 6px 16px; border-top: 4px dashed #101f31; } .side p { margin-left: 8px; font-size: 0.9375rem; font-weight: 600; }
+.side { margin: 14px 10px 0; padding: 18px 6px 16px; border-top: 4px dashed #101f31; } .side p { direction: inherit; margin-inline-start: 8px; font-size: 0.9375rem; font-weight: 600; }
 .side > div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); padding-top: 14px; }
 
 /* The card: what this level was about. */
@@ -51,3 +51,4 @@
 @keyframes blink { to { background: #ffc94d; } }
 @keyframes float { to { translate: -50% -6px; } }
 @keyframes on { from { clip-path: inset(48% 0); } }
+.side p:lang(ar) { direction: rtl; margin-inline: 8px; }

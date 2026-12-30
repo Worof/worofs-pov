@@ -2,11 +2,13 @@ import type { Certificate } from "@/domain/profile";
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
-/** "December 2026" becomes a number that sorts. No year means no place on the route. */
+const ARABIC = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+/** "December 2026", or "ديسمبر 2026", becomes a number that sorts. No year means no place on the route. */
 export function earnedAt(when: string): number | null {
   const year = /\b(?:19|20)\d{2}\b/.exec(when);
   if (!year) return null;
-  return Number(year[0]) * 12 + Math.max(0, MONTHS.findIndex((m) => when.toLowerCase().includes(m)));
+  return Number(year[0]) * 12 + Math.max(0, MONTHS.findIndex((m, i) => when.toLowerCase().includes(m) || when.includes(ARABIC[i]!)));
 }
 
 export interface Level { certificate: Certificate; /** Set on the first level of each year. */ year?: number }

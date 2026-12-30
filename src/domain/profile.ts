@@ -53,6 +53,8 @@ export interface Settings {
   name: string;
   jobTitle: string;
   email: string;
+  /** Where people pick a time for a call. */
+  booking: string;
   location: string;
   /** What she is doing at the moment, in one sentence. */
   now: string;
@@ -66,6 +68,8 @@ export interface Settings {
   storyTitle: string;
   story: string;
   footerLine: string;
+  /** How a job goes, from the first message to the end. */
+  steps: readonly { title: string; text: string }[];
   newsletterTitle: string;
   newsletterText: string;
   /** The sign-up form at Brevo. */

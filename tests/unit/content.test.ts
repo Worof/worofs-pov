@@ -8,7 +8,9 @@ import entries from "@/content/entries.json";
 import { BUILT_IN } from "@/domain/page";
 import { categoryHref, parseFilter } from "@/features/projects/filter";
 import { AREAS } from "@/features/scene/hotspots";
-import { issueRepository, pageRepository, profileRepository, projectRepository, sceneRepository } from "@/repositories";
+import { content } from "@/repositories";
+
+const { projects: projectRepository, issues: issueRepository, pages: pageRepository, profile: profileRepository, scene: sceneRepository, services } = content("en");
 
 const all = entries as Entry[];
 const [projects, categories, issues, hotspots, menu] = await Promise.all([projectRepository.all(), projectRepository.categories(), issueRepository.all(), sceneRepository.hotspots(), pageRepository.menu()]);
@@ -17,7 +19,7 @@ describe("the content that ships with the site", () => {
   it("is complete by the studio's own rules", () => expect(all.flatMap((e) => problems(typeOf(e.type).fields, e.data).map((p) => `${e.type}/${e.slug}: ${p}`))).toEqual([]));
   it("has one address per entry", () => expect(new Set(all.map((e) => `${e.type}/${e.slug}`)).size).toBe(all.length));
   it("uses only fields the studio knows, so nothing is lost on the first save", () => {
-    const strange = all.flatMap((e) => Object.keys(e.data as object).filter((k) => !typeOf(e.type).fields.some((f) => f.name === k)).map((k) => `${e.type}/${e.slug}.${k}`));
+    const strange = all.flatMap((e) => Object.keys(e.data as object).filter((k) => k !== "ar" && !typeOf(e.type).fields.some((f) => f.name === k)).map((k) => `${e.type}/${e.slug}.${k}`));
     expect(strange).toEqual([]);
   });
   it("points only at images that exist", () => {
@@ -70,4 +72,15 @@ describe("projects", () => {
     expect(await projectRepository.neighbours("missing")).toBeNull();
   });
   it("resolves brands to their logos", () => expect(projects.find((p) => p.slug === "kwefi")!.brands[0]!.logo?.src).toBe("/logos/kwefi.webp"));
+});
+
+describe("services", () => {
+  it("each say what people get, and point only at published work", async () => {
+    const all = await services.all();
+    expect(all.length).toBeGreaterThan(5);
+    for (const s of all) {
+      expect(s.includes.length, s.slug).toBeGreaterThan(0);
+      for (const p of s.proof) expect(await projectRepository.bySlug(p.slug), `${s.slug} → ${p.slug}`).not.toBeNull();
+    }
+  });
 });

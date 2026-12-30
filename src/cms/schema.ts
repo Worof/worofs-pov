@@ -33,7 +33,7 @@ export const TYPES: readonly EntryType[] = [
     ],
   },
   {
-    id: "post", name: "Blog posts", one: "post", about: "Everything on the Blog page: newsletter issues, articles and research, in Arabic or English.", addressed: "/pov/", addTo: "start",
+    id: "post", name: "Blog posts", one: "post", oneLanguage: true, about: "Everything on the Blog page: newsletter issues, articles and research, in Arabic or English.", addressed: "/pov/", addTo: "start",
     fields: [
       title,
       { name: "titleEn", label: "Title in English", kind: "text", help: "Shown under Arabic posts in the list." },
@@ -58,6 +58,17 @@ export const TYPES: readonly EntryType[] = [
       { name: "text", label: "What it’s about", kind: "long", help: "One or two lines under the title." },
       { name: "icon", label: "Icon", kind: "select", options: [["book", "Book"], ["letter", "Letter"], ["coffee", "Coffee"], ["heart", "Heart"], ["camera", "Camera"], ["bolt", "Lightning"], ["chip", "Chip"], ["laptop", "Laptop"], ["robots", "Robots"], ["brain", "Brain"], ["megaphone", "Megaphone"], ["target", "Target"], ["storyboard", "Storyboard"], ["search", "Magnifier"], ["graph", "Graph"], ["page", "Page"], ["star", "Star"], ["gem", "Gem"], ["boat", "Boat"], ["pencil", "Pencil"]].map(([value, label]) => ({ value: value!, label: label! })) },
       { name: "newsletter", label: "Collect the newsletter issues here", kind: "toggle", help: "Posts with an issue number." },
+    ],
+  },
+  {
+    id: "service", name: "Services", one: "service", about: "What people can hire you for, on the Work with me page.", addTo: "end",
+    fields: [
+      title,
+      { name: "kind", label: "What it is", kind: "select", options: [{ value: "service", label: "Service: you do the work" }, { value: "advice", label: "Consultation: you help them do it" }] },
+      { name: "icon", label: "Icon", kind: "select", options: [["target", "Target"], ["pencil", "Pencil"], ["tag", "Price tag"], ["search", "Magnifier"], ["clapper", "Clapperboard"], ["robots", "Robots"], ["laptop", "Laptop"], ["bars", "Chart"], ["megaphone", "Megaphone"], ["wand", "Wand"], ["eye", "Eye"], ["chat", "Conversation"], ["camera", "Camera"], ["palette", "Palette"], ["dallah", "Coffee pot"], ["star", "Star"]].map(([value, label]) => ({ value: value!, label: label! })) },
+      { name: "text", label: "In one or two sentences", kind: "long", required: true },
+      { name: "includes", label: "What they get", kind: "lines", help: "One point per line." },
+      { name: "proof", label: "Projects that show it", kind: "refs", to: "project", help: "Shown as links. Drafts stay hidden." },
     ],
   },
   {
@@ -121,7 +132,8 @@ export const TYPES: readonly EntryType[] = [
     fields: [
       { name: "name", label: "Name", kind: "text", required: true },
       { name: "jobTitle", label: "Job title", kind: "text", help: "Read by search engines." },
-      { name: "email", label: "Email", kind: "text", required: true },
+      { name: "email", label: "Email", kind: "text", required: true, asIs: true },
+      { name: "booking", label: "Booking link", kind: "url", help: "Your Calendly page. Empty hides the Book a call buttons." },
       { name: "location", label: "Location", kind: "text" },
       { name: "now", label: "What you’re doing now", kind: "long" },
       { name: "languages", label: "Languages", kind: "long" },
@@ -130,6 +142,7 @@ export const TYPES: readonly EntryType[] = [
       { name: "storyTitle", label: "Home story title", kind: "text" },
       { name: "story", label: "Home story", kind: "markdown" },
       { name: "footerLine", label: "Footer headline", kind: "text" },
+      { name: "steps", label: "How working with you goes", kind: "items", itemName: "step", help: "The numbered steps on the Work with me page.", fields: [title, { name: "text", label: "Text", kind: "long", required: true }] },
       { name: "newsletterTitle", label: "Newsletter sign-up title", kind: "text" },
       { name: "newsletterText", label: "Newsletter sign-up text", kind: "long" },
       { name: "newsletterLink", label: "Newsletter sign-up link", kind: "url", help: "Your Brevo form. Empty hides the newsletter box and the menu link." },

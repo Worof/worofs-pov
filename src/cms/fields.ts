@@ -4,6 +4,8 @@ interface Base {
   label: string;
   help?: string;
   required?: boolean;
+  /** Names, dates and the like: the same in both languages. */
+  asIs?: boolean;
 }
 
 export type Field =
@@ -32,6 +34,8 @@ export interface EntryType {
   single?: boolean;
   /** Entries are fixed by the design: their words change, but none are added or removed. */
   fixed?: boolean;
+  /** Each entry is written in one language of its own, so there is nothing to translate. */
+  oneLanguage?: boolean;
   /** Where a new entry goes in the order. */
   addTo?: "start" | "end";
 }

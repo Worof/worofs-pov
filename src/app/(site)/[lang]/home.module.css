@@ -1,0 +1,37 @@
+.story { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 6vw, 100px); padding-block: clamp(80px, 12vw, 170px); align-items: end; }
+.story h2 { font-size: clamp(2.8rem, 6.4vw, 5.8rem); }
+.story div { display: grid; gap: 18px; justify-items: start; font-size: 1.125rem; max-width: 34em; }
+.story :global(.btn) { margin-top: 10px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 32px; }
+.head h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+.all { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.picked { display: grid; grid-template-columns: repeat(6, 1fr); gap: 56px 34px; }
+.picked > * { grid-column: span 2; }
+.picked > :nth-child(1) { grid-column: span 4; }
+.picked > :nth-child(1) > div:first-child > div { aspect-ratio: auto; height: clamp(260px, 31vw, 440px); }
+.picked > :nth-child(2) { align-self: end; }
+.film { margin-block: clamp(80px, 11vw, 150px); }
+.issue { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 6vw, 90px); align-items: center; }
+.issue h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+.issue div p { margin: 14px 0 26px; max-width: 30em; }
+.paper { display: block; background: #fffdf8; color: #101f31; box-shadow: var(--frame-ink), 12px 12px 0 #ff765e; padding: clamp(26px, 4vw, 56px); text-decoration: none; transition: translate 0.15s steps(3); }
+.paper:hover { translate: -4px -4px; }
+.paper small { font-size: 0.9375rem; color: #b63a24; font-weight: 600; }
+.paper h3 { font-size: clamp(2rem, 4vw, 3.4rem); margin: 8px 0 14px; }
+@media (max-width: 860px) { .story, .issue { grid-template-columns: 1fr; } .picked { grid-template-columns: 1fr 1fr; } .picked > * { grid-column: span 1; } .picked > :nth-child(1) { grid-column: span 2; } }
+@media (max-width: 560px) { .picked > :nth-child(1) > div:first-child > div { height: auto; aspect-ratio: 7 / 5; } .picked { grid-template-columns: 1fr; gap: 40px; } .picked > * , .picked > :nth-child(1) { grid-column: 1; } }
+.brands { margin-top: clamp(80px, 11vw, 150px); } .brands h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); margin-bottom: 30px; }
+.join { margin-top: clamp(72px, 9vw, 130px); }
+/* From a chip to a heart: the story of this section in five sprites. */
+.plot { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; color: var(--text); } .story .plot { display: flex; gap: 14px; max-width: none; }
+.plot svg { width: clamp(56px, 7vw, 88px); } .plot svg:first-child { animation: hum 1s steps(2) infinite; } .plot svg:last-child { animation: beat 1s steps(1) infinite; }
+.plot i { width: 12px; height: 12px; background: var(--coral); animation: pulse 1.5s steps(1) infinite; } .plot i:nth-of-type(2) { animation-delay: 0.3s; } .plot i:nth-of-type(3) { animation-delay: 0.6s; }
+@keyframes hum { 50% { translate: 0 3px; } } @keyframes beat { 60% { scale: 1.16; } 75% { scale: 1; } } @keyframes pulse { 0% { opacity: 1; } 40% { opacity: 0.2; } }
+@media (max-width: 860px) { .story, .issue { grid-template-columns: minmax(0, 1fr); } }
+/* What people can hire her for, in one glance. */
+.go { display: flex; flex-wrap: wrap; gap: 12px; } .story .go { display: flex; gap: 12px; }
+.hire { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 34px clamp(32px, 6vw, 100px); margin-top: clamp(80px, 11vw, 150px); align-items: start; }
+.hire h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); } .hire p { margin: 14px 0 22px; font-size: 1.1875rem; max-width: 26em; }
+.hire ul { list-style: none; columns: 2; column-gap: clamp(24px, 3vw, 48px); } .hire li { break-inside: avoid; border-top: 2px solid var(--line); }
+.hire li a { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 0; text-decoration: none; font: 400 1.5rem/1.15 var(--ui); } .hire li svg { width: 34px; flex: none; } .hire li a:hover { color: var(--accent-text); } .hire li a:hover svg { animation: beat 0.6s steps(2) infinite; }
+@media (max-width: 860px) { .hire { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 560px) { .hire ul { columns: 1; } }

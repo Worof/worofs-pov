@@ -7,3 +7,4 @@
 .words { display: grid; gap: 18px; justify-items: start; align-content: start; } .words p { font-size: 1.0625rem; max-width: 44rem; white-space: pre-line; }
 @media (max-width: 820px) { .dossier header { grid-template-columns: minmax(0, 1fr); } }
 .links { display: flex; flex-wrap: wrap; gap: 10px; }
+.more { margin-block: -8px 8px; }

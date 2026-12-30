@@ -6,9 +6,10 @@ import { site } from "@/content/site";
 import { play, setSound } from "@/features/sound/sound";
 import { useShutter } from "@/features/transition/shutter";
 import { ShutterLink } from "@/features/transition/ShutterLink";
+import { useLang, useWords } from "@/i18n/context";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { Hotspot, HotspotId } from "@/domain/hotspot";
-import { isArabic } from "@/lib/text";
+import { langOf } from "@/lib/text";
 import { AREAS, TOUR } from "./hotspots";
 import { Painting } from "./Painting";
 import { placeOn } from "./painting";
@@ -27,6 +28,8 @@ export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline
   const [frame, setFrame] = useState<Box | null>(null);
   const [place, setPlace] = useState<{ left: number; top: number } | null>(null);
   const reduced = useReducedMotion();
+  const t = useWords();
+  const lang = useLang();
   const go = useShutter();
   const leave = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -108,14 +111,14 @@ export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline
     <section
       ref={stage}
       className={styles.stage}
-      aria-label="Worof by the Nile, with her things around her"
+      aria-label={t.scene}
       onKeyDown={(e) => e.key === "Escape" && setActive(null)}
       onPointerDown={(e) => {
         if (e.pointerType === "touch" && !(e.target as Element).closest("a, i, [role=button]")) { setTouring(false); setActive(null); }
       }}
     >
       <div className={styles.world}>
-        <Painting alt="Worof in a sage hijab and black coat, sitting by the Nile with a coffee, her laptop, camera and sketchbook beside her" />
+        <Painting alt={t.painting} />
         {hotspots.filter((h) => AREAS[h.slug]).map(spot)}
       </div>
       <svg className={styles.birds} viewBox="0 0 160 60" aria-hidden="true">
@@ -123,16 +126,16 @@ export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline
       </svg>
 
       <div className={styles.title}>
-        <h1>{site.name}</h1>
+        <h1 lang="en" dir="ltr">{site.name}</h1>
         <p className={styles.tag}>{tagline}</p>
         {/* An inventory of what the visitor has looked at. The objects themselves are the links, so this stays silent. */}
         <div className={styles.bag} aria-hidden="true" data-full={found.length === hotspots.length || undefined}>
           {hotspots.filter((h) => AREAS[h.slug]).map((h) => <i key={h.slug} data-found={found.includes(h.slug) || undefined} data-active={(!touring && active === h.slug) || undefined} onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(h.slug)} onPointerLeave={(e) => e.pointerType === "mouse" && letGo()} onClick={() => focusOn(h.slug)}><PixelIcon name={h.slug} /></i>)}
-          <b>{found.length === hotspots.length ? "All found!" : `${found.length}/${hotspots.length}`}</b>
+          <b>{found.length === hotspots.length ? t.allFound : `${found.length}/${hotspots.length}`}</b>
         </div>
         <p className="sr">{intro}</p>
       </div>
-      <a className={styles.down} href="#more" data-sound="none" aria-label="Press start: turn the sound on and see the rest of the page" onClick={() => { setSound(true); play("start"); }}>Press start</a>
+      <a className={styles.down} href="#more" data-sound="none" aria-label={t.pressStartHint} onClick={() => { setSound(true); play("start"); }}>{t.pressStart}</a>
 
       <AnimatePresence>
         {frame && active && (
@@ -166,13 +169,13 @@ export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline
                 <ShutterLink href={item.href}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- 200px originals */}
                   {item.image && <img src={item.image.src} alt="" />}
-                  <b lang={isArabic(item.title) ? "ar" : undefined} dir={isArabic(item.title) ? "rtl" : undefined}>{item.title}</b>
+                  <b lang={langOf(item.title)} dir={lang === "en" && langOf(item.title) ? "rtl" : undefined}>{item.title}</b>
                   {item.note && <span>{item.note}</span>}
                 </ShutterLink>
               </li>
             ))}
           </ul>
-          <ShutterLink className={styles.all} href={open.href}>Open this page</ShutterLink>
+          <ShutterLink className={styles.all} href={open.href}>{t.openPage}</ShutterLink>
         </div>
       )}
     </section>

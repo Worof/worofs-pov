@@ -22,7 +22,8 @@ test("the light switch brings the sunset, and it stays that way", async ({ page,
 
 test("every link in the menu goes where it says", async ({ page, isMobile }) => {
   await page.goto("/");
-  for (const name of ["About", "Work", "Creative", "Life", "Tools", "Blog", "Home"]) {
+  // On a wide screen her name on the left is the way home, so the menu leaves it out.
+  for (const name of ["About", "Work with me", "Work", "Creative", "Life", "Tools", "Blog", ...(isMobile ? ["Home"] : [])]) {
     if (isMobile) await page.getByRole("button", { name: "Menu" }).tap();
     const link = page.getByRole("navigation", { name: "Main", includeHidden: true }).getByRole("link", { name, exact: true, includeHidden: true });
     const href = await link.getAttribute("href");
@@ -32,7 +33,7 @@ test("every link in the menu goes where it says", async ({ page, isMobile }) => 
   }
 });
 
-for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/pov/chatgpt-industry-researcher", "/pov/tiktok-ai-customer-journey", "/pov/spotify-saktak-khadra", "/work/kwefi", "/work/apexstallion", "/work/muzdan-films", "/work/youtube-audit", "/about"]) {
+for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/pov/chatgpt-industry-researcher", "/pov/tiktok-ai-customer-journey", "/pov/spotify-saktak-khadra", "/work/kwefi", "/work/apexstallion", "/work/muzdan-films", "/work/youtube-audit", "/about", "/services", "/ar", "/ar/about", "/ar/services", "/ar/work", "/ar/creative", "/ar/life", "/ar/tools", "/ar/pov", "/ar/work/muzdan-films", "/ar/work/hadota"]) {
   test(`${path} loads without errors or sideways scrolling`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -44,10 +45,10 @@ for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life"
   });
 }
 
-for (const path of ["/nowhere", "/work/nowhere", "/a/b/c"]) {
+for (const path of ["/nowhere", "/work/nowhere", "/a/b/c", "/ar/nowhere"]) {
   test(`${path} is missing, politely`, async ({ page }) => {
     expect((await page.goto(path))?.status()).toBe(404);
-    await expect(page.getByRole("heading", { name: "Out of frame" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: path.startsWith("/ar") ? "خارج الكادر" : "Out of frame" })).toBeVisible();
     await expect(page.locator("footer")).toHaveCount(1);
   });
 }
@@ -57,7 +58,7 @@ for (const [width, height] of [[320, 568], [375, 667], [844, 390], [820, 1180], 
   test(`nothing is cut off or overlapping at ${width} × ${height}`, async ({ browser, isMobile }) => {
     test.skip(isMobile, "sets its own sizes");
     const page = await (await browser.newContext({ viewport: { width, height }, hasTouch: width < 1000 })).newPage();
-    for (const path of ["/", "/about", "/work", "/work/gulf-arabic", "/creative", "/life", "/tools", "/pov", "/pov/ai-wont-fix-your-workflow", "/work/kwefi", "/work/apexstallion"]) {
+    for (const path of ["/", "/about", "/work", "/work/gulf-arabic", "/creative", "/life", "/tools", "/pov", "/pov/ai-wont-fix-your-workflow", "/work/kwefi", "/work/apexstallion", "/services", "/ar", "/ar/about", "/ar/services", "/ar/work", "/ar/creative", "/ar/tools", "/ar/work/muzdan-films"]) {
       await page.goto(path);
       const cut = await page.evaluate(() => {
         const wide = document.documentElement.clientWidth;
@@ -167,4 +168,23 @@ test("the home page counts what the Work and Creative pages really show", async 
   await expect(page.getByRole("button", { name: /^Everything/ })).toContainText(String(built));
   await page.goto("/creative");
   expect(await page.locator("article").count()).toBe(made);
+});
+
+test("the header turns the page into Arabic and back, without losing your place", async ({ page }) => {
+  await page.goto("/services?from=test");
+  await page.getByRole("link", { name: "عربي" }).click();
+  await expect(page).toHaveURL(/\/ar\/services\?from=test$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await page.locator("footer").getByRole("link", { name: "المشاريع" }).click();
+  await expect(page).toHaveURL(/\/ar\/work$/);
+  await page.getByRole("link", { name: "English", exact: true }).click();
+  await expect(page).toHaveURL(/:\d+\/work$/);
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+});
+
+test("the services page leads to a call and an email", async ({ page }) => {
+  await page.goto("/services");
+  await expect(page.getByRole("link", { name: /^Book a 30-minute call/ }).first()).toHaveAttribute("href", /^https:\/\/calendly\.com\//);
+  await expect(page.getByRole("link", { name: /^Ask about this/ }).first()).toHaveAttribute("href", /^mailto:.+subject=/);
 });

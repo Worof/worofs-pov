@@ -1,4 +1,4 @@
-.strip { overflow: clip; overflow-clip-margin: 4px; }
+.strip { direction: ltr; overflow: clip; overflow-clip-margin: 4px; }
 .track { display: flex; width: max-content; animation: run linear infinite; }
 .strip:hover .track, .strip:focus-within .track { animation-play-state: paused; }
 .set { display: flex; flex: none; align-items: center; }

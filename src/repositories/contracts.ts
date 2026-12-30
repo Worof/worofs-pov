@@ -4,6 +4,7 @@ import type { Issue, Shelf } from "@/domain/issue";
 import type { Brand } from "@/domain/media";
 import type { NavItem, Section, SitePage } from "@/domain/page";
 import type { Certificate, Education, Interest, Photo, Role, Settings, ToolNote } from "@/domain/profile";
+import type { Service } from "@/domain/service";
 import type { Category, Place, Project, ProjectGroup } from "@/domain/project";
 
 /** Where published entries come from: the database, the copy inside the site, or anything added later. */
@@ -47,6 +48,10 @@ export interface PageReader {
   custom(): Promise<readonly SitePage[]>;
   menu(): Promise<readonly NavItem[]>;
   sections(page: string): Promise<readonly Section[]>;
+}
+
+export interface ServiceReader {
+  all(): Promise<readonly Service[]>;
 }
 
 export interface SceneReader {

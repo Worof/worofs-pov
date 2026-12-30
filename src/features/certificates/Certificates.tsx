@@ -5,14 +5,12 @@ import { PixelIcon, type Sprite } from "@/components/ui/PixelIcon";
 import type { Certificate } from "@/domain/profile";
 import { play } from "@/features/sound/sound";
 import { isArabic } from "@/lib/text";
+import { useWords } from "@/i18n/context";
 import { bend, route } from "./route";
 import styles from "./certificates.module.css";
 
-const TOPICS: Record<Certificate["topic"], { label: string; icon: Sprite }> = {
-  ai: { label: "AI", icon: "brain" }, data: { label: "Data", icon: "graph" }, marketing: { label: "Marketing", icon: "megaphone" }, creative: { label: "Creative", icon: "palette" }, engineering: { label: "Engineering", icon: "chip" },
-};
+const ICONS: Record<Certificate["topic"], Sprite> = { ai: "brain", data: "graph", marketing: "megaphone", creative: "palette", engineering: "chip" };
 const STEP = 420;
-const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** Stops per row on phones, tablets and desktops. The style sheet picks one, so the map is right before any script runs. */
 const place = (i: number) => {
@@ -22,6 +20,7 @@ const place = (i: number) => {
 
 /** Certificates as the levels of a game: a boat goes down the Nile in the order they were earned, and the last stop is still being built. */
 export function Certificates({ all }: { all: readonly Certificate[] }) {
+  const t = useWords();
   const { levels, side } = route(all);
   const end = levels.length, stops = end + 1 + side.length;
   const [at, setAt] = useState(Math.max(0, end - 1));
@@ -53,9 +52,9 @@ export function Certificates({ all }: { all: readonly Certificate[] }) {
   }, [at]);
 
   if (!all.length) return null;
-  const topics = (Object.keys(TOPICS) as Certificate["topic"][]).filter((t) => all.some((c) => c.topic === t));
+  const topics = (Object.keys(ICONS) as Certificate["topic"][]).filter((x) => all.some((c) => c.topic === x));
   const now = at < end ? levels[at]!.certificate : at > end ? side[at - end - 1]! : null;
-  const label = now ? (at < end ? `Level ${at + 1} cleared` : "Side quest cleared") : `Level ${end + 1}, loading`;
+  const label = now ? (at < end ? t.cleared(at + 1) : t.sideCleared) : t.loading(end + 1);
 
   const go = (to: number, follow = false, focus = false) => {
     const next = (to + stops) % stops;
@@ -81,42 +80,42 @@ export function Certificates({ all }: { all: readonly Certificate[] }) {
   return (
     <section className={`wrap ${styles.box}`} id="certifications" aria-labelledby="certifications-title">
       <header>
-        <h2 id="certifications-title" data-fx="wipe">Certifications</h2>
-        <p>It has been a long way, and I am still trying. {count(end, "level", "levels")} so far{side.length > 0 && `, ${count(side.length, "side quest", "side quests")}`}, and one boat that hasn’t sunk yet.</p>
+        <h2 id="certifications-title" data-fx="wipe">{t.certifications}</h2>
+        <p>{t.certificatesText(end, side.length)}</p>
       </header>
       <div className={styles.tools}>
         {topics.length > 1 && (
-          <div className={styles.filters} role="group" aria-label="Light up certifications in">
-            {(["all", ...topics] as const).map((t) => <button key={t} type="button" data-topic={t} aria-pressed={topic === t} onClick={() => setTopic(t)}>{t === "all" ? "All" : TOPICS[t].label}</button>)}
+          <div className={styles.filters} role="group" aria-label={t.lightUp}>
+            {(["all", ...topics] as const).map((x) => <button key={x} type="button" data-topic={x} aria-pressed={topic === x} onClick={() => setTopic(x)}>{x === "all" ? t.all : t.topics[x]}</button>)}
           </div>
         )}
-        {end > 1 && <button type="button" className={`btn ${styles.sail}`} onClick={() => { if (sailing) return setSailing(false); setTopic("all"); moved.current = true; setAt(0); setSailing(true); }}>{sailing ? "Drop anchor" : "Sail the whole way"}</button>}
+        {end > 1 && <button type="button" className={`btn ${styles.sail}`} onClick={() => { if (sailing) return setSailing(false); setTopic("all"); moved.current = true; setAt(0); setSailing(true); }}>{sailing ? t.dropAnchor : t.sail}</button>}
       </div>
       <div className={styles.game}>
-        <div className={styles.map} role="radiogroup" aria-label="Certificates, from the first to the latest" ref={map} onKeyDown={keys}>
+        <div className={styles.map} role="radiogroup" aria-label={t.certificateMap} ref={map} onKeyDown={keys}>
           <div className={styles.river}>
             {levels.map(({ certificate: c, year }, i) => (
               <div key={c.slug} className={styles.stop} style={place(i)}>
                 {year && <b aria-hidden="true">{year}</b>}
-                {stop(i, named(c, `Level ${i + 1}`), String(i + 1), c)}
+                {stop(i, named(c, t.level(i + 1)), String(i + 1), c)}
                 {at === i && <PixelIcon name="boat" className={styles.boat} />}
               </div>
             ))}
             <div className={`${styles.stop} ${styles.last}`} style={place(end)}>
-              {stop(end, `Level ${end + 1}: still loading`, "?")}
+              {stop(end, t.stillLoading(end + 1), "?")}
               {at === end && <PixelIcon name="boat" className={styles.boat} />}
             </div>
           </div>
           {side.length > 0 && (
             <div className={styles.side}>
-              <p>Side quests: I lost the date and kept the skill.</p>
-              <div>{side.map((c, i) => <div key={c.slug} className={styles.stop}>{stop(end + 1 + i, named(c, "Side quest"), "!", c)}{at === end + 1 + i && <PixelIcon name="boat" className={styles.boat} />}</div>)}</div>
+              <p>{t.sideText}</p>
+              <div>{side.map((c, i) => <div key={c.slug} className={styles.stop}>{stop(end + 1 + i, named(c, t.sideQuest), "!", c)}{at === end + 1 + i && <PixelIcon name="boat" className={styles.boat} />}</div>)}</div>
             </div>
           )}
         </div>
         <div className={styles.card} data-topic={now?.topic}>
           <div className={styles.screen} key={at}>
-            {now?.image ? <Image src={now.image.src} alt={now.image.alt} width={now.image.width} height={now.image.height} sizes="(max-width: 900px) 110px, 400px" /> : <PixelIcon name={now ? TOPICS[now.topic].icon : "next"} />}
+            {now?.image ? <Image src={now.image.src} alt={now.image.alt} width={now.image.width} height={now.image.height} sizes="(max-width: 900px) 110px, 400px" /> : <PixelIcon name={now ? ICONS[now.topic] : "next"} />}
           </div>
           <div className={styles.words}>
             <p className={styles.level}>{label}</p>
@@ -125,17 +124,17 @@ export function Certificates({ all }: { all: readonly Certificate[] }) {
                 <h3 lang={isArabic(now.title) ? "ar" : undefined}>{now.title}</h3>
                 <p className={styles.from}>{[now.issuer, now.when].filter(Boolean).join(", ")}</p>
                 {now.line && <p className={styles.line}>{now.line}</p>}
-                {(now.href || now.image) && <p className={styles.proof}>{now.href && <a href={now.href} target="_blank" rel="noreferrer" aria-label={`Verify: ${now.title}`}>Verify it</a>}{now.image && <a href={now.image.src} target="_blank" rel="noreferrer" aria-label={`See the certificate: ${now.title}`}>See it full size</a>}</p>}
+                {(now.href || now.image) && <p className={styles.proof}>{now.href && <a href={now.href} target="_blank" rel="noreferrer" aria-label={t.verifyNamed(now.title)}>{t.verify}</a>}{now.image && <a href={now.image.src} target="_blank" rel="noreferrer" aria-label={t.certificateNamed(now.title)}>{t.fullSize}</a>}</p>}
               </>
             ) : (
               <>
-                <h3>Still trying</h3>
-                <p className={styles.line} aria-live="polite">{again ? "Good. Same here." : "This level isn’t finished yet. Neither am I. Continue?"}</p>
-                {!again && <p className={styles.proof}><button type="button" data-sound="none" onClick={() => { setAgain(true); play("win"); }}>Yes</button><button type="button" disabled>No (never worked)</button></p>}
+                <h3>{t.stillTrying}</h3>
+                <p className={styles.line} aria-live="polite">{again ? t.again : t.unfinished}</p>
+                {!again && <p className={styles.proof}><button type="button" data-sound="none" onClick={() => { setAgain(true); play("win"); }}>{t.yes}</button><button type="button" disabled>{t.no}</button></p>}
               </>
             )}
           </div>
-          <div className={styles.steps}><button type="button" onClick={() => go(at - 1, true)}>Back</button><button type="button" onClick={() => go(at + 1, true)}>Next</button></div>
+          <div className={styles.steps}><button type="button" onClick={() => go(at - 1, true)}>{t.back}</button><button type="button" onClick={() => go(at + 1, true)}>{t.next}</button></div>
         </div>
       </div>
     </section>

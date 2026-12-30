@@ -1,4 +1,9 @@
+"use client";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { ShutterLink } from "@/features/transition/ShutterLink";
+import { useWords } from "@/i18n/context";
 
-export const OutOfFrame = () => <PageTitle title="Out of frame" role="lost"><p>There’s nothing at this address. The river is this way.</p><p><ShutterLink className="btn" href="/">Back to the Nile</ShutterLink></p></PageTitle>;
+export function OutOfFrame() {
+  const t = useWords();
+  return <PageTitle title={t.lostTitle} role="lost"><p>{t.lostText}</p><p><ShutterLink className="btn" href="/">{t.lostGo}</ShutterLink></p></PageTitle>;
+}

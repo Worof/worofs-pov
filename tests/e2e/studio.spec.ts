@@ -42,11 +42,16 @@ test("a new project goes from draft to live to gone, without touching code", asy
 
   // Unsaved work survives a reload.
   await page.reload();
-  await expect(page.getByLabel("Title")).toHaveValue("Test River");
+  await expect(page.getByLabel("Title").first()).toHaveValue("Test River");
+
+  // The same project, in Arabic.
+  await page.locator("summary", { hasText: "In Arabic" }).click();
+  const titleInArabic = page.locator('details input[lang="ar"]').first();
+  await titleInArabic.fill("نهر التجربة");
 
   await page.getByRole("button", { name: "Save draft" }).click();
   await expect(page.getByText("Draft saved. Only you can see it.")).toBeVisible();
-  expect(await (await page.request.get("/work/test-river")).text()).toContain("Out of frame");
+  expect((await page.request.get("/work/test-river")).status()).toBe(404);
 
   await page.getByRole("button", { name: "Preview" }).click();
   await expect(page.getByRole("heading", { name: "Test River", level: 1 })).toBeVisible();
@@ -54,6 +59,8 @@ test("a new project goes from draft to live to gone, without touching code", asy
 
   await publish(page);
   const visitor = await page.context().browser()!.newPage();
+  await visitor.goto("/ar/work/test-river");
+  await expect(visitor.getByRole("heading", { name: "نهر التجربة", level: 1 })).toBeVisible();
   await visitor.goto("/work");
   await visitor.getByRole("link", { name: /Test River/ }).click();
   await expect(visitor.getByRole("heading", { name: "Test River", level: 1 })).toBeVisible();
@@ -62,7 +69,7 @@ test("a new project goes from draft to live to gone, without touching code", asy
   await page.getByRole("button", { name: "Delete", exact: true }).click();
   await page.getByRole("button", { name: "Delete project" }).click();
   await expect(page.getByText("Test River is deleted.")).toBeVisible();
-  expect(await (await page.request.get("/work/test-river")).text()).toContain("Out of frame");
+  expect((await page.request.get("/work/test-river")).status()).toBe(404);
 });
 
 test("a page, its section, an Arabic post and a logo all reach the site", async ({ page, isMobile }) => {
