@@ -195,6 +195,17 @@ export const TYPES: readonly EntryType[] = [
       { name: "noBoat", label: "Hide the boat and the fish", kind: "toggle" },
     ],
   },
+  {
+    id: "assistant", name: "Assistant", one: "assistant", about: "The chat in the corner of every page. It already knows everything you publish here, so it only needs a name and a few words.", single: true, design: true,
+    fields: [
+      { name: "name", label: "Its name", kind: "text", required: true },
+      { name: "button", label: "Words on the button", kind: "text", required: true },
+      { name: "greeting", label: "What it says first", kind: "long", required: true },
+      { name: "questions", label: "Ready-made questions", kind: "lines", help: "One per line. Three or four are enough." },
+      { name: "notes", label: "Extra facts it may tell people", kind: "lines", asIs: true, help: "One per line, for what the site doesn’t say: whether you’re open to a full-time job, remote work or relocating. Without a fact, it says it doesn’t know. Visitors can read these, so keep private things out." },
+      { name: "hidden", label: "Hide the assistant", kind: "toggle" },
+    ],
+  },
   { id: "words", name: "Words", one: "words", about: "Every button, label and small title on the site, in both languages.", single: true, design: true, oneLanguage: true, fields: [{ name: "texts", label: "Texts", kind: "words" }] },
   {
     id: "look", name: "Colours and letters", one: "look", about: "An empty colour keeps the original.", single: true, design: true, oneLanguage: true,
@@ -230,7 +241,7 @@ export const TYPES: readonly EntryType[] = [
 ];
 
 /** The design screens follow a page from top to bottom. */
-const DESIGN = ["header", "hero", "hotspot", "page", "section", "footer", "words", "look"];
+const DESIGN = ["header", "hero", "hotspot", "page", "section", "footer", "assistant", "words", "look"];
 export const DESIGN_TYPES = DESIGN.map((id) => TYPES.find((t) => t.id === id)!);
 
 export function typeOf(id: string): EntryType {

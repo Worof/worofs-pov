@@ -5,6 +5,7 @@ import type { Entry } from "@/cms/fields";
 import bundle from "@/content/entries.json";
 import { site } from "@/content/site";
 import type { FooterBar, HeaderBar, Hero, Look } from "@/domain/frame";
+import type { AssistantSettings } from "@/domain/assistant";
 import { BUILT_IN, type NavItem, type Section, type SitePage } from "@/domain/page";
 import type { Hotspot } from "@/domain/hotspot";
 import type { Issue, Shelf } from "@/domain/issue";
@@ -100,6 +101,7 @@ function open(lang: Lang): Content {
       },
       hero: () => only<Hero>("hero"),
       look: () => only<Look>("look"),
+      assistant: () => only<AssistantSettings>("assistant"),
       rewrites,
       words: async () => words(lang, await rewrites()),
     },

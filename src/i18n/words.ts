@@ -4,7 +4,7 @@ import { TEXT, type PlainKey, type PluralBase, type Rewrites, type TextKey } fro
 type Topic = "ai" | "data" | "marketing" | "creative" | "engineering";
 type Counted = Exclude<PluralBase, "levels" | "sides">;
 type Numbered = "issue" | "level" | "cleared" | "loading" | "stillLoading";
-type Titled = "verifyNamed" | "certificateNamed" | "subject";
+type Titled = "verifyNamed" | "certificateNamed" | "subject" | "plainIdea";
 type Made = Numbered | Titled | "on" | "postPart" | "certificatesText";
 
 export type Words = Readonly<Record<Exclude<PlainKey, Made | `${string}.${string}`>, string>> &
@@ -25,7 +25,7 @@ function build(lang: Lang, rewrites: Rewrites): Words {
     ...plain,
     ...Object.fromEntries((["allCoding", "allCreative", "shown", "seePieces"] satisfies Counted[]).map((k) => [k, count(k)])),
     ...Object.fromEntries((["issue", "level", "cleared", "loading", "stillLoading"] satisfies Numbered[]).map((k) => [k, slot(k, "n")])),
-    ...Object.fromEntries((["verifyNamed", "certificateNamed", "subject"] satisfies Titled[]).map((k) => [k, slot(k, "t")])),
+    ...Object.fromEntries((["verifyNamed", "certificateNamed", "subject", "plainIdea"] satisfies Titled[]).map((k) => [k, slot(k, "t")])),
     on: slot("on", "host"),
     postPart: slot("postPart", "host"),
     topics: Object.fromEntries((["ai", "data", "marketing", "creative", "engineering"] satisfies Topic[]).map((k) => [k, say(`topics.${k}`)])),

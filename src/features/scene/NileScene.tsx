@@ -159,7 +159,7 @@ export function NileScene({ hero, hotspots }: { hero: Hero; hotspots: readonly H
         <div
           ref={panel}
           key={open.slug}
-          className={styles.peek}
+          className={styles.peek} data-peek
           style={place ? { "--x": `${place.left}px`, "--y": `${place.top}px` } as React.CSSProperties : { visibility: "hidden" }}
           onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(open.slug)}
           onPointerLeave={(e) => e.pointerType === "mouse" && letGo()}

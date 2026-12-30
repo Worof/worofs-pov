@@ -21,6 +21,14 @@ Projects, blog posts, blog sections, pages, sections on any page, photos, videos
 - **Unsaved work** stays in the browser if the tab closes.
 - **Download a copy** saves everything as `entries.json`. Replace `src/content/entries.json` with it now and then, so the copy inside the site stays recent. Uploaded images stay in Supabase Storage.
 
+## The assistant
+
+The robot in the corner of every page answers visitors, writes an email to you with them, and offers a call. Its name, first words, ready-made questions and an off switch are in **Studio → The design → Assistant**. It knows everything that is published, so there is nothing to teach it. For what the site doesn’t say (full-time work, remote, relocating), add a line under **Extra facts**; otherwise it says it doesn’t know.
+
+- **Without `GEMINI_API_KEY`** it answers from fixed rules: it finds the closest work and services and shows them.
+- **With it** (Vercel → Settings → Environment Variables, then redeploy) Google’s Gemini writes the answers, from the site’s content only. If Google is busy or the free limit is used up, the fixed rules answer instead.
+- An email is sent only when the visitor presses Send. It arrives like any other message. Conversations are not kept by the site.
+
 ## The newsletter
 
 It lives in Brevo: contacts, writing, sending and results. The site only links to the sign-up form. The link is in **Studio → Site details → Newsletter sign-up link**; empty it to hide the box and the menu link. `/newsletter` leads to the same form.

@@ -1,0 +1,44 @@
+/* A robot in the corner. It opens into the same paper window as the rest of the site. */
+.corner { position: fixed; z-index: 44; inset-block-end: max(20px, env(safe-area-inset-bottom)); inset-inline-end: 24px; }
+.launcher { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 18px 8px 12px; border: 0; background: #fffdf8; color: #101f31; box-shadow: var(--frame-ink), inset 0 -5px 0 #0002; font: 400 1.5rem/1.1 var(--ui); letter-spacing: 0.02em; }
+.launcher svg { width: 36px; flex: none; } .launcher:hover { translate: 0 -2px; background: var(--coral); } .launcher:hover svg { animation: nod 0.6s steps(2) infinite; } .launcher:active { translate: 0 3px; }
+@keyframes nod { 50% { translate: 0 -3px; } }
+.launcher:lang(ar) { font-size: 1.35rem; padding-inline: 12px 18px; }
+.corner[data-open] .launcher { visibility: hidden; }
+
+.chat { position: fixed; inset: auto; inset-block-end: 24px; inset-inline-end: 24px; margin: 0; padding: 0; border: 0; width: min(430px, 100vw - 48px); height: min(680px, 100dvh - 110px); max-width: none; max-height: none; display: flex; flex-direction: column; background: var(--page); color: var(--text); box-shadow: var(--frame), 12px 12px 0 var(--coral); animation: open 0.22s steps(5); outline: 0; }
+.chat::backdrop { background: var(--page); }
+@keyframes open { from { clip-path: inset(48% -20px -20px -20px); } to { clip-path: inset(-20px); } }
+.chat > header { display: flex; align-items: center; gap: 12px; padding: 10px 8px 10px 14px; border-block-end: 4px solid var(--line); background: var(--raise); }
+.chat > header:dir(rtl) { padding: 10px 14px 10px 8px; }
+.chat > header > svg { width: 36px; flex: none; color: #101f31; } .chat h2 { flex: 1; min-width: 0; font-size: 1.75rem; }
+.close { width: 44px; height: 44px; flex: none; display: grid; place-items: center; background: none; border: 0; } .close svg { width: 18px; fill: currentColor; } .close:hover { color: var(--accent-text); }
+.again { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--soft); font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.2em; } .again:hover { color: var(--text); }
+
+.log { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px 18px; display: flex; flex-direction: column; gap: 18px; font-size: 1rem; line-height: 1.6; } .log:focus-visible { outline-offset: -4px; }
+.said { display: grid; gap: 10px; overflow-wrap: anywhere; } .said :is(ul, ol) { padding-inline-start: 1.2em; display: grid; gap: 8px; } .said li::marker { color: var(--accent-text); } .said :is(h2, h3) { font: 600 1rem/1.5 var(--body); } .said a { font-weight: 600; } .said [class*="quote"] { margin: 0; padding: 0 0 0 14px; background: none; box-shadow: none; border: 0; border-inline-start: 4px solid var(--coral); font: inherit; color: inherit; } .said [class*="quote"]:dir(rtl) { padding: 0 14px 0 0; }
+.asked { align-self: flex-end; max-width: 86%; padding: 8px 14px 10px; background: var(--blush); color: #101f31; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer { display: grid; gap: 16px; justify-items: start; } .answer > * { max-width: 100%; }
+.questions { list-style: none; display: grid; gap: 14px; justify-items: start; padding: 4px; } .questions button { min-height: 44px; padding: 8px 14px; border: 0; background: var(--raise); box-shadow: var(--frame); --px: 2px; text-align: start; line-height: 1.4; } .questions button:hover { background: var(--coral); color: #101f31; }
+.thinking { color: var(--soft); } .thinking::after { content: ""; display: inline-block; width: 0.55em; height: 1em; margin-inline-start: 6px; vertical-align: -0.15em; background: var(--coral); animation: blink 0.9s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
+.room { flex: none; height: 8px; }
+
+.card { width: 100%; padding: 16px; margin: 4px; max-width: calc(100% - 8px) !important; display: grid; gap: 12px; justify-items: start; background: var(--raise); box-shadow: var(--frame); } .card h3 { font-size: 1.6rem; } .card > p { color: var(--soft); font-size: 0.9375rem; }
+.card label { display: grid; gap: 4px; width: 100%; font-weight: 600; font-size: 0.9375rem; }
+.card :is(input, textarea), .ask textarea { width: 100%; min-height: 46px; padding: 9px 12px; font: 400 1rem/1.5 var(--body); color: var(--text); background: var(--page); border: 2px solid var(--line); border-radius: 0; } .card textarea { resize: vertical; }
+.card > .failed, .failed { width: 100%; padding: 8px 12px; background: var(--blush); color: #101f31; font-size: 0.9375rem; } .failed a { color: inherit; font-weight: 600; }
+
+.ask { padding: 12px 14px 10px; border-block-start: 4px solid var(--line); display: grid; gap: 8px; } .ask > div { display: flex; align-items: flex-end; gap: 8px; }
+.ask textarea { flex: 1; min-width: 0; min-height: 48px; max-height: 140px; resize: none; field-sizing: content; } .ask textarea::placeholder { color: var(--soft); opacity: 1; }
+.ask button { padding-inline: 16px; } .ask button:disabled { opacity: 0.6; }
+.small { font-size: 0.8125rem; line-height: 1.45; color: var(--soft); }
+
+@media (max-width: 640px), (max-height: 520px) {
+  .corner { inset-inline-end: 16px; inset-block-end: max(16px, env(safe-area-inset-bottom)); }
+  .launcher, .launcher:lang(ar) { padding: 8px; } .launcher span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .chat { inset: 0; top: var(--from, 0); width: 100%; height: var(--seen, 100dvh); box-shadow: none; }
+  .chat > header { padding-top: max(10px, env(safe-area-inset-top)); } .ask { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+}
+/* The note of an object by the Nile opens where the robot stands. */
+@media (max-width: 860px) { body:has([data-peek]) .corner:not([data-open]) { visibility: hidden; } }
+@media print { .corner { display: none; } }

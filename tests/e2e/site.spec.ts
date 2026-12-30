@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("the laptop shows projects, then opens them", async ({ page, isMobile }) => {
   await page.goto("/");
@@ -231,4 +231,53 @@ test("the painting moves on the home page, can be stopped, and leads to the film
   await expect(clip.getByRole("button", { name: "Play" })).toBeVisible();
   await clip.getByRole("link", { name: "Watch it with sound" }).click();
   await expect(page.locator("video[controls]")).toBeVisible();
+});
+
+const talk = async (page: Page, name: string | RegExp) => { await page.getByRole("button", { name }).click(); return page.getByRole("dialog"); };
+
+test("the assistant answers, keeps the conversation between pages, and closes", async ({ page, isMobile }) => {
+  await page.goto("/");
+  let chat = await talk(page, "Ask my assistant");
+  await chat.getByRole("button", { name: "What can Worof do for me?" }).click();
+  await expect(chat.getByRole("link", { name: "Copywriter" })).toBeVisible();
+  expect(await chat.evaluate((d) => { const r = d.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight + 1 && d.scrollWidth <= d.clientWidth; })).toBe(true);
+  await chat.getByRole("link", { name: "Copywriter" }).click();
+  await expect(page).toHaveURL(/\/services#copywriter$/);
+  if (isMobile) { await expect(page.getByRole("dialog")).toHaveCount(0); chat = await talk(page, "Ask my assistant"); }
+  await expect(chat.getByText("What can Worof do for me?")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Ask my assistant" })).toBeFocused();
+});
+
+test("the assistant writes an email that only goes when the visitor sends it", async ({ page }) => {
+  let sent: unknown = null;
+  await page.route("**/api/message", async (route) => { sent = route.request().postDataJSON(); await route.fulfill({ status: 204 }); });
+  await page.goto("/about");
+  const chat = await talk(page, "Ask my assistant");
+  await chat.getByRole("textbox").fill("I have a small candle shop and I don't know which customers come back");
+  await page.keyboard.press("Enter");
+  const card = chat.getByRole("form", { name: "Your email to me" });
+  await expect(card.getByLabel("Your message")).toHaveValue(/candle shop/);
+  await expect(chat.getByRole("link", { name: "Book a 45-minute call" })).toHaveAttribute("href", /calendly/);
+  await card.getByRole("button", { name: "Send" }).click();
+  expect(sent).toBeNull(); // no name and no address yet
+  await card.getByLabel("Your name").fill("Sara");
+  await card.getByLabel("Your email").fill("sara@example.com");
+  await card.getByRole("button", { name: "Send" }).click();
+  await expect(chat.getByText("It’s on its way")).toBeVisible();
+  expect(sent).toMatchObject({ name: "Sara", email: "sara@example.com", about: "Marketing data scientist" });
+});
+
+test("the assistant speaks Arabic, and gives the question back when something fails", async ({ page }) => {
+  await page.goto("/ar/work");
+  const chat = await talk(page, "اسأل مساعدي");
+  await page.route("**/api/assistant", (route) => route.abort());
+  await chat.getByRole("textbox").fill("ما خدماتها؟");
+  await page.keyboard.press("Enter");
+  await expect(chat.getByRole("alert")).toBeVisible();
+  await expect(chat.getByRole("textbox")).toHaveValue("ما خدماتها؟");
+  await page.unroute("**/api/assistant");
+  await page.keyboard.press("Enter");
+  await expect(chat.getByRole("link", { name: "كاتبة إعلانية" })).toHaveAttribute("href", "/ar/services#copywriter");
 });

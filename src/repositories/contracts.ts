@@ -1,4 +1,5 @@
 import type { Entry } from "@/cms/fields";
+import type { AssistantSettings } from "@/domain/assistant";
 import type { Hotspot } from "@/domain/hotspot";
 import type { Issue, Shelf } from "@/domain/issue";
 import type { Brand } from "@/domain/media";
@@ -62,6 +63,7 @@ export interface FrameReader {
   footer(): Promise<FooterBar>;
   hero(): Promise<Hero>;
   look(): Promise<Look>;
+  assistant(): Promise<AssistantSettings>;
   words(): Promise<Words>;
   /** Only what she changed, for the parts of the page that run in the browser. */
   rewrites(): Promise<Rewrites>;

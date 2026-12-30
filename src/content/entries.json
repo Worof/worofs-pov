@@ -5498,6 +5498,24 @@
     }
   },
   {
+    "type": "assistant",
+    "slug": "site",
+    "position": 10,
+    "status": "published",
+    "data": {
+      "name": "Worof’s assistant",
+      "button": "Ask my assistant",
+      "greeting": "Hi! I’m Worof’s AI assistant. Ask me about her work, or tell me what you’re working on and I’ll tell you how she could help.",
+      "questions": [
+        "What can Worof do for me?",
+        "I’m hiring. What should I see first?",
+        "How does she use AI in marketing?",
+        "I have an idea. Can she help?"
+      ],
+      "notes": []
+    }
+  },
+  {
     "type": "words",
     "slug": "site",
     "position": 10,

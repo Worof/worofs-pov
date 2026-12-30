@@ -31,6 +31,7 @@ const drawings = {
   easel: ".....##/.##########/.#wwwwwwww#/.#wwoowwww#/.#wwoowyyw#/.#wwoowyyw#/.#wwwwwwww#/.##########/...#.##.#/..#..##..#/.#...##...#",
   crate: "/....####/...#oooo#/...#oooo#/...#oooo#/.##########/#ssss##yyyy#/#ssss##yyyy#/#ssss##yyyy#/.##########",
   folder: "/.#####/#yyyyy#/#yyyyyy#####/#yyyyyyyyyy#/#y########y#/#ykkkkkkkky#/#ykkkkkkkky#/#ykkkkkkkky#/############",
+  assistant: ".....oo/.....##/..########/.#wwwwwwww#/##wwwwwwww##/#gw##ww##wg#/#gw##ww##wg#/##wwwwwwww##/.#wwoooowww#/.#wwwwwwww#/..########/....#..#",
   badge: "...######/..#yyyyyy#/.#yywwwwyy#/.#ywwyywwy#/.#ywyyyywy#/.#ywwyywwy#/.#yywwwwyy#/..#yyyyyy#/...######/..#oo##oo#/..#oo##oo#/..##....##",
   window: "/############/#r#y#s#gggg#/############/#wwwwwwwwww#/#wwww#wwwww#/#wwww##wwww#/#wwww###www#/#wwww##wwww#/#wwwwwwwwww#/############",
   chat: "/..########/.#tttttttt#/#tttttttttt#/#tt##tt##tt#/#tt##tt##tt#/#tttttttttt#/.#tttttttt#/..###t####/....#t#/....##",

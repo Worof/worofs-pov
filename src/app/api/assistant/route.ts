@@ -1,0 +1,70 @@
+import { readDraft, readTurns, type Piece } from "@/domain/assistant";
+import { isLang } from "@/i18n/lang";
+import { isArabic } from "@/lib/text";
+import { content } from "@/repositories";
+import { know } from "@/server/assistant/knowledge";
+import { LinkGate } from "@/server/assistant/links";
+import { brief, canThink, think } from "@/server/assistant/model";
+import { answerPlainly } from "@/server/assistant/plain";
+
+export const maxDuration = 30;
+
+/** Enough for a real conversation. The count is kept by each running copy of the site, so it slows a flood rather than stopping it. */
+const MINUTE = 60_000, PER_MINUTE = 10, PER_DAY = 100;
+const seen = new Map<string, number[]>();
+function tooMany(who: string, now = Date.now()): boolean {
+  if (seen.size > 5000) seen.clear();
+  const times = (seen.get(who) ?? []).filter((t) => now - t < 1440 * MINUTE);
+  if (times.length >= PER_DAY || times.filter((t) => now - t < MINUTE).length >= PER_MINUTE) return true;
+  seen.set(who, [...times, now]);
+  return false;
+}
+
+/** Answers a visitor, one JSON line at a time. Conversations are not kept anywhere. */
+export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  if (origin && URL.parse(origin)?.host !== request.headers.get("host")) return new Response(null, { status: 403 });
+  const body = await request.text();
+  if (body.length > 60_000) return new Response(null, { status: 413 });
+  let data: unknown;
+  try { data = JSON.parse(body); } catch { return new Response(null, { status: 400 }); }
+  const turns = readTurns(data);
+  const page = String((data as { lang?: unknown } | null)?.lang);
+  if (!turns || !isLang(page)) return new Response(null, { status: 400 });
+  if (tooMany(request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "someone")) return new Response(null, { status: 429 });
+
+  const question = turns.at(-1)!.text;
+  // The facts are given in the language of the question, whatever the page.
+  const lang = isArabic(question) ? "ar" : /[a-z]/i.test(question) ? "en" : page;
+  const [knowledge, t] = await Promise.all([know(lang), content(lang).frame.words()]);
+  if (knowledge.me.hidden) return new Response(null, { status: 404 });
+
+  async function* pieces(): AsyncGenerator<Piece> {
+    let spoken = false;
+    if (canThink()) {
+      const gate = new LinkGate(knowledge.links);
+      const cards: Piece[] = [];
+      try {
+        for await (const said of think(brief(knowledge, turns!, page as "en" | "ar"), request.signal)) {
+          if ("text" in said) { const text = gate.push(said.text); if (text) { spoken = true; yield { text }; } }
+          else if (said.tool === "offer_call" && knowledge.settings.booking) cards.push({ call: true });
+          else if (said.tool === "write_email") cards.push({ draft: readDraft(said.input, turns!) });
+        }
+        const rest = gate.end();
+        if (rest) { spoken = true; yield { text: rest }; }
+      } catch (e) {
+        if (request.signal.aborted) return;
+        console.error("The assistant answered without a model:", e);
+      }
+      if (!spoken && cards.length) { spoken = true; yield { text: cards.some((c) => "draft" in c) ? t.plainDraft : t.plainCall }; }
+      yield* cards.filter((c, i) => cards.findIndex((o) => Object.keys(o)[0] === Object.keys(c)[0]) === i);
+    }
+    if (!spoken) yield* answerPlainly(knowledge, question, t);
+  }
+
+  const lines = pieces(), encoder = new TextEncoder();
+  return new Response(new ReadableStream<Uint8Array>({
+    async pull(to) { const { done, value } = await lines.next(); if (done) to.close(); else to.enqueue(encoder.encode(`${JSON.stringify(value)}\n`)); },
+    async cancel() { await lines.return(undefined); },
+  }), { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store, no-transform" } });
+}

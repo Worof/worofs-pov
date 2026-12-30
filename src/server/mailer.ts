@@ -14,7 +14,7 @@ export async function mailLetter(letter: Letter, to: string): Promise<void> {
       to: [{ email: to }],
       replyTo: { name: letter.name, email: letter.email },
       subject: letter.about ? `${letter.name}: ${letter.about}` : `A message from ${letter.name}`,
-      textContent: `${letter.message}\n\n${letter.name}\n${letter.email}${letter.about ? `\nAbout: ${letter.about}` : ""}\n\nSent from the Write to me pop-up. Reply to answer ${letter.name} directly.`,
+      textContent: `${letter.message}\n\n${letter.name}\n${letter.email}${letter.about ? `\nAbout: ${letter.about}` : ""}\n\nSent from your website. Reply to answer ${letter.name} directly.`,
     }),
   });
   if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { message?: string } | null)?.message ?? `Brevo answered ${res.status}`);
