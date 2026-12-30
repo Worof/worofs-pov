@@ -80,7 +80,7 @@ export async function POST(request: Request) {
           const brought = (said.input as { answer?: unknown } | null)?.answer;
           if (!answer && typeof brought === "string") answer = brought.trim().slice(0, 1500);
           if (said.tool === "offer_call" && knowledge.settings.booking) cards.push({ call: true });
-          else if (said.tool === "write_email") cards.push({ draft: readDraft(said.input, turns!) });
+          else if (said.tool === "write_email") { const draft = readDraft(said.input, turns!); cards.push({ draft: { ...draft, message: draft.message || question } }); }
         }
         const { text: held, letter } = letters.end();
         const rest = gate.push(held + (spoken || held.trim() ? "" : answer)) + gate.end();
