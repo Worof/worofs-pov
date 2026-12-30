@@ -20,5 +20,5 @@ export default async function IssuePage({ params }: Props) {
   const [issue, settings] = await Promise.all([issues.bySlug(readSlug(slug)), profile.settings()]);
   if (!issue) notFound();
   if (issue.elsewhere) redirect(issue.elsewhere);
-  return <IssueView issue={issue} linkedin={settings.linkedin} newsletter={settings.newsletterLink} />;
+  return <IssueView issue={issue} linkedin={settings.linkedin} newsletter={settings.newsletterLink} t={await content(issue.lang).frame.words()} />;
 }

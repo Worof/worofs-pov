@@ -10,6 +10,20 @@ const button: readonly Field[] = [
   { name: "linkHref", label: "Button address", kind: "url" },
 ];
 
+const choices = (all: readonly (readonly [string, string])[]) => all.map(([value, label]) => ({ value, label }));
+const menuLinks: readonly Field[] = [
+  { name: "label", label: "Words", kind: "text", required: true },
+  { name: "href", label: "Address", kind: "url", required: true, help: "A page here, such as /about, or a full address. /newsletter opens your sign-up form." },
+];
+const colors = (when: string, suffix: string): readonly Field[] => [
+  { name: `page${suffix}`, label: `${when}: background`, kind: "color" },
+  { name: `text${suffix}`, label: `${when}: text and lines`, kind: "color" },
+  { name: `soft${suffix}`, label: `${when}: small text`, kind: "color" },
+  { name: `coral${suffix}`, label: `${when}: buttons and highlights`, kind: "color" },
+  { name: `accent${suffix}`, label: `${when}: coloured words`, kind: "color" },
+  { name: `raise${suffix}`, label: `${when}: cards and white buttons`, kind: "color" },
+];
+
 /** Everything the studio can edit. A new kind of content is a new entry here, not a new screen. */
 export const TYPES: readonly EntryType[] = [
   {
@@ -72,17 +86,19 @@ export const TYPES: readonly EntryType[] = [
     ],
   },
   {
-    id: "page", name: "Pages", one: "page", about: "Titles, introductions and the menu. New pages are built from sections.", addressed: "/",
+    id: "page", name: "Pages", one: "page", about: "Every page: its words, and the order of its parts. New pages are built from sections.", design: true, addressed: "/",
     fields: [
       title,
       { name: "intro", label: "Introduction", kind: "markdown" },
-      { name: "menuLabel", label: "Name in the menu", kind: "text" },
-      { name: "inMenu", label: "Show in the menu", kind: "toggle" },
+      { name: "parts", label: "Parts of the page", kind: "parts" },
+      { name: "icon", label: "Picture beside the title", kind: "select", options: choices([["", "The page’s own"], ["none", "None"], ["flag", "Flag"], ["laptop", "Laptop"], ["camera", "Camera"], ["coffee", "Coffee"], ["pencil", "Pencil"], ["briefcase", "Briefcase"], ["book", "Book"], ["letter", "Letter"], ["heart", "Heart"], ["star", "Star"], ["gem", "Gem"], ["boat", "Boat"], ["megaphone", "Megaphone"], ["robots", "Robots"], ["brain", "Brain"], ["wand", "Wand"]]) },
+      { name: "image", label: "Another picture instead of your drawing", kind: "image", help: "About page only." },
+      { name: "menuLabel", label: "Short name", kind: "text", help: "For the browser tab. To put a page in the menu, add it under Header." },
       { name: "description", label: "Description for search engines", kind: "long" },
     ],
   },
   {
-    id: "section", name: "Sections", one: "section", about: "Blocks you can add to any page.",
+    id: "section", name: "Sections", one: "section", about: "Blocks you can add to any page.", design: true,
     fields: [
       { name: "page", label: "Page", kind: "ref", to: "page", required: true },
       { name: "title", label: "Title", kind: "text" },
@@ -119,18 +135,75 @@ export const TYPES: readonly EntryType[] = [
   },
   { id: "category", name: "Project categories", one: "category", about: "The parts of the Work and Creative pages, in this order.", addTo: "end", fields: [{ ...title, label: "Name" }, { name: "place", label: "Page", kind: "select", options: [{ value: "work", label: "Work (code and GitHub)" }, { value: "creative", label: "Creative" }] }, { name: "text", label: "What it’s about", kind: "long", help: "One or two lines under the title." }, { name: "image", label: "Picture for this part", kind: "image", help: "Shown on the Creative page." }] },
   {
-    id: "hotspot", name: "Home scene", one: "object", about: "What each object by the Nile says and opens.", fixed: true,
+    id: "hotspot", name: "Hero objects", one: "object", about: "What each object by the Nile says and opens. Their places are under Hero.", addTo: "end", design: true,
     fields: [
       { name: "label", label: "Name under the viewfinder", kind: "text", required: true },
       { ...title, label: "Title of the note" },
       { name: "href", label: "Opens", kind: "url", required: true },
+      { name: "icon", label: "Small icon", kind: "select", options: choices([["", "Its own"], ["papers", "Papers"], ["laptop", "Laptop"], ["me", "You"], ["camera", "Camera"], ["coffee", "Coffee"], ["pens", "Pens"], ["boat", "Boat"], ["heart", "Heart"], ["star", "Star"], ["book", "Book"], ["letter", "Letter"], ["briefcase", "Briefcase"], ["gem", "Gem"]]) },
       { name: "peek", label: "Lines in the note", kind: "items", itemName: "line", fields: [{ name: "title", label: "Text", kind: "text", required: true }, { name: "note", label: "Small text", kind: "text" }, { name: "href", label: "Address", kind: "url", required: true }, { name: "image", label: "Image", kind: "image" }] },
     ],
   },
   {
-    id: "settings", name: "Site details", one: "details", about: "Your name, links, and the words on the home page and footer.", single: true,
+    id: "header", name: "Header", one: "header", about: "The bar at the top of every page.", single: true, design: true,
+    fields: [
+      { name: "first", label: "First part of the logo", kind: "text", asIs: true },
+      { name: "second", label: "Second part, in the coloured box", kind: "text", asIs: true },
+      { name: "logo", label: "Or a logo image", kind: "image", help: "Takes the place of the words." },
+      { name: "menu", label: "Menu", kind: "items", itemName: "menu link", help: "Drag a link to move it. The address is a page here, such as /about, or a full address; /newsletter opens your sign-up form. A page you unpublish leaves the menu by itself.", fields: menuLinks },
+      { name: "github", label: "GitHub button", kind: "url", help: "Leave it empty to hide the button." },
+      { name: "noLight", label: "Hide the day and night button", kind: "toggle" },
+      { name: "noSound", label: "Hide the sound button", kind: "toggle" },
+      { name: "noLanguage", label: "Hide the language button", kind: "toggle" },
+    ],
+  },
+  {
+    id: "hero", name: "Hero", one: "hero", about: "The first screen of the home page.", single: true, design: true,
+    fields: [
+      { name: "scene", label: "Places on the painting", kind: "scene" },
+      { name: "title", label: "Large title", kind: "text", required: true, asIs: true },
+      { name: "tagline", label: "Line under it", kind: "text" },
+      { name: "start", label: "Button", kind: "text", help: "Leave it empty for no button." },
+      { name: "startHref", label: "The button opens", kind: "url", help: "Empty: the rest of the page, with sound on." },
+      { name: "image", label: "Another picture instead of the painting", kind: "image", help: "Best at 2500 × 1400 or larger. The painting’s own movement (river, scarf, steam) belongs to the painting, so a new picture stands still. Remove it to get the painting back." },
+      { name: "noBag", label: "Hide the row of small icons", kind: "toggle" },
+      { name: "noBirds", label: "Hide the birds", kind: "toggle" },
+      { name: "intro", label: "Introduction for screen readers and search engines", kind: "long" },
+    ],
+  },
+  {
+    id: "footer", name: "Footer", one: "footer", about: "The dark part at the end of every page.", single: true, design: true,
+    fields: [
+      { name: "title", label: "Headline", kind: "text" },
+      { name: "email", label: "Email", kind: "text", asIs: true, help: "Leave it empty to hide it." },
+      {
+        name: "columns", label: "Columns of links", kind: "items", itemName: "column", help: "Drag a column, or a link inside it.",
+        fields: [
+          { name: "title", label: "Title", kind: "text", help: "Optional." },
+          { name: "menu", label: "Show the same links as the menu", kind: "toggle" },
+          { name: "links", label: "Links", kind: "items", itemName: "link", fields: menuLinks },
+        ],
+      },
+      { name: "line", label: "Small text beside the logo", kind: "text" },
+      { name: "note", label: "Last line", kind: "text", help: "For a copyright line, for example." },
+      { name: "logo", label: "Logo image", kind: "image", help: "Takes the place of the Worof’s POV logo." },
+      { name: "noLogo", label: "Hide the logo", kind: "toggle" },
+      { name: "noBoat", label: "Hide the boat and the fish", kind: "toggle" },
+    ],
+  },
+  { id: "words", name: "Words", one: "words", about: "Every button, label and small title on the site, in both languages.", single: true, design: true, oneLanguage: true, fields: [{ name: "texts", label: "Texts", kind: "words" }] },
+  {
+    id: "look", name: "Colours and letters", one: "look", about: "An empty colour keeps the original.", single: true, design: true, oneLanguage: true,
+    fields: [
+      { name: "headings", label: "Titles, menus and buttons", kind: "select", options: [{ value: "pixel", label: "Pixel letters" }, { value: "plain", label: "Plain letters" }] },
+      ...colors("Day", ""), ...colors("Night", "Night"),
+    ],
+  },
+  {
+    id: "settings", name: "Site details", one: "details", about: "Your name, contact details, and the words on the home page.", single: true,
     fields: [
       { name: "name", label: "Name", kind: "text", required: true },
+      { name: "siteName", label: "Name of the site", kind: "text", asIs: true, help: "Shown in browser tabs and shared links." },
       { name: "jobTitle", label: "Job title", kind: "text", help: "Read by search engines." },
       { name: "email", label: "Email", kind: "text", required: true, asIs: true },
       { name: "booking", label: "Booking link", kind: "url", help: "Your Calendly page. Empty hides the Book a call buttons." },
@@ -138,14 +211,12 @@ export const TYPES: readonly EntryType[] = [
       { name: "now", label: "What you’re doing now", kind: "long" },
       { name: "languages", label: "Languages", kind: "long" },
       { name: "tagline", label: "Tagline", kind: "text" },
-      { name: "homeIntro", label: "Home page introduction", kind: "long", help: "For screen readers and search engines." },
       { name: "storyTitle", label: "Home story title", kind: "text" },
       { name: "story", label: "Home story", kind: "markdown" },
-      { name: "footerLine", label: "Footer headline", kind: "text" },
       { name: "steps", label: "How working with you goes", kind: "items", itemName: "step", help: "The numbered steps on the Work with me page.", fields: [title, { name: "text", label: "Text", kind: "long", required: true }] },
       { name: "newsletterTitle", label: "Newsletter sign-up title", kind: "text" },
       { name: "newsletterText", label: "Newsletter sign-up text", kind: "long" },
-      { name: "newsletterLink", label: "Newsletter sign-up link", kind: "url", help: "Your Brevo form. Empty hides the newsletter box and the menu link." },
+      { name: "newsletterLink", label: "Newsletter sign-up link", kind: "url", help: "Your Brevo form. Empty hides the newsletter box and every /newsletter link." },
       { name: "linkedin", label: "LinkedIn", kind: "url" },
       { name: "github", label: "GitHub", kind: "url" },
       { name: "instagram", label: "Instagram", kind: "url" },
@@ -153,6 +224,10 @@ export const TYPES: readonly EntryType[] = [
     ],
   },
 ];
+
+/** The design screens follow a page from top to bottom. */
+const DESIGN = ["header", "hero", "hotspot", "page", "section", "footer", "words", "look"];
+export const DESIGN_TYPES = DESIGN.map((id) => TYPES.find((t) => t.id === id)!);
 
 export function typeOf(id: string): EntryType {
   const type = TYPES.find((t) => t.id === id);

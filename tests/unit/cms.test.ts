@@ -4,7 +4,7 @@ import { clean, problems, safeUrl, slugify } from "@/cms/clean";
 import type { Entry } from "@/cms/fields";
 import { parseInline, parseMarkdown } from "@/cms/markdown";
 import { TYPES, typeOf } from "@/cms/schema";
-import { freeSlug, moved, positionFor } from "@/features/studio/order";
+import { freeSlug, positionFor, renumbered } from "@/features/studio/order";
 import type { Row } from "@/features/studio/store";
 import { BundledSource, SupabaseSource, WithBackup } from "@/repositories/sources";
 
@@ -71,9 +71,9 @@ describe("content sources", () => {
 describe("order", () => {
   const row = (id: string, position: number) => ({ id, position, slug: id, type: "photo", status: "published", data: {} }) as Row;
   const rows = [row("a", 10), row("b", 20), row("c", 30)];
-  it("changes only the rows that swap", () => expect(moved(rows, "b", -1)).toEqual([{ id: "b", position: 10 }, { id: "a", position: 20 }]));
-  it("untangles rows that share a number", () => expect(moved([row("a", 0), row("b", 0)], "b", -1)).toEqual([{ id: "b", position: 10 }, { id: "a", position: 20 }]));
-  it("stops at the ends", () => expect(moved(rows, "a", -1)).toEqual([]));
+  it("changes only the rows that swap", () => expect(renumbered(rows, ["b", "a", ...rows.slice(2).map((r) => r.id)])).toEqual([{ id: "b", position: 10 }, { id: "a", position: 20 }]));
+  it("untangles rows that share a number", () => expect(renumbered([row("a", 0), row("b", 0)], ["b", "a"])).toEqual([{ id: "b", position: 10 }, { id: "a", position: 20 }]));
+  it("leaves an order that didn’t change alone", () => expect(renumbered(rows, rows.map((r) => r.id))).toEqual([]));
   it("adds to either end", () => expect([positionFor(rows, "start"), positionFor(rows), positionFor([])]).toEqual([0, 40, 10]));
   it("finds a free address", () => expect(freeSlug("a", new Set(["a", "a-2"]))).toBe("a-3"));
 });

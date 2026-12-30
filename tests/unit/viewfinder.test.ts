@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AREAS, TOUR } from "@/features/scene/hotspots";
+import { AREAS, tourOf } from "@/features/scene/hotspots";
 import { PAINTING, placeOn } from "@/features/scene/painting";
 import { frameFor, nextOnTour, panelFor } from "@/features/scene/viewfinder";
 
@@ -34,9 +34,11 @@ describe("viewfinder", () => {
     expect(at.left + panel.width).toBeLessThanOrEqual(400);
   });
   it("tours every stop, then starts again", () => {
+    const TOUR = tourOf([...Object.keys(AREAS), "boat"]);
+    expect(TOUR).not.toContain("me");
+    expect(TOUR.at(-1)).toBe("boat");
     const seen = TOUR.reduce<(string | null)[]>((s) => [...s, nextOnTour(TOUR, (s.at(-1) ?? null) as never)], []);
     expect(new Set(seen).size).toBe(TOUR.length);
     expect(nextOnTour([], null)).toBeNull();
-    expect(TOUR.every((id) => id in AREAS)).toBe(true);
   });
 });

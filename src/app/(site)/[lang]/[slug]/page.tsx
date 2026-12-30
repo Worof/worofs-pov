@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Intro } from "@/components/ui/Intro";
-import { Sections } from "@/features/sections/Sections";
+import { Parts } from "@/features/sections/Parts";
 import { readSlug } from "@/lib/text";
 import type { Lang } from "@/i18n/lang";
 import { content } from "@/repositories";
@@ -20,5 +20,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CustomPage({ params }: Props) {
   const page = await find(params);
   if (!page) notFound();
-  return <><Intro page={page} /><Sections page={page.slug} lang={(await params).lang} /></>;
+  return <><Intro page={page} /><Parts page={page} lang={(await params).lang} /></>;
 }

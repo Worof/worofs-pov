@@ -2,15 +2,14 @@ import type { Project } from "@/domain/project";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import type { Lang } from "@/i18n/lang";
-import { words } from "@/i18n/words";
+import type { Words } from "@/i18n/words";
 import { langOf } from "@/lib/text";
 import { best } from "./pick";
 import { Pieces, Reels } from "./Pieces";
 import styles from "./Dossier.module.css";
 
 /** One creative project on the Creative page: whose it is, what it was, its best pieces, and the way to the rest. */
-export function Dossier({ project: p, lang }: { project: Project; lang: Lang }) {
-  const t = words(lang);
+export function Dossier({ project: p, lang, t }: { project: Project; lang: Lang; t: Words }) {
   const { videos, shots, total, more } = best(p);
   // Each piece carries its own button, so the header only shows what no piece links to.
   const own = new Set([...shots, ...videos].map((x) => x.href));

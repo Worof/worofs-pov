@@ -8,7 +8,7 @@
 :global([data-light="night"]) .stage::after { opacity: 1; }
 :global([data-light="night"]) .world { filter: brightness(0.97) saturate(1.05); }
 
-.title { position: absolute; z-index: 2; left: 56.5%; top: calc(var(--sh) * 0.17); width: 39vw; pointer-events: none; }
+.title { position: absolute; z-index: 2; left: var(--tx, 56.5%); top: calc(var(--sh) * var(--ty, 0.17)); width: 39vw; pointer-events: none; }
 .title h1 { font-family: var(--font-title), var(--display); font-size: min(8.4vw, calc(var(--sh) * 0.22)); word-spacing: 0; line-height: 0.8; letter-spacing: 0; white-space: nowrap; text-shadow: 0.045em 0.045em 0 #ff765e; }
 .tag, .bag b { text-shadow: 2px 0 #ffeeda, -2px 0 #ffeeda, 0 2px #ffeeda, 0 -2px #ffeeda; } :global([data-light="night"]) :is(.tag, .bag b) { text-shadow: 2px 0 #1c2447, -2px 0 #1c2447, 0 2px #1c2447, 0 -2px #1c2447; }
 .tag { margin-top: 0.7em; font: 400 clamp(1.35rem, 1.9vw, 2.1rem)/1.1 var(--ui); letter-spacing: 0.02em; }

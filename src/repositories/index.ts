@@ -3,15 +3,18 @@ import { cache } from "react";
 import { SUPABASE_KEY, SUPABASE_URL, cmsReady } from "@/cms/env";
 import type { Entry } from "@/cms/fields";
 import bundle from "@/content/entries.json";
-import { hrefOf, type Section, type SitePage } from "@/domain/page";
-import { BUILT_IN } from "@/domain/page";
+import { site } from "@/content/site";
+import type { FooterBar, HeaderBar, Hero, Look } from "@/domain/frame";
+import { BUILT_IN, type NavItem, type Section, type SitePage } from "@/domain/page";
 import type { Hotspot } from "@/domain/hotspot";
 import type { Issue, Shelf } from "@/domain/issue";
 import type { Certificate, Education, Interest, Photo, Role, Settings, ToolNote } from "@/domain/profile";
 import type { Service } from "@/domain/service";
 import arabic from "@/i18n/arabic.json";
-import { localize, type Lang } from "@/i18n/lang";
-import type { ContentSource, IssueReader, PageReader, ProfileReader, ProjectFinder, ProjectReader, SceneReader, ServiceReader } from "./contracts";
+import { plain, type Lang } from "@/i18n/lang";
+import type { Rewrites } from "@/i18n/text";
+import { words } from "@/i18n/words";
+import type { ContentSource, FrameReader, IssueReader, PageReader, ProfileReader, ProjectFinder, ProjectReader, SceneReader, ServiceReader } from "./contracts";
 import { Library } from "./library";
 import { Projects } from "./projects";
 import { BundledSource, SupabaseSource, WithBackup } from "./sources";
@@ -30,6 +33,7 @@ export interface Content {
   pages: PageReader;
   scene: SceneReader;
   services: ServiceReader;
+  frame: FrameReader;
 }
 
 const isBuiltIn = (slug: string) => (BUILT_IN as readonly string[]).includes(slug);
@@ -38,6 +42,20 @@ function open(lang: Lang): Content {
   const library = new Library(source, lang, arabic);
   const fallback = new Library(bundled, lang, arabic);
   const projects = new Projects(library);
+  /** The one entry of a type, or the one that ships with the site until she has saved her own. */
+  const only = async <T extends object>(type: string) => (await library.list<T>(type))[0] ?? (await fallback.list<T>(type))[0]!;
+  const rewrites = async () => (await only<{ texts: Record<Lang, Rewrites> }>("words")).texts[lang];
+  /** Links that lead somewhere: /newsletter becomes the sign-up form, and a page that isn’t published any more drops out. */
+  const working = async (links: readonly NavItem[]) => {
+    const [settings, pages] = await Promise.all([content(lang).profile.settings(), library.list<SitePage>("page")]);
+    return links.flatMap((l) => {
+      const path = plain(l.href);
+      if (path === "/newsletter") return settings.newsletterLink ? [{ ...l, href: settings.newsletterLink }] : [];
+      const slug = /^\/([^/?#]+)$/.exec(path)?.[1];
+      return !slug || isBuiltIn(slug) || pages.some((p) => p.slug === decodeURIComponent(slug)) ? [l] : [];
+    });
+  };
+  const header = async () => { const h = await only<HeaderBar>("header"); return { ...h, menu: await working(h.menu) }; };
   return {
     projects,
     issues: {
@@ -50,7 +68,7 @@ function open(lang: Lang): Content {
         const own = (await fallback.list<Settings>("settings"))[0]!;
         const saved = (await library.list<Settings>("settings"))[0];
         // Details saved before a part of the site existed don't have its words yet.
-        return saved ? { ...saved, steps: saved.steps.length ? saved.steps : own.steps, newsletterTitle: saved.newsletterTitle || own.newsletterTitle, newsletterText: saved.newsletterText || own.newsletterText, newsletterLink: saved.newsletterLink ?? own.newsletterLink } : own;
+        return saved ? { ...saved, siteName: saved.siteName || site.name, steps: saved.steps.length ? saved.steps : own.steps, newsletterTitle: saved.newsletterTitle || own.newsletterTitle, newsletterText: saved.newsletterText || own.newsletterText, newsletterLink: saved.newsletterLink ?? own.newsletterLink } : { ...own, siteName: own.siteName || site.name };
       },
       roles: async () => {
         const [roles, brands] = await Promise.all([library.list<Omit<Role, "brand"> & { brand: string }>("role"), library.brands()]);
@@ -72,8 +90,18 @@ function open(lang: Lang): Content {
         return here ?? (isBuiltIn(slug) ? ((await fallback.list<SitePage>("page")).find((p) => p.slug === slug) ?? null) : null);
       },
       custom: async () => (await library.list<SitePage>("page")).filter((p) => !isBuiltIn(p.slug)),
-      menu: async () => (await library.list<SitePage>("page")).filter((p) => p.inMenu).map((p) => ({ href: localize(lang, hrefOf(p.slug)), label: p.menuLabel || p.title })),
       sections: async (page) => (await library.list<Section>("section")).filter((s) => s.page === page),
+    },
+    frame: {
+      header,
+      footer: async () => {
+        const [f, { menu }] = await Promise.all([only<FooterBar>("footer"), header()]);
+        return { ...f, columns: await Promise.all(f.columns.map(async (c) => ({ ...c, links: [...(await working(c.links)), ...(c.menu ? menu : [])] }))) };
+      },
+      hero: () => only<Hero>("hero"),
+      look: () => only<Look>("look"),
+      rewrites,
+      words: async () => words(lang, await rewrites()),
     },
     scene: { hotspots: () => library.list<Hotspot>("hotspot") as Promise<Hotspot[]> },
     services: {

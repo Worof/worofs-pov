@@ -1,16 +1,16 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { PixelIcon } from "@/components/ui/PixelIcon";
-import { site } from "@/content/site";
+import { iconOf, PixelIcon } from "@/components/ui/PixelIcon";
 import { play, setSound } from "@/features/sound/sound";
 import { useShutter } from "@/features/transition/shutter";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import { useLang, useWords } from "@/i18n/context";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import type { Hero } from "@/domain/frame";
 import type { Hotspot, HotspotId } from "@/domain/hotspot";
 import { langOf } from "@/lib/text";
-import { AREAS, TOUR } from "./hotspots";
+import { placeOf, tourOf } from "./hotspots";
 import { Painting } from "./Painting";
 import { placeOn } from "./painting";
 import { frameFor, nextOnTour, panelFor, type Box } from "./viewfinder";
@@ -18,7 +18,7 @@ import styles from "./NileScene.module.css";
 
 const spring = { type: "spring", stiffness: 260, damping: 28 } as const;
 
-export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline: string; hotspots: readonly Hotspot[] }) {
+export function NileScene({ hero, hotspots }: { hero: Hero; hotspots: readonly Hotspot[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const spots = useRef(new Map<HotspotId, HTMLElement>());
   const panel = useRef<HTMLDivElement>(null);
@@ -42,9 +42,11 @@ export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline
   // Before anyone interacts, the viewfinder looks around on its own to show what can be opened.
   useEffect(() => {
     if (!touring || reduced) return;
-    const id = setInterval(() => setActive((now) => nextOnTour(TOUR, now)), 2600);
+    const tour = tourOf(hotspots.map((h) => h.slug));
+    if (!tour.length) return;
+    const id = setInterval(() => setActive((now) => nextOnTour(tour, now)), 2600);
     return () => clearInterval(id);
-  }, [touring, reduced]);
+  }, [touring, reduced, hotspots]);
 
   useLayoutEffect(() => {
     measure(active);
@@ -89,7 +91,7 @@ export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline
         else spots.current.delete(h.slug);
       }}
       className={styles.spot}
-      style={placeOn(AREAS[h.slug])}
+      style={placeOn(placeOf(h.slug, hero.scene.areas))}
       data-active={active === h.slug || undefined}
       aria-label={h.label}
       onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(h.slug)}
@@ -118,24 +120,24 @@ export function NileScene({ intro, tagline, hotspots }: { intro: string; tagline
       }}
     >
       <div className={styles.world}>
-        <Painting alt={t.painting} />
-        {hotspots.filter((h) => AREAS[h.slug]).map(spot)}
+        <Painting alt={hero.image?.alt || t.painting} instead={hero.image} />
+        {hotspots.map(spot)}
       </div>
-      <svg className={styles.birds} viewBox="0 0 160 60" aria-hidden="true">
+      {!hero.noBirds && <svg className={styles.birds} viewBox="0 0 160 60" aria-hidden="true">
         <path d="M126 14h6v-4h6v4h4v4h4v-4h4v-4h6v4h6" /><path d="M62 48h5v-4h5v4h3v3h3v-3h3v-4h5v4h5" /><path d="M2 40h4v-3h4v3h2v3h2v-3h2v-3h4v3h4" />
-      </svg>
+      </svg>}
 
-      <div className={styles.title}>
-        <h1 lang="en" dir="ltr">{site.name}</h1>
-        <p className={styles.tag}>{tagline}</p>
+      <div className={styles.title} style={hero.scene.title && { "--tx": `${hero.scene.title.x * 100}%`, "--ty": hero.scene.title.y } as React.CSSProperties}>
+        <h1 lang={langOf(hero.title) ?? "en"} dir={langOf(hero.title) ? "rtl" : "ltr"}>{hero.title}</h1>
+        <p className={styles.tag}>{hero.tagline}</p>
         {/* An inventory of what the visitor has looked at. The objects themselves are the links, so this stays silent. */}
-        <div className={styles.bag} aria-hidden="true" data-full={found.length === hotspots.length || undefined}>
-          {hotspots.filter((h) => AREAS[h.slug]).map((h) => <i key={h.slug} data-found={found.includes(h.slug) || undefined} data-active={(!touring && active === h.slug) || undefined} onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(h.slug)} onPointerLeave={(e) => e.pointerType === "mouse" && letGo()} onClick={() => focusOn(h.slug)}><PixelIcon name={h.slug} /></i>)}
+        {!hero.noBag && hotspots.length > 0 && <div className={styles.bag} aria-hidden="true" data-full={found.length === hotspots.length || undefined}>
+          {hotspots.map((h) => <i key={h.slug} data-found={found.includes(h.slug) || undefined} data-active={(!touring && active === h.slug) || undefined} onPointerEnter={(e) => e.pointerType === "mouse" && focusOn(h.slug)} onPointerLeave={(e) => e.pointerType === "mouse" && letGo()} onClick={() => focusOn(h.slug)}><PixelIcon name={iconOf(h.icon || h.slug)} /></i>)}
           <b>{found.length === hotspots.length ? t.allFound : `${found.length}/${hotspots.length}`}</b>
-        </div>
-        <p className="sr">{intro}</p>
+        </div>}
+        <p className="sr">{hero.intro}</p>
       </div>
-      <a className={styles.down} href="#more" data-sound="none" aria-label={t.pressStartHint} onClick={() => { setSound(true); play("start"); }}>{t.pressStart}</a>
+      {hero.start && (hero.startHref ? <ShutterLink className={styles.down} href={hero.startHref}>{hero.start}</ShutterLink> : <a className={styles.down} href="#more" data-sound="none" aria-label={hero.start === "Press start" || hero.start === "ابدأ اللعب" ? t.pressStartHint : undefined} onClick={() => { setSound(true); play("start"); }}>{hero.start}</a>)}
 
       <AnimatePresence>
         {frame && active && (

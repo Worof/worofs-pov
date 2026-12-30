@@ -1,6 +1,10 @@
 import type { Shot } from "./media";
 
-export type HotspotId = "papers" | "laptop" | "me" | "camera" | "coffee" | "pens";
+/** The address of an object. The painting’s own are papers, laptop, me, camera, coffee and pens. */
+export type HotspotId = string;
+
+/** A place on the painting, in its own pixels. */
+export interface Area { x: number; y: number; w: number; h: number }
 
 export interface PeekItem {
   title: string;
@@ -16,5 +20,7 @@ export interface Hotspot {
   label: string;
   href: string;
   title: string;
+  /** Empty: the icon with the object’s own name. */
+  icon: string;
   peek: readonly PeekItem[];
 }

@@ -2,8 +2,11 @@ import type { Entry } from "@/cms/fields";
 import type { Hotspot } from "@/domain/hotspot";
 import type { Issue, Shelf } from "@/domain/issue";
 import type { Brand } from "@/domain/media";
-import type { NavItem, Section, SitePage } from "@/domain/page";
+import type { Section, SitePage } from "@/domain/page";
 import type { Certificate, Education, Interest, Photo, Role, Settings, ToolNote } from "@/domain/profile";
+import type { FooterBar, HeaderBar, Hero, Look } from "@/domain/frame";
+import type { Words } from "@/i18n/words";
+import type { Rewrites } from "@/i18n/text";
 import type { Service } from "@/domain/service";
 import type { Category, Place, Project, ProjectGroup } from "@/domain/project";
 
@@ -46,12 +49,22 @@ export interface PageReader {
   bySlug(slug: string): Promise<SitePage | null>;
   /** Pages Worof added herself, without a design of their own. */
   custom(): Promise<readonly SitePage[]>;
-  menu(): Promise<readonly NavItem[]>;
   sections(page: string): Promise<readonly Section[]>;
 }
 
 export interface ServiceReader {
   all(): Promise<readonly Service[]>;
+}
+
+/** What stands around every page, and the words on its buttons. */
+export interface FrameReader {
+  header(): Promise<HeaderBar>;
+  footer(): Promise<FooterBar>;
+  hero(): Promise<Hero>;
+  look(): Promise<Look>;
+  words(): Promise<Words>;
+  /** Only what she changed, for the parts of the page that run in the browser. */
+  rewrites(): Promise<Rewrites>;
 }
 
 export interface SceneReader {

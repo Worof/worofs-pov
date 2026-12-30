@@ -3,7 +3,7 @@ import { BrandMark } from "@/components/ui/BrandMark";
 import { Markdown } from "@/components/ui/Markdown";
 import { Typed } from "@/features/effects/Typed";
 import { ShutterLink } from "@/features/transition/ShutterLink";
-import { words } from "@/i18n/words";
+import { words, type Words } from "@/i18n/words";
 import type { Lang } from "@/i18n/lang";
 import { langOf } from "@/lib/text";
 import { Cover } from "./Cover";
@@ -14,8 +14,7 @@ import { Pieces, Reels } from "./Pieces";
 import styles from "./case.module.css";
 
 /** One project, start to finish. The studio's preview draws the same thing. */
-export function CaseView({ project: p, categories, lang = "en" }: { project: Project; categories: readonly Category[]; lang?: Lang }) {
-  const t = words(lang);
+export function CaseView({ project: p, categories, lang = "en", t = words(lang) }: { project: Project; categories: readonly Category[]; lang?: Lang; t?: Words }) {
   return (
     <article className="wrap">
       <header className={styles.top}>

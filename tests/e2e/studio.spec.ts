@@ -10,7 +10,7 @@ async function signIn(page: Page) {
   await expect(page.getByRole("heading", { name: "Projects", level: 1 })).toBeVisible();
 }
 const publish = async (page: Page) => {
-  await page.getByRole("button", { name: "Publish" }).click();
+  await page.getByRole("button", { name: /^(Publish|Save changes)$/ }).click();
   await expect(page.getByText("Published. It’s on the site now.")).toBeVisible();
 };
 
@@ -77,8 +77,10 @@ test("a page, its section, an Arabic post and a logo all reach the site", async 
   await signIn(page);
   await page.goto("/studio#page/new");
   await page.getByLabel("Title", { exact: false }).first().fill("Talks");
-  await page.getByLabel("Name in the menu").fill("Talks");
-  await page.getByLabel("Show in the menu").check();
+  await page.getByLabel("Short name").fill("Talks");
+  await publish(page);
+  await page.goto("/studio#header");
+  await page.getByLabel("Add one of your pages to the menu").selectOption({ label: "Talks" });
   await publish(page);
 
   await page.goto("/studio#section/new");
@@ -114,7 +116,7 @@ test("a page, its section, an Arabic post and a logo all reach the site", async 
   await page.goto("/studio#project");
   const first = page.getByRole("main").getByRole("listitem").first();
   await expect(first).toContainText("Hadota");
-  await page.getByRole("button", { name: "Move Fahman up" }).click();
+  await page.getByRole("button", { name: /^Move Fahman\./ }).press("ArrowUp");
   await expect(first).toContainText("Fahman");
 });
 
@@ -156,4 +158,100 @@ test("the studio fits a phone", async ({ page }) => {
   }
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
+});
+
+/** Drags a grip with a real mouse, a little at a time. */
+async function dragTo(page: Page, grip: RegExp | string, y: (box: { y: number; height: number }) => number, over: string) {
+  const from = page.getByRole("button", { name: grip });
+  await from.scrollIntoViewIfNeeded();
+  const a = (await from.boundingBox())!, b = (await page.getByRole("button", { name: over }).boundingBox())!;
+  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(a.x + a.width / 2, y(b), { steps: 12 });
+  await page.waitForTimeout(250);
+  await page.mouse.up();
+}
+
+test("the header, the hero, the order of a page and the small texts can all be changed", async ({ page, isMobile }) => {
+  test.skip(isMobile, "covered on the desktop");
+  test.setTimeout(90_000);
+  await signIn(page);
+
+  // Header: Blog goes above About, and gets a new name.
+  await page.goto("/studio#header");
+  await dragTo(page, /^Move Blog\./, (b) => b.y, "Move About.");
+  await page.locator('input[value="Blog"]').first().fill("Notebook");
+  await publish(page);
+  const visitor = await page.context().browser()!.newPage();
+  await visitor.goto("/");
+  await expect(visitor.getByRole("navigation", { name: "Main" }).getByRole("link").first()).toHaveText("Notebook");
+  await expect(visitor.locator("footer").getByRole("link", { name: "Notebook" })).toHaveAttribute("href", "/pov");
+
+  // Home: the names move above the story, and the film is hidden. The arrow keys do the same as dragging.
+  await page.goto("/studio#page");
+  await page.getByRole("link", { name: /^Home/ }).click();
+  await dragTo(page, /^Move Names you worked with/, (b) => b.y, "Move Your story in short.");
+  await page.getByRole("button", { name: /^Move The latest newsletter issue/ }).press("ArrowUp");
+  await page.getByRole("checkbox", { name: "Show Moving film of photos" }).uncheck();
+  await publish(page);
+  await visitor.reload();
+  const titles = await visitor.locator("main h2").allTextContents();
+  expect(titles.indexOf("Names I’ve worked with")).toBe(0);
+  await expect(visitor.getByRole("region", { name: "Photos and screens" })).toHaveCount(0);
+
+  // Hero: the title and the laptop are dragged to a new place.
+  await page.goto("/studio#hero");
+  const title = page.getByRole("button", { name: "Move the title" }), before = (await title.boundingBox())!;
+  await page.mouse.move(before.x + 20, before.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(before.x - 80, before.y + 60, { steps: 6 });
+  await page.mouse.up();
+  const after = (await title.boundingBox())!;
+  expect(Math.abs(after.x - before.x + 100)).toBeLessThan(2);
+  expect(Math.abs(after.y - before.y - 50)).toBeLessThan(2);
+  const laptop = page.getByRole("button", { name: /^Move Open on my laptop/ });
+  await laptop.press("ArrowRight");
+  await page.getByLabel("Line under it").first().fill("Made by the river.");
+  await publish(page);
+  await visitor.reload();
+  await expect(visitor.getByText("Made by the river.").first()).toBeVisible();
+  await expect(visitor.locator('main a[href="/work"]').first()).toHaveAttribute("style", /left: ?8\.852%/);
+
+  // Words: one text, in both languages.
+  await page.goto("/studio#words");
+  await page.getByLabel("Find a text").fill("start with these");
+  await page.getByLabel("Start with these, English").fill("Open these first");
+  await page.locator('textarea[lang="ar"], input[lang="ar"]').first().fill("افتح هذه أولًا");
+  await publish(page);
+  await visitor.reload();
+  await expect(visitor.getByRole("heading", { name: "Open these first" })).toBeAttached();
+  await visitor.goto("/ar");
+  await expect(visitor.getByRole("heading", { name: "افتح هذه أولًا" })).toBeAttached();
+
+  // The other tests look for the usual name.
+  await page.goto("/studio#header");
+  await page.locator('input[value="Notebook"]').first().fill("Blog");
+  await publish(page);
+});
+
+test("a message from the pop-up reaches the studio", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the pop-up itself is tested on both");
+  const visitor = await page.context().browser()!.newPage();
+  await visitor.goto("/services");
+  await visitor.getByRole("link", { name: /^Ask about this ?: SEO/ }).click();
+  await visitor.getByLabel("Your name").fill("Sara");
+  await visitor.getByLabel("Your email").fill("sara@example.com");
+  await visitor.getByLabel("Your message").fill("Can you write for our blog?");
+  await visitor.getByRole("button", { name: "Send" }).click();
+  await expect(visitor.getByRole("heading", { name: "It’s on its way" })).toBeVisible();
+  await signIn(page);
+  await expect(page.getByRole("link", { name: "Messages 1 new" })).toBeVisible();
+  await page.goto("/studio#messages");
+  await expect(page.getByText("Can you write for our blog?")).toBeVisible();
+  await expect(page.getByText("About: SEO articles people finish")).toBeVisible();
+  await page.getByRole("button", { name: "Send me a test email" }).click();
+  await expect(page.getByText(/BREVO_API_KEY|Brevo refused it/)).toBeVisible();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("button", { name: "Yes, delete it" }).click();
+  await expect(page.getByText("No messages yet.")).toBeVisible();
 });

@@ -5,7 +5,6 @@ import styles from "@/features/projects/case.module.css";
 import { ShutterLink } from "@/features/transition/ShutterLink";
 import { isArabic, readSlug } from "@/lib/text";
 import type { Lang } from "@/i18n/lang";
-import { words } from "@/i18n/words";
 import { content } from "@/repositories";
 import { addresses } from "@/repositories/page";
 
@@ -21,13 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CasePage({ params }: Props) {
   const { lang, slug: typed } = await params;
   const slug = readSlug(typed);
-  const t = words(lang);
+  const t = await content(lang).frame.words();
   const { projects } = content(lang);
   const [p, near, categories] = await Promise.all([projects.bySlug(slug), projects.neighbours(slug), projects.categories()]);
   if (!p) notFound();
   return (
     <>
-      <CaseView project={p} categories={categories} lang={lang} />
+      <CaseView project={p} categories={categories} lang={lang} t={t} />
       <div className="wrap">
         <aside className={styles.want}><div><h2>{t.wantOne}</h2><p>{t.wantOneText}</p></div><ShutterLink className="btn" href="/services">{t.workWithMe}</ShutterLink></aside>
       </div>

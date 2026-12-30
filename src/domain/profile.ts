@@ -51,6 +51,7 @@ export interface Photo {
 /** The lines that belong to the whole site rather than to one page. */
 export interface Settings {
   name: string;
+  siteName: string;
   jobTitle: string;
   email: string;
   /** Where people pick a time for a call. */
@@ -64,10 +65,8 @@ export interface Settings {
   github: string;
   instagram: string;
   blog: string;
-  homeIntro: string;
   storyTitle: string;
   story: string;
-  footerLine: string;
   /** How a job goes, from the first message to the end. */
   steps: readonly { title: string; text: string }[];
   newsletterTitle: string;

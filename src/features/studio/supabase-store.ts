@@ -1,6 +1,6 @@
 import { createClient, type PostgrestError } from "@supabase/supabase-js";
 import type { Entry } from "@/cms/fields";
-import { StudioError, type Row, type StudioStore } from "./store";
+import { StudioError, type Message, type Row, type StudioStore } from "./store";
 
 const COLUMNS = "id,type,slug,position,status,data";
 
@@ -65,6 +65,19 @@ export function supabaseStore(url: string, key: string): StudioStore {
     },
     async remove(id) {
       check(await db.from("entries").delete().eq("id", id).select("id"));
+    },
+    async messages() {
+      return check(await db.from("messages").select("id,name,email,message,about,read,created_at").order("created_at", { ascending: false }).returns<Message[]>());
+    },
+    async markRead(id, read) {
+      check(await db.from("messages").update({ read }).eq("id", id).select("id"));
+    },
+    async removeMessage(id) {
+      check(await db.from("messages").delete().eq("id", id).select("id"));
+    },
+    async testEmail() {
+      const res = await fetch("/api/message/test", { method: "POST", headers: { authorization: `Bearer ${await token()}` } }).catch(() => null);
+      return ((await res?.json().catch(() => null)) as { says?: string } | null)?.says ?? "The site didn’t answer. Try again in a minute.";
     },
     async upload(file, name) {
       const { error } = await db.storage.from("media").upload(name, file, { contentType: file.type, cacheControl: "31536000" });

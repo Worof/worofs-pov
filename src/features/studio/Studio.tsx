@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/cms/env";
 import type { Entry } from "@/cms/fields";
-import { TYPES } from "@/cms/schema";
+import { DESIGN_TYPES, TYPES, typeOf } from "@/cms/schema";
 import type { Shot } from "@/domain/media";
 import { hrefOf } from "@/domain/page";
 import { Door } from "./Door";
@@ -11,7 +11,9 @@ import { EntryForm } from "./EntryForm";
 import type { Tools } from "./fields";
 import { prepareVideo } from "./video";
 import { imageName, prepareImage } from "./image";
-import { moved } from "./order";
+import { Messages } from "./Messages";
+import { renumbered } from "./order";
+import { useSortable } from "./sortable";
 import { StudioError, type Access, type Row, type StudioStore } from "./store";
 import styles from "./studio.module.css";
 import { supabaseStore } from "./supabase-store";
@@ -22,8 +24,8 @@ const useHash = () => useSyncExternalStore(subscribe, () => location.hash.slice(
 
 type Data = Record<string, unknown>;
 const shelfOf = (d: Data, rows: readonly Row[]) => { const s = rows.find((r) => r.type === "shelf" && r.slug === d.shelf); return s ? String((s.data as Data).title) : ""; };
-const nameOf = (r: Row) => { const d = r.data as Data; return String(d.title || d.label || d.name || r.slug); };
-const detailOf = (r: Row, rows: readonly Row[]) => { const d = r.data as Data; const page = r.type === "section" && rows.find((p) => p.type === "page" && p.slug === d.page); return page ? `On ${(page.data as Data).menuLabel || (page.data as Data).title}` : (r.type === "post" && shelfOf(d, rows)) || String(d.kind || d.place || d.text || d.topic || ""); };
+const nameOf = (r: Row) => { const d = r.data as Data; return String((r.type === "page" && d.menuLabel) || d.title || d.label || d.name || r.slug); };
+const detailOf = (r: Row, rows: readonly Row[]) => { const d = r.data as Data; const page = r.type === "section" && rows.find((p) => p.type === "page" && p.slug === d.page); return page ? `On ${(page.data as Data).menuLabel || (page.data as Data).title}` : (r.type === "post" && shelfOf(d, rows)) || String((r.type === "page" && d.title) || d.kind || d.place || d.text || d.topic || ""); };
 const pictureOf = (r: Row) => { const d = r.data as Data; return ((d.image ?? d.logo ?? (d.shots as Shot[] | undefined)?.[0] ?? (d.images as Shot[] | undefined)?.[0]) as Shot | undefined)?.src; };
 
 export function Studio({ bundled }: { bundled: readonly Entry[] }) {
@@ -38,7 +40,9 @@ export function Studio({ bundled }: { bundled: readonly Entry[] }) {
       if (now === "owner") {
         const found = await store.list();
         // The first visit moves everything the site already shows into the database.
-        setRows(found.length ? found : await store.fill(bundled).then((r) => { void store.publish(); return r; }));
+        // Later, a new version of the site can bring a screen that has nothing saved yet.
+        const missing = found.length ? bundled.filter((b) => TYPES.some((t) => t.id === b.type && t.single) && !found.some((r) => r.type === b.type)) : bundled;
+        setRows(missing.length ? [...found, ...(await store.fill(missing).then((r) => { void store.publish(); return r; }))] : found);
       }
       setAccess(now);
     } catch (e) {
@@ -59,8 +63,12 @@ export function Studio({ bundled }: { bundled: readonly Entry[] }) {
 }
 
 function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row[]; setRows(update: (rows: readonly Row[] | null) => readonly Row[]): void }) {
-  const [typeId, editing] = useHash().split("/");
-  const type = TYPES.find((t) => t.id === typeId) ?? TYPES[0]!;
+  const [typeId, editing, given] = useHash().split("/");
+  const start = useMemo(() => (typeId === "section" && given ? { page: given } : undefined), [typeId, given]);
+  const [unread, setUnread] = useState(0);
+  useEffect(() => { store.messages().then((all) => setUnread(all.filter((m) => !m.read).length), () => {}); }, [store]);
+  const inbox = typeId === "messages";
+  const type = TYPES.find((t) => t.id === typeId) ?? typeOf("project");
   const mine = useMemo(() => rows.filter((r) => r.type === type.id).sort((a, b) => a.position - b.position || a.slug.localeCompare(b.slug)), [rows, type.id]);
   const row = type.single ? mine[0] : mine.find((r) => r.id === editing);
   const [note, setNote] = useState<{ text: string; bad?: boolean } | null>(null);
@@ -89,9 +97,9 @@ function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row
     return () => clearTimeout(t);
   }, [note]);
 
-  const move = async (r: Row, by: -1 | 1) => {
+  const reorder = async (ids: readonly string[]) => {
     if (reordering.current) return;
-    const changes = moved(mine, r.id, by);
+    const changes = renumbered(mine, ids);
     if (!changes.length) return;
     reordering.current = true;
     const before = rows;
@@ -106,6 +114,7 @@ function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row
     }
     reordering.current = false;
   };
+  const sortable = useSortable(mine.map((r) => r.id), reorder);
 
   const download = () => {
     const copy = rows.map(({ type: t, slug, position, status, data }) => ({ type: t, slug, position, status, data }));
@@ -118,7 +127,13 @@ function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row
     <div className={styles.desk}>
       <nav className={styles.side} aria-label="Studio">
         <a href="#project" className={styles.home}>Studio</a>
-        <ul>{TYPES.map((t) => <li key={t.id}><a href={`#${t.id}`} aria-current={t.id === type.id ? "page" : undefined}>{t.name}{!t.single && <small>{rows.filter((r) => r.type === t.id).length}</small>}</a></li>)}</ul>
+        <ul><li><a href="#messages" aria-current={inbox ? "page" : undefined}>Messages{unread > 0 && <small>{unread} new</small>}</a></li></ul>
+        {[["The design", DESIGN_TYPES], ["The content", TYPES.filter((t) => !t.design)]].map(([name, types]) => (
+          <div key={name as string}>
+            <h2>{name as string}</h2>
+            <ul>{(types as typeof TYPES).map((t) => <li key={t.id}><a href={`#${t.id}`} aria-current={!inbox && t.id === type.id ? "page" : undefined}>{t.name}{!t.single && <small>{rows.filter((r) => r.type === t.id).length}</small>}</a></li>)}</ul>
+          </div>
+        ))}
         <div className={styles.foot}>
           <a href="/" target="_blank" rel="noreferrer">See the site</a>
           <button type="button" onClick={download}>Download a copy</button>
@@ -127,14 +142,14 @@ function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row
       </nav>
       <main ref={main} className={styles.main}>
         {note && <p role={note.bad ? "alert" : "status"} className={note.bad ? styles.errors : styles.toast}>{note.text}</p>}
-        {editing || type.single ? (
+        {inbox ? <Messages store={store} onUnread={setUnread} /> : editing || type.single ? (
           row || editing === "new" ? (
             <>
               {!type.single && <p className={styles.back}><a href={`#${type.id}`}>All {type.name.toLowerCase()}</a>{row?.status === "published" && type.addressed && <a href={type.id === "page" ? hrefOf(row.slug) : type.addressed + row.slug} target="_blank" rel="noreferrer">See it on the site</a>}</p>}
               <EntryForm
-                key={`${type.id}/${row?.id ?? "new"}`} type={type} row={row} rows={rows} store={store} tools={tools}
+                key={`${type.id}/${row?.id ?? "new"}`} type={type} row={row} start={start} rows={rows} store={store} tools={tools}
                 onSaving={() => setNote(null)}
-                onSaved={(saved, text) => { setRows((all) => [...(all ?? []).filter((r) => r.id !== saved.id), saved]); setNote({ text }); if (location.hash === `#${type.id}/new`) location.replace(`#${type.id}/${saved.id}`); }}
+                onSaved={(saved, text) => { setRows((all) => [...(all ?? []).filter((r) => r.id !== saved.id), saved]); setNote({ text }); if (location.hash.startsWith(`#${type.id}/new`)) location.replace(`#${type.id}/${saved.id}`); }}
                 onRemoved={(gone) => { setRows((all) => (all ?? []).filter((r) => r.id !== gone.id)); setNote({ text: `${nameOf(gone)} is deleted.` }); location.replace(`#${type.id}`); }}
               />
             </>
@@ -144,13 +159,14 @@ function Desk({ store, rows, setRows }: { store: StudioStore; rows: readonly Row
             <header className={styles.top}><div><h1>{type.name}</h1><p>{type.about}</p></div>{!type.fixed && <a className="btn" href={`#${type.id}/new`}>New {type.one}</a>}</header>
             {mine.length === 0 && <p>Nothing here yet. Your first {type.one} starts with the button above.</p>}
             <ul className={styles.list}>
-              {mine.map((r, i) => {
+              {sortable.order.map((id) => {
+                const r = mine.find((x) => x.id === id)!;
                 const picture = pictureOf(r);
                 const detail = detailOf(r, rows);
                 return (
-                  <li key={r.id}>
+                  <li key={r.id} {...sortable.item(r.id)}>
+                    {!type.fixed && mine.length > 1 && sortable.grip(r.id, nameOf(r))}
                     <a href={`#${type.id}/${r.id}`}>{picture ? <img src={picture} alt="" loading="lazy" /> : <span className={styles.blank} aria-hidden="true" />}<span><b dir="auto">{nameOf(r)}</b>{detail && <small dir="auto">{detail}</small>}</span>{r.status === "draft" && <em>Draft</em>}</a>
-                    {!type.fixed && <span className={styles.arrows}><button type="button" aria-label={`Move ${nameOf(r)} up`} disabled={!i} onClick={() => move(r, -1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg></button><button type="button" aria-label={`Move ${nameOf(r)} down`} disabled={i === mine.length - 1} onClick={() => move(r, 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button></span>}
                   </li>
                 );
               })}

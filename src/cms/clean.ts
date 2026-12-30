@@ -1,3 +1,4 @@
+import { TEXT } from "@/i18n/text";
 import type { Field } from "./fields";
 
 type Json = Record<string, unknown>;
@@ -42,8 +43,30 @@ function value(field: Field, v: unknown): unknown {
     case "images": return list(v).map(image).filter(Boolean);
     case "file": { const src = isObject(v) ? safeUrl(v.src) : ""; return src ? { src, name: text((v as Json).name) } : undefined; }
     case "videos": return list(v).map(clip).filter(Boolean);
+    case "color": return /^#[0-9a-f]{6}$/i.test(text(v)) ? text(v) : "";
+    case "parts": return list(v).filter(isObject).filter((p) => text(p.id)).map((p) => ({ id: text(p.id), hidden: p.hidden === true }));
+    case "scene": return scene(v);
+    case "words": return rewrites(v);
     case "items": return list(v).filter(isObject).map((item) => clean(field.fields, item)).filter((item) => field.fields.every((f) => !f.required || !isEmpty(item[f.name])));
   }
+}
+
+/** Fractions of the painting, kept inside it. */
+const within = (v: unknown, least: number, most: number) => Math.min(most, Math.max(least, Number(v)));
+function scene(v: unknown) {
+  const from = isObject(v) ? v : {};
+  const spot = (a: unknown) => (isObject(a) && ["x", "y", "w", "h"].every((k) => Number.isFinite(Number(a[k])) && a[k] !== null) ? { x: within(a.x, 0, 1652), y: within(a.y, 0, 921), w: within(a.w, 20, 1672), h: within(a.h, 20, 941) } : undefined);
+  const t = from.title;
+  return {
+    title: isObject(t) && Number.isFinite(Number(t.x)) && Number.isFinite(Number(t.y)) ? { x: within(t.x, 0, 0.7), y: within(t.y, 0.08, 0.75) } : undefined,
+    areas: Object.fromEntries(Object.entries(isObject(from.areas) ? from.areas : {}).flatMap(([slug, a]) => { const area = spot(a); return area ? [[slug, area]] : []; })),
+  };
+}
+
+function rewrites(v: unknown) {
+  const from = isObject(v) ? v : {};
+  const of = (lang: "en" | "ar") => Object.fromEntries(Object.entries(isObject(from[lang]) ? from[lang] : {}).filter(([k, t]) => k in TEXT[lang] && typeof t === "string" && t.trim()));
+  return { en: of("en"), ar: of("ar") };
 }
 
 const isEmpty = (v: unknown) => v === undefined || v === "" || (Array.isArray(v) && !v.length);

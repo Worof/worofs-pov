@@ -68,6 +68,20 @@ describe("who can do what", () => {
     const flood = async () => { for (let i = 0; i < 25; i++) await as("anon", null, `insert into public.subscribers(email) values ('bot${i}@example.com')`); };
     await expect(flood()).rejects.toThrow(/Too many/);
   });
+  it("lets anyone leave a message, and nobody but the owner read it", async () => {
+    const leave = (email: string, message = "Hello") => as("anon", null, `insert into public.messages(name, email, message, about) values (' Reader ', '${email}', '${message}', '')`);
+    await leave("Friend@Example.com");
+    await expect(leave("not an email")).rejects.toThrow();
+    await expect(leave("a@b.co", " ")).rejects.toThrow();
+    for (const sql of ["select * from public.messages", "delete from public.messages", "update public.messages set read = true", "insert into public.messages(name, email, message, read) values ('a', 'a@b.co', 'x', true)"]) await expect(as("anon", null, sql)).rejects.toThrow();
+    expect(await as("authenticated", OTHER, "select * from public.messages")).toEqual([]);
+    expect(await as("authenticated", OTHER, "update public.messages set read = true returning id")).toEqual([]);
+    expect(await as("authenticated", OTHER, "delete from public.messages returning id")).toEqual([]);
+    await expect(as("authenticated", OTHER, "update public.messages set message = 'changed'")).rejects.toThrow();
+    expect((await db.query("select name, email, read from public.messages")).rows).toEqual([{ name: "Reader", email: "friend@example.com", read: false }]);
+    for (let i = 0; i < 4; i++) await leave("friend@example.com");
+    await expect(leave("friend@example.com")).rejects.toThrow(/Too many/);
+  });
   it("lets the owner do everything", async () => {
     await db.exec(`insert into auth.users(id, email, email_confirmed_at) values ('${OWNER}', 'worofyousef@gmail.com', now())`);
     expect(await as("authenticated", OWNER, "select slug from public.entries")).toHaveLength(2);
@@ -76,5 +90,7 @@ describe("who can do what", () => {
     expect(await as("authenticated", OWNER, "delete from public.entries where slug = 'secret' returning slug")).toHaveLength(1);
     expect(await as("authenticated", OWNER, "select email from public.subscribers where email = 'reader@example.com'")).toHaveLength(1);
     expect(await as("authenticated", OWNER, "delete from public.subscribers where email = 'reader@example.com' returning id")).toHaveLength(1);
+    expect(await as("authenticated", OWNER, "update public.messages set read = true returning id")).toHaveLength(5);
+    expect(await as("authenticated", OWNER, "delete from public.messages returning id")).toHaveLength(5);
   });
 });

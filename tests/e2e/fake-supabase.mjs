@@ -7,6 +7,7 @@ const PASSWORD = "correct horse battery";
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const TOKEN = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub: OWNER.id, role: "authenticated", exp: 4102444800 })}.${b64("signature")}`;
 let rows = [];
+let messages = [];
 const files = new Map();
 
 createServer(async (req, res) => {
@@ -43,6 +44,16 @@ createServer(async (req, res) => {
     }
     if (req.method === "PATCH") { rows = rows.map((r) => (r.id === id ? { ...r, ...json() } : r)); return reply(rows.filter((r) => r.id === id)); }
     if (req.method === "DELETE") { const gone = rows.filter((r) => r.id === id); rows = rows.filter((r) => r.id !== id); return reply(gone); }
+  }
+
+  if (url.pathname === "/rest/v1/messages") {
+    const id = url.searchParams.get("id")?.replace("eq.", "");
+    if (req.method === "POST") { messages.unshift({ id: randomUUID(), read: false, created_at: new Date().toISOString(), ...json() }); return send(201); }
+    if (!owner) return send(401, { code: "42501", message: "row-level security" });
+    if (req.method === "PATCH") messages = messages.map((m) => (m.id === id ? { ...m, ...json() } : m));
+    const found = messages.filter((m) => !id || m.id === id);
+    if (req.method === "DELETE") messages = messages.filter((m) => m.id !== id);
+    return send(200, found);
   }
 
   const file = /^\/storage\/v1\/object\/(?:public\/)?media\/(.+)$/.exec(url.pathname)?.[1];

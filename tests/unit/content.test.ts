@@ -10,10 +10,10 @@ import { categoryHref, parseFilter } from "@/features/projects/filter";
 import { AREAS } from "@/features/scene/hotspots";
 import { content } from "@/repositories";
 
-const { projects: projectRepository, issues: issueRepository, pages: pageRepository, profile: profileRepository, scene: sceneRepository, services } = content("en");
+const { projects: projectRepository, issues: issueRepository, pages: pageRepository, profile: profileRepository, scene: sceneRepository, services, frame } = content("en");
 
 const all = entries as Entry[];
-const [projects, categories, issues, hotspots, menu] = await Promise.all([projectRepository.all(), projectRepository.categories(), issueRepository.all(), sceneRepository.hotspots(), pageRepository.menu()]);
+const [projects, categories, issues, hotspots, { menu }] = await Promise.all([projectRepository.all(), projectRepository.categories(), issueRepository.all(), sceneRepository.hotspots(), frame.header()]);
 
 describe("the content that ships with the site", () => {
   it("is complete by the studio's own rules", () => expect(all.flatMap((e) => problems(typeOf(e.type).fields, e.data).map((p) => `${e.type}/${e.slug}: ${p}`))).toEqual([]));

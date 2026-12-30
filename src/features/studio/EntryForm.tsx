@@ -2,7 +2,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { problems, slugify } from "@/cms/clean";
 import type { EntryStatus, EntryType } from "@/cms/fields";
-import { BUILT_IN, RESERVED } from "@/domain/page";
+import { BUILT_IN, hrefOf, RESERVED } from "@/domain/page";
+import { Contrast } from "./Contrast";
+import { Live } from "./Live";
+import { PartsEditor } from "./PartsEditor";
+import { SceneEditor } from "./SceneEditor";
+import { WordsEditor, type Texts } from "./WordsEditor";
 import { Arabic, tidy } from "./Arabic";
 import { Fields, type Tools } from "./fields";
 import { freeSlug, positionFor } from "./order";
@@ -15,6 +20,8 @@ import { keep, forget, recall } from "./working-copy";
 interface Props {
   type: EntryType;
   row?: Row;
+  /** What a new entry already knows, such as the page a section was added from. */
+  start?: Record<string, unknown>;
   rows: readonly Row[];
   store: StudioStore;
   tools: Tools;
@@ -29,9 +36,9 @@ interface Work {
 
 const title = (data: Record<string, unknown>) => (typeof data.title === "string" ? data.title.trim() : "");
 
-export function EntryForm({ type, row, rows, store, tools, onSaving, onSaved, onRemoved }: Props) {
+export function EntryForm({ type, row, start, rows, store, tools, onSaving, onSaved, onRemoved }: Props) {
   const key = `${type.id}/${row?.id ?? "new"}`;
-  const stored = useMemo<Work>(() => ({ slug: row?.slug ?? "", data: (row?.data as Work["data"]) ?? {} }), [row]);
+  const stored = useMemo<Work>(() => ({ slug: row?.slug ?? "", data: (row?.data as Work["data"]) ?? start ?? {} }), [row, start]);
   const [work, setWork] = useState<Work>(() => recall<Work>(key) ?? stored);
   const [restored, setRestored] = useState(() => recall<Work>(key) !== null);
   const [busy, setBusy] = useState(false);
@@ -79,6 +86,10 @@ export function EntryForm({ type, row, rows, store, tools, onSaving, onSaved, on
     }
   };
 
+  const inMenu = (Array.isArray(work.data.menu) ? work.data.menu : []) as { href?: string }[];
+  const addable = type.id === "header" ? tools.options("page").filter((p) => rows.some((r) => r.type === "page" && r.slug === p.value && r.status === "published") && !inMenu.some((l) => l.href === hrefOf(p.value))) : [];
+  const put = (name: string, value: unknown) => setWork((w) => ({ ...w, data: { ...w.data, [name]: value } }));
+
   const remove = async () => {
     if (!row) return;
     setBusy(true);
@@ -108,6 +119,17 @@ export function EntryForm({ type, row, rows, store, tools, onSaving, onSaved, on
       <h1 dir="auto">{type.single ? type.name : title(work.data) || (row ? row.slug : `New ${type.one}`)}</h1>
       {restored && dirty && <p className={styles.notice}>These are unsaved changes from last time. <button type="button" onClick={() => { setWork(stored); setRestored(false); }}>Discard them</button></p>}
       {errors.length > 0 && <div ref={alert} role="alert" tabIndex={-1} className={styles.errors}><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></div>}
+      {type.id === "look" && <Contrast data={work.data} />}
+      {(type.id === "header" || type.id === "footer") && <Live type={type.id} data={work.data} rows={rows} />}
+      {type.id === "header" && addable.length > 0 && (
+        <div className={styles.field}>
+          <label htmlFor="add-page">Add one of your pages to the menu</label>
+          <select id="add-page" value="" onChange={(e) => { const page = addable.find((p) => p.value === e.target.value); if (page) put("menu", [...inMenu, { label: page.label, href: hrefOf(page.value) }]); }}><option value="">Choose a page</option>{addable.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}</select>
+        </div>
+      )}
+      {type.id === "hero" && <SceneEditor data={work.data} objects={tools.options("hotspot")} onChange={(scene) => put("scene", scene)} />}
+      {type.id === "words" && <WordsEditor value={{ en: {}, ar: {}, ...(work.data.texts as Partial<Texts>) }} onChange={(lang, k, text) => setWork((w) => { const texts = { en: {}, ar: {}, ...(w.data.texts as Partial<Texts>) } as Texts; return { ...w, data: { ...w.data, texts: { ...texts, [lang]: { ...texts[lang], [k]: text } } } }; })} />}
+      {type.id === "page" && row && <PartsEditor page={row.slug} value={work.data.parts} rows={rows} onChange={(parts) => put("parts", parts)} />}
       <Fields fields={type.fields} value={work.data} onChange={(update) => setWork((w) => ({ ...w, data: update(w.data) }))} tools={tools} />
       <Arabic type={type} data={work.data} onChange={(update) => setWork((w) => ({ ...w, data: update(w.data) }))} />
       {type.addressed && !builtIn && (

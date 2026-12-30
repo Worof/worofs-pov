@@ -12,10 +12,8 @@
       "now": "These days I look after the brand and marketing of Muzdan, a jewellery label, create content at ArabyAds, freelance on Nafezly, and train in building AI agents at ITIDA.",
       "languages": "I work in Arabic, my first language, and in English. My French holds a conversation, and my German is just starting.",
       "tagline": "Marketing, AI, engineering, and everything in between.",
-      "homeIntro": "I’m Worof Ahmed, an Egyptian engineer who writes, leads creative teams and builds AI. I’m everything, and everything in between. Point at my things to look around.",
       "storyTitle": "I studied how machines take instructions. Then I got curious about how people do.",
       "story": "My degree is in computer and control systems. My first writing job was explaining solar energy in plain words. Since then I’ve written for Gulf audiences, led a content team across 200+ brands, and built a barista who speaks Egyptian Arabic.\n\nIt sounds like several careers. To me it’s one question: what do people need, and what’s the clearest way to give it to them?",
-      "footerLine": "Warning: working with me may cause actual engagement.",
       "linkedin": "https://www.linkedin.com/in/worof-ahmed-%F0%9F%8D%89-a8301b215/",
       "github": "https://github.com/Worof",
       "instagram": "https://www.instagram.com/worof_eyes",
@@ -57,7 +55,6 @@
       "title": "Worof’s POV",
       "intro": "",
       "menuLabel": "Home",
-      "inMenu": true,
       "description": "The portfolio of Worof Ahmed: an Egyptian computer engineer who writes, leads creative teams, and builds AI and data systems."
     }
   },
@@ -70,7 +67,6 @@
       "title": "Everything, and everything in between",
       "intro": "I’m Worof, an Egyptian girl from Disuq, a city that lives by the Nile. I grew up beside that river, and it taught me how to look at things: slowly, from both banks, until the light changes.\n\nI love making things, and I love the moment before I know how. Some weeks it’s a page for a product. Some weeks it’s a handful of AI agents learning to work together.\n\nMy job title bends the way the river does. The water stays the same: find the question, listen for what it needs, build the clearest answer.",
       "menuLabel": "About",
-      "inMenu": true,
       "description": "How Worof Ahmed went from computer engineering to leading content teams and building AI."
     }
   },
@@ -83,7 +79,6 @@
       "title": "Everything on my laptop",
       "intro": "Everything here is code: apps, agents, models and the odd shell. Each one started with a question, so that’s where each page starts too.",
       "menuLabel": "Work",
-      "inMenu": true,
       "description": "Full-stack apps, AI agents, machine learning and data science projects by Worof Ahmed."
     }
   },
@@ -96,7 +91,6 @@
       "title": "Brewed in two languages, directed till the last sip",
       "intro": "I write with strategy, direct with intent, and deliver in Arabic and English. Some of this was briefed. Some of it I couldn’t help.",
       "menuLabel": "Creative",
-      "inMenu": true,
       "description": "Product pages, Gulf Arabic content, SEO articles, films made with AI, case studies, campaigns, essays and photographs by Worof Ahmed."
     }
   },
@@ -109,7 +103,6 @@
       "title": "What’s in the cup",
       "intro": "The parts of me that don’t fit on a CV but end up in the work anyway.",
       "menuLabel": "Life",
-      "inMenu": true,
       "description": "Coffee, photography, the river and the other things Worof Ahmed loves."
     }
   },
@@ -122,7 +115,6 @@
       "title": "Pens, papers and PyTorch",
       "intro": "My desk, sorted by what I’m trying to do. Pick up a paper and move it if it’s in your way.",
       "menuLabel": "Tools",
-      "inMenu": true,
       "description": "The languages, frameworks and creative tools Worof Ahmed works with."
     }
   },
@@ -135,7 +127,6 @@
       "title": "The blog, shelf by shelf",
       "intro": "Newsletter issues, engineering stories, campaigns taken apart, and the research behind them. Pick a shelf.",
       "menuLabel": "Blog",
-      "inMenu": true,
       "description": "Worof’s POV blog: newsletter issues, engineering, marketing, AI, research papers and case studies."
     }
   },
@@ -4781,7 +4772,6 @@
       "title": "Bring me the messy version",
       "intro": "A half-idea, a page nobody reads, a hundred tabs of data, a brand that sounds like everyone else. I write, design the plan, direct the film or build the thing, in Arabic and in English.",
       "menuLabel": "Work with me",
-      "inMenu": true,
       "description": "Services and consultations by Worof Ahmed: brand and content strategy, Arabic and English copy, SEO, AI-directed films, AI agents, web apps and marketing data."
     }
   },
@@ -5012,6 +5002,128 @@
         "muzdan-films",
         "planner"
       ]
+    }
+  },
+  {
+    "type": "header",
+    "slug": "site",
+    "position": 10,
+    "status": "published",
+    "data": {
+      "first": "Worof’s",
+      "second": "POV",
+      "menu": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Work with me",
+          "href": "/services"
+        },
+        {
+          "label": "Work",
+          "href": "/work"
+        },
+        {
+          "label": "Creative",
+          "href": "/creative"
+        },
+        {
+          "label": "Life",
+          "href": "/life"
+        },
+        {
+          "label": "Tools",
+          "href": "/tools"
+        },
+        {
+          "label": "Blog",
+          "href": "/pov"
+        },
+        {
+          "label": "Newsletter",
+          "href": "/newsletter"
+        }
+      ],
+      "github": "https://github.com/Worof"
+    }
+  },
+  {
+    "type": "hero",
+    "slug": "site",
+    "position": 10,
+    "status": "published",
+    "data": {
+      "title": "Worof’s POV",
+      "tagline": "Marketing, AI, engineering, and everything in between.",
+      "start": "Press start",
+      "intro": "I’m Worof Ahmed, an Egyptian engineer who writes, leads creative teams and builds AI. I’m everything, and everything in between. Point at my things to look around."
+    }
+  },
+  {
+    "type": "footer",
+    "slug": "site",
+    "position": 10,
+    "status": "published",
+    "data": {
+      "title": "Warning: working with me may cause actual engagement.",
+      "email": "worofyousef@gmail.com",
+      "columns": [
+        {
+          "title": "",
+          "menu": false,
+          "links": [
+            {
+              "label": "LinkedIn",
+              "href": "https://www.linkedin.com/in/worof-ahmed-%F0%9F%8D%89-a8301b215/"
+            },
+            {
+              "label": "GitHub",
+              "href": "https://github.com/Worof"
+            },
+            {
+              "label": "Instagram",
+              "href": "https://www.instagram.com/worof_eyes"
+            },
+            {
+              "label": "SugarFreeTalks",
+              "href": "https://sugarfreetalks.blogspot.com/?writer=WOROF"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "menu": true,
+          "links": []
+        }
+      ],
+      "line": "Marketing, AI, engineering, and everything in between."
+    }
+  },
+  {
+    "type": "words",
+    "slug": "site",
+    "position": 10,
+    "status": "published",
+    "data": {
+      "texts": {
+        "en": {},
+        "ar": {}
+      }
+    }
+  },
+  {
+    "type": "look",
+    "slug": "site",
+    "position": 10,
+    "status": "published",
+    "data": {
+      "headings": "pixel"
     }
   }
 ]

@@ -16,8 +16,9 @@ const CAST = {
 export type Role = keyof typeof CAST;
 export const isRole = (name: string): name is Role => name in CAST;
 
-export function Actor({ role }: { role: Role }) {
-  const { sprite, act, prop } = CAST[role];
+export function Actor({ role, icon }: { role?: Role; icon?: Sprite }) {
+  const { sprite: usual, act, prop } = role ? CAST[role] : { sprite: "star", act: "float", prop: "star" } as const;
+  const sprite = icon ?? usual;
   return (
     <div className={styles.actor} data-act={act} aria-hidden="true">
       <span className={styles.lead}><PixelIcon name={sprite} /></span>

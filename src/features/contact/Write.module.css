@@ -1,0 +1,13 @@
+/* The dialogue box of an old game, on paper. */
+.dialog { margin: auto; padding: 14px; width: min(560px, 100vw - 16px); max-width: none; max-height: calc(100dvh - 16px); border: 0; background: none; color: var(--text); overflow-y: auto; }
+.dialog::backdrop { background: rgb(16 31 49 / 0.72); }
+.dialog[open] { animation: open 0.22s steps(5); } @keyframes open { from { clip-path: inset(48% 0); } to { clip-path: inset(0); } }
+.box { padding: clamp(18px, 4vw, 32px); background: var(--page); box-shadow: var(--frame), 12px 12px 0 var(--coral); display: grid; gap: 14px; margin-bottom: 10px; margin-inline-end: 10px; }
+.box header { display: flex; align-items: center; gap: 16px; } .box header > svg { width: 48px; flex: none; } .box h2 { font-size: clamp(2.1rem, 6vw, 2.9rem); flex: 1; }
+.close { width: 44px; height: 44px; flex: none; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; } .close svg { width: 20px; fill: currentColor; } .close:hover { color: var(--accent-text); }
+.box form { display: grid; gap: 16px; } .box form > label { display: grid; gap: 5px; font-weight: 600; }
+.box :is(input, textarea) { width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; font-weight: 400; color: var(--text); background: var(--raise); border: 2px solid var(--line); border-radius: 0; } .box textarea { resize: vertical; line-height: 1.55; }
+.box input[data-lang="ar"]:placeholder-shown { text-align: right; }
+.box .trap { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.failed { padding: 10px 14px; background: var(--blush); color: #101f31; } .failed a { color: inherit; font-weight: 600; }
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; } .end small { flex: 1 1 220px; color: var(--soft); font-size: 0.9375rem; } .end button:disabled { opacity: 0.6; }

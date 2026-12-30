@@ -3,6 +3,8 @@
 import { useId, useRef, useState } from "react";
 import type { Field, Option } from "@/cms/fields";
 import type { Clip, Paper, Shot } from "@/domain/media";
+import { ORIGINAL } from "./Contrast";
+import { useSortableList } from "./sortable";
 import { StudioError, type Uploader, type VideoUploader } from "./store";
 import styles from "./studio.module.css";
 
@@ -54,23 +56,12 @@ function Control({ field: f, value, onChange, tools }: Props & { field: Field })
       const options = tools.options(f.to);
       return group(options.length ? <div className={styles.choices}>{options.map((o) => <label key={o.value} className={styles.check}><input type="checkbox" checked={chosen.includes(o.value)} onChange={(e) => onChange(e.target.checked ? [...chosen, o.value] : chosen.filter((x) => x !== o.value))} />{o.label}</label>)}</div> : <p className={styles.help}>There are none yet.</p>);
     }
-    case "items": {
-      const items = arr<Json>(value);
-      const swap = (i: number, j: number) => onChange(items.map((x, k) => (k === i ? items[j]! : k === j ? items[i]! : x)));
-      return group(<>
-        {items.map((item, i) => (
-          <div key={i} className={styles.item}>
-            <Fields fields={f.fields} value={item} onChange={(update) => onChange((now: unknown) => arr<Json>(now).map((x, j) => (j === i ? update(x) : x)))} tools={tools} />
-            <div className={styles.tools}>
-              <button type="button" disabled={!i} onClick={() => swap(i, i - 1)}>Move up</button>
-              <button type="button" disabled={i === items.length - 1} onClick={() => swap(i, i + 1)}>Move down</button>
-              <button type="button" onClick={() => onChange(items.filter((_, j) => j !== i))}>Remove {f.itemName}</button>
-            </div>
-          </div>
-        ))}
-        <button type="button" className={styles.add} onClick={() => onChange([...items, {}])}>Add a {f.itemName}</button>
-      </>);
-    }
+    case "parts": case "scene": case "words":
+      return null; // drawn by the entry’s own screen
+    case "color":
+      return <ColorInput id={id} label={f.label} original={ORIGINAL[f.name]} value={str(value)} onChange={onChange as Change<string>} />;
+    case "items":
+      return group(<ItemsInput field={f} value={arr<Json>(value)} onChange={onChange as Change<Json[]>} tools={tools} />);
   }
 
   return (
@@ -85,6 +76,36 @@ function Control({ field: f, value, onChange, tools }: Props & { field: Field })
       {f.kind === "select" && <select id={id} aria-describedby={help} value={str(value) || f.options[0]?.value} onChange={(e) => onChange(e.target.value)}>{f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>}
       {f.kind === "ref" && <select id={id} aria-describedby={help} value={str(value)} onChange={(e) => onChange(e.target.value)}><option value="">{f.required ? "Choose one" : "None"}</option>{tools.options(f.to).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>}
       {f.kind === "markdown" && <MarkdownInput id={id} value={str(value)} onChange={onChange as Change<string>} tools={tools} />}
+    </div>
+  );
+}
+
+/** A list of small forms, such as menu links or the parts of a story. */
+function ItemsInput({ field: f, value: items, onChange, tools }: Props<Json[]> & { field: Extract<Field, { kind: "items" }> }) {
+  const { rows, item, grip, remove } = useSortableList(items, onChange as (next: Json[]) => void);
+  const nameOf = (x: Json, i: number) => str(x.title) || str(x.label) || `${f.itemName} ${i + 1}`;
+  return (
+    <>
+      {rows.map(({ key, index: i, value: x }) => (
+        <div key={key} {...item(key)} className={styles.item} data-row={f.fields.every((x) => x.kind === "text" || x.kind === "url") || undefined}>
+          {items.length > 1 && grip(key, nameOf(x, i))}
+          <div>
+            <Fields fields={f.fields} value={x} onChange={(update) => onChange((now) => arr<Json>(now).map((y, j) => (j === i ? update(y) : y)))} tools={tools} />
+            <div className={styles.tools}><button type="button" onClick={() => remove(key)}>Remove {f.itemName}</button></div>
+          </div>
+        </div>
+      ))}
+      <button type="button" className={styles.add} onClick={() => onChange([...items, {}])}>Add a {f.itemName}</button>
+    </>
+  );
+}
+
+function ColorInput({ id, label, original, value, onChange }: { id: string; label: string; original?: string; value: string; onChange: Change<string> }) {
+  return (
+    <div className={styles.color}>
+      <label htmlFor={id}>{label}</label>
+      <input id={id} type="color" data-empty={!value || undefined} value={value || original || "#ffffff"} onChange={(e) => onChange(e.target.value)} />
+      {value ? <><code>{value}</code><button type="button" className={styles.plain} onClick={() => onChange("")}>Back to the original<span className="sr">: {label}</span></button></> : <small>Original</small>}
     </div>
   );
 }
@@ -108,10 +129,12 @@ function useUpload(upload: Uploader) {
 }
 
 function Picker({ label, multiple, accept = "image/*", busy, onFiles }: { label: string; multiple?: boolean; accept?: string; busy: boolean; onFiles(files: File[]): void }) {
+  const [over, setOver] = useState(false);
+  const what = multiple ? "them" : "it";
   return (
-    <label className={styles.picker} data-busy={busy || undefined}>
+    <label className={styles.picker} data-busy={busy || undefined} data-over={over || undefined} onDragEnter={() => setOver(true)} onDragLeave={() => setOver(false)} onDrop={() => setOver(false)}>
       <input type="file" accept={accept} multiple={multiple} disabled={busy} onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ""; if (files.length) onFiles(files); }} />
-      {busy ? "Uploading…" : label}
+      {busy ? "Uploading…" : <>{label} <small>or drop {what} here</small></>}
     </label>
   );
 }
@@ -144,17 +167,19 @@ function Caption<T extends Shot | Clip>({ of, onChange, named }: { of: T; onChan
 function ImagesInput({ value: shots, onChange, tools }: Props<Shot[]>) {
   const { busy, error, run } = useUpload(tools.upload);
   const set = (i: number, shot: Shot) => onChange(shots.map((s, j) => (j === i ? shot : s)));
+  const { rows, item, grip, move, remove } = useSortableList(shots, onChange as (next: Shot[]) => void);
   return (
     <>
-      {shots.map((s, i) => (
-        <div key={s.src + i} className={styles.image}>
-          <img src={s.src} alt="" />
+      {rows.map(({ key, index: i, value: s }) => (
+        <div key={key} {...item(key)} className={styles.image} data-many={shots.length > 1 || undefined}>
+          {shots.length > 1 && grip(key, s.title || s.alt || `image ${i + 1}`)}
+          <img src={s.src} alt="" draggable={false} />
           <div>
             <Alt shot={s} onChange={(x) => set(i, x)} />
             <Caption of={s} named onChange={(x) => set(i, x)} />
             <div className={styles.tools}>
-              {i > 0 && <button type="button" onClick={() => onChange([s, ...shots.filter((_, j) => j !== i)])}>Make first</button>}
-              <button type="button" onClick={() => onChange(shots.filter((_, j) => j !== i))}>Remove</button>
+              {i > 0 && <button type="button" onClick={() => move(i, 0)}>Make first</button>}
+              <button type="button" onClick={() => remove(key)}>Remove</button>
             </div>
           </div>
         </div>
@@ -202,15 +227,17 @@ function VideosInput({ value: clips, onChange, tools }: Props<Clip[]>) {
     }
     setBusy(false);
   };
+  const { rows, item, grip, remove } = useSortableList(clips, onChange as (next: Clip[]) => void);
   return (
     <>
-      {clips.map((c, i) => (
-        <div key={c.src} className={styles.image}>
+      {rows.map(({ key, index: i, value: c }) => (
+        <div key={key} {...item(key)} className={styles.image} data-many={clips.length > 1 || undefined}>
+          {clips.length > 1 && grip(key, c.title || `video ${i + 1}`)}
           {c.poster ? <img src={c.poster} alt="" /> : <span />}
           <div>
             <label className={styles.alt}>Name of the video<input dir="auto" value={c.title} onChange={(e) => onChange(clips.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} /></label>
             <Caption of={c} onChange={(next) => onChange(clips.map((x, j) => (j === i ? next : x)))} />
-            <div className={styles.tools}><button type="button" onClick={() => onChange(clips.filter((_, j) => j !== i))}>Remove</button></div>
+            <div className={styles.tools}><button type="button" onClick={() => remove(key)}>Remove</button></div>
           </div>
         </div>
       ))}

@@ -1,29 +1,32 @@
 import { site } from "@/content/site";
 import { ShutterProvider } from "@/features/transition/shutter";
+import { LangProvider } from "@/i18n/context";
 import type { Lang } from "@/i18n/lang";
-import { words } from "@/i18n/words";
 import { content } from "@/repositories";
+import { WriteDialog } from "@/features/contact/Write";
 import { Effects } from "@/features/effects/Effects";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { styleOf } from "./look";
 
 /** The header, footer and page transition around every public page. */
 export async function SiteFrame({ lang, children }: { lang: Lang; children: React.ReactNode }) {
-  const t = words(lang);
-  const { profile, pages: reader } = content(lang);
-  const [s, pages] = await Promise.all([profile.settings(), reader.menu()]);
-  const menu = s.newsletterLink ? [...pages, { href: s.newsletterLink, label: t.newsletter }] : pages;
+  const { profile, frame } = content(lang);
+  const [s, header, footer, look, rewrites, t] = await Promise.all([profile.settings(), frame.header(), frame.footer(), frame.look(), frame.rewrites(), frame.words()]);
+  const style = styleOf(look);
   const person = { "@context": "https://schema.org", "@type": "Person", name: s.name, url: site.url, jobTitle: s.jobTitle, sameAs: [s.linkedin, s.github, s.instagram, s.blog].filter(Boolean) };
   return (
-    <>
+    <LangProvider lang={lang} rewrites={rewrites}>
+      {style && <style>{style}</style>}
       {/* "<" is escaped so no text from the studio can close the script tag. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       <a className="skip" href="#main">{t.skip}</a>
-      <ShutterProvider header={<Header github={s.github} menu={menu} />}>
+      <ShutterProvider header={<Header bar={header} />}>
         <main id="main">{children}</main>
-        <Footer settings={s} menu={menu} />
+        <Footer bar={footer} />
       </ShutterProvider>
+      <WriteDialog email={s.email} />
       <Effects />
-    </>
+    </LangProvider>
   );
 }

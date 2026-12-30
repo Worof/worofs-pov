@@ -188,3 +188,17 @@ test("the services page leads to a call and an email", async ({ page }) => {
   await expect(page.getByRole("link", { name: /^Book a 30-minute call/ }).first()).toHaveAttribute("href", /^https:\/\/calendly\.com\//);
   await expect(page.getByRole("link", { name: /^Ask about this/ }).first()).toHaveAttribute("href", /^mailto:.+subject=/);
 });
+
+test("Write to me opens a pop-up that fits, checks what is typed, and closes", async ({ page }) => {
+  for (const path of ["/about", "/ar/services"]) {
+    await page.goto(path);
+    await page.getByRole("link", { name: path === "/about" ? "Write to me" : "راسلني", exact: true }).first().click();
+    const box = page.getByRole("dialog");
+    await expect(box).toBeVisible();
+    expect(await box.evaluate((d) => { const r = d.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight && d.scrollWidth <= d.clientWidth; })).toBe(true);
+    await box.locator("form button").click();
+    await expect(box.locator("form")).toBeVisible(); // empty: nothing is sent
+    await page.keyboard.press("Escape");
+    await expect(box).toBeHidden();
+  }
+});

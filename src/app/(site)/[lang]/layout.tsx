@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Document } from "@/components/layout/Document";
 import { SiteFrame } from "@/components/layout/SiteFrame";
 import { site } from "@/content/site";
-import { LangProvider } from "@/i18n/context";
 import { isLang, LANGS } from "@/i18n/lang";
 import { content } from "@/repositories";
 
@@ -18,10 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [settings, home] = await Promise.all([profile.settings(), pages.bySlug("home")]);
   return {
     metadataBase: new URL(site.url),
-    title: { default: `${site.name} | ${settings.name}`, template: `%s | ${site.name}` },
+    title: { default: `${settings.siteName} | ${settings.name}`, template: `%s | ${settings.siteName}` },
     description: home?.description,
     authors: [{ name: settings.name }],
-    openGraph: { title: site.name, description: settings.tagline, siteName: site.name, type: "website", locale: lang === "ar" ? "ar_EG" : "en" },
+    openGraph: { title: settings.siteName, description: settings.tagline, siteName: settings.siteName, type: "website", locale: lang === "ar" ? "ar_EG" : "en" },
     twitter: { card: "summary_large_image" },
   };
 }
@@ -29,5 +28,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SiteLayout({ params, children }: Props & { children: React.ReactNode }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  return <Document lang={lang}><LangProvider lang={lang}><SiteFrame lang={lang}>{children}</SiteFrame></LangProvider></Document>;
+  return <Document lang={lang}><SiteFrame lang={lang}>{children}</SiteFrame></Document>;
 }
