@@ -4,6 +4,7 @@ import { readDraft, readTurns, type Piece, type Turn } from "@/domain/assistant"
 import { mostly } from "@/lib/text";
 import { words } from "@/i18n/words";
 import { find, know, terms } from "@/server/assistant/knowledge";
+import { LetterGate } from "@/server/assistant/letter";
 import { LinkGate } from "@/server/assistant/links";
 import { brief } from "@/server/assistant/model";
 import { focus, route } from "@/server/assistant/focus";
@@ -71,6 +72,17 @@ describe("links", () => {
     expect(through("See [Had", "ota](/work/ha", "dota) now")).toBe("See [Hadota](/work/hadota) now");
     expect(through("[x](/ar/work/hadota) [y](https://evil.test) [z](/work/none)")).toBe("[x](/ar/work/hadota) y z");
     expect(through("a [b] c [", "d")).toBe("a [b] c [d");
+  });
+});
+
+describe("an email written into the answer", () => {
+  const through = (parts: string[]) => { const g = new LetterGate(); const text = parts.map((p) => g.push(p)).join(""); const end = g.end(); return { text: text + end.text, letter: end.letter }; };
+  const answer = "Yes, she fits well. She led a team of three to five people.\n\n***\n\n**Draft email to Worof**\nTo: worofyousef@gmail.com\nSubject: Content team lead\n\nHi Worof,\n\nWe are looking for someone to lead a small team.\n\nBest regards,\n[Your name]";
+  it("moves to its card, however the text arrives", () => {
+    for (const parts of [[answer], [...answer], answer.split(/(?<= )/)]) expect(through(parts)).toEqual({ text: "Yes, she fits well. She led a team of three to five people.\n\n\n", letter: { about: "Content team lead", message: "We are looking for someone to lead a small team." } });
+  });
+  it("leaves ordinary answers alone", () => {
+    for (const a of ["She can. To see how, open [Hadota](/work/hadota).\n- One\n- Two", "Email marketing is one of the things she writes about.\nTo be honest, the site doesn’t say.", "نعم"]) expect(through([...a])).toEqual({ text: a, letter: null });
   });
 });
 

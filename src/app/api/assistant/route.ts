@@ -4,6 +4,7 @@ import { isArabic } from "@/lib/text";
 import { content } from "@/repositories";
 import { focus } from "@/server/assistant/focus";
 import { know } from "@/server/assistant/knowledge";
+import { LetterGate } from "@/server/assistant/letter";
 import { LinkGate } from "@/server/assistant/links";
 import { brief, canThink, think } from "@/server/assistant/model";
 import { answerPlainly, reflex } from "@/server/assistant/plain";
@@ -59,15 +60,17 @@ export async function POST(request: Request) {
       const kept = ready.get(seen);
       if (kept && Date.now() - kept.at < 60 * MINUTE) return yield* kept.pieces;
       const pieces: Piece[] = [], began = performance.now(), look = focus(knowledge, turns!);
-      const gate = new LinkGate(knowledge.links);
+      const gate = new LinkGate(knowledge.links), letters = new LetterGate();
       const cards: Piece[] = [];
       try {
         for await (const said of think(brief(knowledge, turns!, page as "en" | "ar", look), look, request.signal)) {
-          if ("text" in said) { const text = gate.push(said.text); if (text) { if (!spoken) console.info(`assistant: ${look.expert}, first words after ${Math.round(performance.now() - began)} ms`); spoken = true; pieces.push({ text }); yield { text }; } }
+          if ("text" in said) { const text = gate.push(letters.push(said.text)); if (text) { if (!spoken) console.info(`assistant: ${look.expert}, first words after ${Math.round(performance.now() - began)} ms`); spoken = true; pieces.push({ text }); yield { text }; } }
           else if (said.tool === "offer_call" && knowledge.settings.booking) cards.push({ call: true });
           else if (said.tool === "write_email") cards.push({ draft: readDraft(said.input, turns!) });
         }
-        const rest = gate.end();
+        const { text: held, letter } = letters.end();
+        const rest = gate.push(held) + gate.end();
+        if (letter && !cards.some((c) => "draft" in c)) cards.unshift({ draft: readDraft(letter, turns!) });
         if (rest) { spoken = true; pieces.push({ text: rest }); yield { text: rest }; }
         if (seen && spoken) ready.set(seen, { at: Date.now(), pieces: [...pieces, ...cards] });
       } catch (e) {
