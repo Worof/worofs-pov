@@ -527,10 +527,12 @@
       "summary": "He asks what you like in Egyptian Arabic, gives you a full recipe, brews with you step by step, and changes the next cup when you tell him this one was bitter.",
       "question": "Good coffee advice sounds like a lab report. What if it sounded like the man who has run the neighbourhood coffee shop for thirty years?",
       "did": [
+        "Studied the market first: who drinks real coffee, what they want, and what the other apps miss",
         "Designed the character, his voice and his manners, all in Egyptian Arabic and right to left",
         "Built a taste engine that picks beans, roast, grind, dose and time, then learns from each rating",
         "Animated him with lip-sync and captions, and wrote voice commands for hands covered in coffee",
-        "Kept most of it on the phone, so it opens without internet"
+        "Kept most of it on the phone, so it opens without internet",
+        "Gave coffee people a place to sit: a timeline, and private tables with group chat"
       ],
       "outcome": "A live app with 33 drinks, 212 voice recordings and 474 automatic checks. The app itself has no packages to install.",
       "stack": [
@@ -576,7 +578,29 @@
           "height": 960
         }
       ],
-      "brands": []
+      "brands": [],
+      "story": [
+        {
+          "title": "Where he came from",
+          "text": "It started as a landing page for a homemade coffee shop in 2022. Then it became a brand strategy called Ghumrah, then a whole barista named Hadota who speaks Egyptian Arabic. I may have a type.\n\n![The 2022 page opens with Would you like some coffee? and a drawn coffee machine](/work/homemade-coffee-opening.webp)\n\n![The Homemade Coffee landing page: Make your favourite coffee at home now, with a drawn pour-over](/work/homemade-coffee-hero.webp)\n\n![Step one on the page: roast your beans](/work/homemade-coffee-roast.webp)\n\n![Step two on the page: grind them](/work/homemade-coffee-grind.webp)\n\nThat’s the 2022 page. Here’s [its code](https://github.com/Worof/Homemade-Coffee-Landing-Page), and here’s [Ghumrah](/work/ghumrah)."
+        },
+        {
+          "title": "The problem was mine first",
+          "text": "Most coffee apps I tried did one of two things. They recommended whatever matched what I’d bought before, or an agent answered after a few shallow questions. Neither told me anything new, and I never felt they were made for anyone in particular.\n\nThen I did the research. Most people who drink real coffee regularly had the same problem. They wanted something that knows their taste, what they love and what they hate, and learns from them over time, so they stop spending time and money on trial and error."
+        },
+        {
+          "title": "The questions before the stack",
+          "text": "A software project is a product like any other. So before I chose the architecture, I had to answer these:\n\n1. What does it offer that the others don’t?\n2. Whose problem is it, exactly? What do they want, and what hurts?\n3. What has already been built for them? What worked, what didn’t, and why?\n4. What were they hoping to find in those apps, and never did?"
+        },
+        {
+          "title": "Why he has a name",
+          "text": "I didn’t want one more agent or chatbot. He has a character and a name, like the coffee shop men in old Egyptian films, so he feels familiar at almost any age.\n\nI also wanted a small community around him. We have coffee groups on Facebook, so why not a place of our own? There’s a timeline, and you can open a table: a group chat where you choose how many seats there are, and who sits with you."
+        },
+        {
+          "title": "Where it is now",
+          "text": "I kept to the SOLID principles as far as I could. After many failed attempts, it’s an MVP I’m fairly happy with. The [README](https://github.com/Worof/Hadota-AI-Barista-App#readme) has the architecture in full, boring detail."
+        }
+      ]
     }
   },
   {
@@ -1419,6 +1443,10 @@
         {
           "title": "The promise",
           "text": "Made for you: the blend is built around your taste, not a one-size-fits-all bag. And fresh by promise, delivered within 72 hours of roasting."
+        },
+        {
+          "title": "The page before it, and the barista after",
+          "text": "It started as a landing page for a homemade coffee shop in 2022. Then it became a brand strategy called Ghumrah, then a whole barista named Hadota who speaks Egyptian Arabic. I may have a type.\n\n![The Homemade Coffee landing page from 2022, with a drawn pour-over](/work/homemade-coffee-hero.webp)\n\nHis app is live now. [Meet Hadota](/work/hadota)."
         }
       ]
     }
@@ -2345,7 +2373,7 @@
     "data": {
       "title": "Homemade Coffee",
       "kind": "A landing page, and my first coffee shop",
-      "year": "2024",
+      "year": "2022",
       "disciplines": [
         "engineering"
       ],
@@ -4430,7 +4458,13 @@
       "title": "Coffee",
       "story": "It started as a landing page for a homemade coffee shop in 2022. Then it became a brand strategy called Ghumrah, then a whole barista named Hadota who speaks Egyptian Arabic. I may have a type.",
       "linkLabel": "Meet Hadota",
-      "linkHref": "/work/hadota"
+      "linkHref": "/work/hadota",
+      "image": {
+        "src": "/work/homemade-coffee-hero.webp",
+        "alt": "The Homemade Coffee landing page I made in 2022",
+        "width": 1200,
+        "height": 563
+      }
     }
   },
   {
@@ -4924,11 +4958,11 @@
       "kind": "service",
       "icon": "robots",
       "title": "Marketing engineer",
-      "text": "I plan AI agents and apps starting from the market. Before any architecture, I want to know who has the problem and what they do about it today.",
+      "text": "A software project is a product like any other. So before I plan an agent or an app, I study who it’s for and why they’d want it.",
       "how": [
         {
           "title": "The market",
-          "text": "Who has the problem, when it happens, and how they solve it now. For Fahman, I mapped the gaps in Arabic reading apps and made the case for selling it to schools."
+          "text": "What does it offer that the others don’t? Whose problem is it, and what hurts? For Hadota, I studied the coffee apps people already had, and what they never found in them."
         },
         {
           "title": "One rule it can’t break",
@@ -4945,6 +4979,7 @@
       ],
       "includes": [],
       "proof": [
+        "hadota",
         "fahman",
         "sales-agents",
         "marketing-assistant"
