@@ -16,11 +16,12 @@ import styles from "./home.module.css";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
-  const [featured, all, settings, photos, brands, issues, hotspots] = await Promise.all([
-    projectRepository.featured(), projectRepository.all(), profileRepository.settings(), profileRepository.photos(), profileRepository.brands(), issueRepository.all(), sceneRepository.hotspots(),
+  const [featured, all, work, creative, settings, photos, brands, issues, hotspots] = await Promise.all([
+    projectRepository.featured(), projectRepository.all(), projectRepository.groups("work"), projectRepository.groups("creative"), profileRepository.settings(), profileRepository.photos(), profileRepository.brands(), issueRepository.all(), sceneRepository.hotspots(),
   ]);
   const latest = issues.find((i) => i.number > 0) ?? issues[0];
   const lang = latest?.lang ?? "ar";
+  const [built, made] = [work, creative].map((groups) => groups.reduce((n, g) => n + g.projects.length, 0)) as [number, number];
   const withShots = all.filter((p) => p.shots[0]);
   return (
     <>
@@ -38,7 +39,11 @@ export default async function Home() {
 
       {featured.length > 0 && (
         <section className="wrap" aria-labelledby="picked">
-          <div className={styles.head}><h2 id="picked" data-fx="wipe">Start with these</h2><ShutterLink href="/work">See all {all.length} projects</ShutterLink></div>
+          <div className={styles.head}><h2 id="picked" data-fx="wipe">Start with these</h2><p className={styles.all}>
+              {/* Counted from what each page really shows, so publishing or hiding something changes the number. */}
+              {built > 0 && <ShutterLink href="/work">{`See ${built === 1 ? "the coding project" : `all ${built} coding projects`}`}</ShutterLink>}
+              {made > 0 && <ShutterLink href="/creative">{`See ${made === 1 ? "the creative one" : `all ${made} creative ones`}`}</ShutterLink>}
+            </p></div>
           <div className={styles.picked}>{featured.slice(0, 5).map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
         </section>
       )}

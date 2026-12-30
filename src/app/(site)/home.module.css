@@ -4,6 +4,7 @@
 .story :global(.btn) { margin-top: 10px; }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 32px; }
 .head h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+.all { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .picked { display: grid; grid-template-columns: repeat(6, 1fr); gap: 56px 34px; }
 .picked > * { grid-column: span 2; }
 .picked > :nth-child(1) { grid-column: span 4; }

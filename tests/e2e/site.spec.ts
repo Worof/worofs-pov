@@ -158,3 +158,13 @@ test("the certificate map can be sailed, by hand and by itself", async ({ page }
   await map.getByRole("button", { name: "Yes", exact: true }).click();
   await expect(map.getByText("Good. Same here.")).toBeVisible();
 });
+
+test("the home page counts what the Work and Creative pages really show", async ({ page }) => {
+  await page.goto("/");
+  const count = async (name: RegExp) => Number((await page.getByRole("link", { name }).textContent())?.match(/\d+/)?.[0]);
+  const built = await count(/coding projects/), made = await count(/creative ones/);
+  await page.goto("/work");
+  await expect(page.getByRole("button", { name: /^Everything/ })).toContainText(String(built));
+  await page.goto("/creative");
+  expect(await page.locator("article").count()).toBe(made);
+});
