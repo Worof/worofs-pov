@@ -1,9 +1,7 @@
-import type { Category, Project } from "@/domain/project";
+import type { Category } from "@/domain/project";
 
 export const parseFilter = (value: string | null | undefined, categories: readonly Category[]): string =>
   categories.some((c) => c.slug === value) ? value! : "all";
 
-export const filterProjects = (projects: readonly Project[], filter: string) =>
-  filter === "all" ? projects : projects.filter((p) => p.disciplines.includes(filter));
-
-export const countBy = (projects: readonly Project[], filter: string) => filterProjects(projects, filter).length;
+/** Where a category lives: a filter on the Work page, or a part of the Creative page. */
+export const categoryHref = (c: Category) => (c.place === "creative" ? `/creative#${c.slug}` : `/work?show=${c.slug}`);

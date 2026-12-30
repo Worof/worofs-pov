@@ -2,6 +2,8 @@ import type { Sprite } from "@/components/ui/sprites";
 
 /** The first match wins, so narrower names come before wider ones. A new tool is a new line. */
 const MATCHES: readonly [RegExp, Sprite][] = [
+  [/banana/i, "banana"], [/notebook ?lm/i, "notebook"], [/deep research/i, "telescope"], [/chat ?gpt/i, "chat"],
+  [/claude code/i, "laptop"], [/claude design/i, "pens"], [/claude docs/i, "papers"], [/claude slides/i, "easel"], [/claude artifacts/i, "crate"], [/claude projects/i, "folder"], [/claude skills/i, "badge"], [/claude in chrome/i, "window"], [/claude/i, "sun"],
   [/multi.?agent|وكلاء/i, "robots"], [/\brag\b|retrieval/i, "book"], [/llm|language model/i, "brain"], [/langgraph/i, "graph"], [/langchain/i, "chain"], [/crew/i, "crew"], [/autogen|chatbot/i, "bots"], [/faiss|vector/i, "finddots"], [/hugging/i, "hug"], [/llama/i, "llama"], [/pytorch|torch/i, "flame"], [/tensorflow/i, "cubes"], [/keras|neural/i, "layers"],
   [/python/i, "snake"], [/pandas/i, "panda"], [/numpy/i, "grid"], [/scikit|sklearn/i, "scatter"], [/matplotlib|plot/i, "linechart"], [/seaborn/i, "heatmap"], [/cluster/i, "clusters"], [/\brfm|segment/i, "coins"], [/bayes|statist|mix model/i, "bell"],
   [/typescript/i, "keycap"], [/javascript|react|css|html/i, "braces"], [/next\.?js/i, "next"], [/fastapi|\bapi/i, "bolt"], [/streamlit/i, "wave"], [/gradio/i, "sliders"], [/supabase|sql|database|postgres/i, "database"], [/^c$|c\+\+|arduino|hardware/i, "chip"], [/git/i, "branch"], [/aws|cloud|sagemaker|azure/i, "cloud"],

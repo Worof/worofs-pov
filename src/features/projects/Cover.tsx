@@ -50,12 +50,14 @@ const DRAW: Record<Kind, (seed: number, a: string, b: string) => React.ReactNode
 
 const seedOf = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
 
+/** Newer categories, and which drawing suits them. */
+const LIKE: Record<string, Kind> = { ml: "ai", systems: "engineering", hardware: "engineering", "case-studies": "strategy" };
 const isKind = (s: string | undefined): s is Kind => !!s && s in PALETTE;
 const ratio = (s: { width: number; height: number }) => s.width / s.height;
 
 /** The real thing first: images, then the brand's logo, and a drawing only when there is neither. */
 export function Cover({ project, sizes = "(max-width: 700px) 92vw, 45vw", priority }: { project: Project; sizes?: string; priority?: boolean }) {
-  const kind = project.disciplines.find(isKind) ?? "creative";
+  const kind = project.disciplines.map((d) => LIKE[d] ?? d).find(isKind) ?? "creative";
   const [bg, a, b] = PALETTE[kind];
   const [first] = project.shots;
   if (first && ratio(first) < 0.7 && project.shots.slice(0, 3).every((s) => ratio(s) < 0.7)) {

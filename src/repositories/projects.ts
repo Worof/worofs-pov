@@ -1,4 +1,4 @@
-import type { Category, Project } from "@/domain/project";
+import type { Category, Place, Project, ProjectGroup } from "@/domain/project";
 import type { ProjectFinder, ProjectReader } from "./contracts";
 import type { Library } from "./library";
 
@@ -24,12 +24,20 @@ export class Projects implements ProjectReader, ProjectFinder {
     return (await this.all()).filter((p) => p.featured);
   }
 
-  async byDiscipline(discipline: string) {
-    return (await this.all()).filter((p) => p.disciplines.includes(discipline));
+  /** Each project once, under the first of its categories on that page. One without any category waits at the end of the Work page. */
+  async groups(place: Place): Promise<readonly ProjectGroup[]> {
+    const [all, categories] = await Promise.all([this.all(), this.categories()]);
+    const here = categories.filter((c) => c.place === place);
+    const homes = new Map(all.map((p) => [p, p.disciplines.map((d) => here.find((c) => c.slug === d)).find(Boolean)]));
+    const groups = here.map((category) => ({ category, projects: all.filter((p) => homes.get(p) === category) }));
+    const lost = place === "work" ? all.filter((p) => !p.disciplines.some((d) => categories.some((c) => c.slug === d))) : [];
+    return [...groups, { category: { slug: "more", title: "More", place, text: "" }, projects: lost }].filter((g) => g.projects.length);
   }
 
+  /** The one before and the one after, among projects of the same page. */
   async neighbours(slug: string) {
-    const all = await this.all();
+    const order = await Promise.all((["work", "creative"] as const).map(async (place) => (await this.groups(place)).flatMap((g) => g.projects)));
+    const all = order.find((projects) => projects.some((p) => p.slug === slug)) ?? [];
     const n = all.length;
     const i = all.findIndex((p) => p.slug === slug);
     const previous = all[(i - 1 + n) % n];

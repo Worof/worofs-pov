@@ -1,0 +1,21 @@
+.pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 44px 32px; margin-block: 8px clamp(28px, 4vw, 48px); }
+.pieces[data-tall] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.pieces[data-one] { grid-template-columns: minmax(0, 560px); }
+.pieces, .reels { position: relative; }
+.pieces figure, .reels figure { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+.frame { margin: 4px; aspect-ratio: 3 / 2; background: var(--blush); box-shadow: var(--frame-ink); overflow: hidden; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.frame[data-whole] img { object-fit: contain; object-position: center; }
+.pieces[data-tall] .frame { aspect-ratio: 9 / 16; } .pieces[data-tall] .frame img { object-fit: cover; }
+.pieces[data-one] .frame { aspect-ratio: auto; } .pieces[data-one] .frame img { height: auto; }
+.pieces figcaption, .reels figcaption { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 18px; }
+.pieces h4, .reels h4 { margin: 0; font: 400 1.75rem/1.1 var(--display); } .pieces p, .reels p { margin-top: 0; color: var(--soft); font-size: 1rem; margin-bottom: 6px; }
+.pieces :global(.btn), .reels :global(.btn) { margin-top: auto; }
+.reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 330px)); gap: 44px 36px; margin-block: 8px clamp(40px, 6vw, 72px); }
+.reels video { display: block; margin: 4px; width: calc(100% - 8px); height: auto; background: #101f31; box-shadow: var(--frame-ink); }
+/* On a phone a set of pieces is swiped sideways, so the page stays a sensible length. */
+@media (max-width: 620px) {
+  .pieces:not([data-one]), .reels:not(:has(> :only-child)) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(80vw, 320px); gap: 22px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 16px; scroll-padding-inline: var(--gutter); }
+  .pieces[data-tall]:not([data-one]) { grid-auto-columns: 56vw; }
+  .pieces figure, .reels figure { scroll-snap-align: start; }
+}

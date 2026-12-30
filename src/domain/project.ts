@@ -1,9 +1,21 @@
 import type { Brand, Clip, ExternalLink, Shot } from "./media";
 
-/** A way of sorting the work: AI, Engineering, Creative… */
+/** Code lives on the Work page, everything briefed, written or filmed on the Creative page. */
+export type Place = "work" | "creative";
+
+/** A way of sorting the work: Machine learning, Case studies… */
 export interface Category {
   slug: string;
   title: string;
+  place: Place;
+  /** One or two lines under the title. */
+  text: string;
+  image?: Shot;
+}
+
+export interface ProjectGroup {
+  category: Category;
+  projects: readonly Project[];
 }
 
 export interface Project {

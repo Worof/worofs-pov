@@ -135,6 +135,12 @@ function ImageInput({ value, onChange, tools }: Props<Shot | undefined>) {
   );
 }
 
+/** Turns a picture or a video into a piece of its own, with a description and a button. */
+function Caption<T extends Shot | Clip>({ of, onChange, named }: { of: T; onChange: (next: T) => void; named?: boolean }) {
+  const row = (key: "title" | "text" | "href" | "label", label: string) => <label className={styles.alt}>{label}<input dir="auto" value={of[key] ?? ""} onChange={(e) => onChange({ ...of, [key]: e.target.value })} /></label>;
+  return <details className={styles.alt}><summary>Description and link</summary>{named && row("title", "Name")}{row("text", "Description")}{row("href", "Link")}{row("label", "Words on the button")}</details>;
+}
+
 function ImagesInput({ value: shots, onChange, tools }: Props<Shot[]>) {
   const { busy, error, run } = useUpload(tools.upload);
   const set = (i: number, shot: Shot) => onChange(shots.map((s, j) => (j === i ? shot : s)));
@@ -145,6 +151,7 @@ function ImagesInput({ value: shots, onChange, tools }: Props<Shot[]>) {
           <img src={s.src} alt="" />
           <div>
             <Alt shot={s} onChange={(x) => set(i, x)} />
+            <Caption of={s} named onChange={(x) => set(i, x)} />
             <div className={styles.tools}>
               {i > 0 && <button type="button" onClick={() => onChange([s, ...shots.filter((_, j) => j !== i)])}>Make first</button>}
               <button type="button" onClick={() => onChange(shots.filter((_, j) => j !== i))}>Remove</button>
@@ -202,6 +209,7 @@ function VideosInput({ value: clips, onChange, tools }: Props<Clip[]>) {
           {c.poster ? <img src={c.poster} alt="" /> : <span />}
           <div>
             <label className={styles.alt}>Name of the video<input dir="auto" value={c.title} onChange={(e) => onChange(clips.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} /></label>
+            <Caption of={c} onChange={(next) => onChange(clips.map((x, j) => (j === i ? next : x)))} />
             <div className={styles.tools}><button type="button" onClick={() => onChange(clips.filter((_, j) => j !== i))}>Remove</button></div>
           </div>
         </div>

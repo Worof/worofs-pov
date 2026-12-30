@@ -36,7 +36,7 @@ test("a new project goes from draft to live to gone, without touching code", asy
   await page.getByLabel("Title").fill("Test River");
   await page.getByLabel("What it is").fill("A test");
   await page.getByLabel("Summary").fill("Made by a test.");
-  await page.getByLabel("Creative").check();
+  await page.getByLabel("Tools and systems").check();
   await page.getByLabel("Upload images").setInputFiles("public/photos/iron-bridge.webp");
   await page.getByLabel("Describe the image").fill("A bridge");
 

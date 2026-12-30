@@ -13,14 +13,14 @@ const button: readonly Field[] = [
 /** Everything the studio can edit. A new kind of content is a new entry here, not a new screen. */
 export const TYPES: readonly EntryType[] = [
   {
-    id: "project", name: "Projects", one: "project", about: "The work wall and one page for each project.", addressed: "/work/", addTo: "start",
+    id: "project", name: "Projects", one: "project", about: "Code on the Work page, creative work on the Creative page, and one page for each.", addressed: "/work/", addTo: "start",
     fields: [
       title,
       { name: "kind", label: "What it is", kind: "text", required: true, help: "One line, shown under the title." },
       { name: "year", label: "Year", kind: "text" },
-      { name: "disciplines", label: "Categories", kind: "refs", to: "category", help: "Decides which filters it appears under." },
+      { name: "disciplines", label: "Categories", kind: "refs", to: "category", help: "The first one decides where it stands. Code categories are on the Work page, creative ones on the Creative page." },
       { name: "featured", label: "Show on the home page", kind: "toggle" },
-      { name: "shots", label: "Images", kind: "images", help: "The first one is the cover." },
+      { name: "shots", label: "Images", kind: "images", help: "The first one is the cover. Give a picture a name, a description or a link and it gets its own button." },
       { name: "videos", label: "Videos", kind: "videos", help: "MP4, up to 50 MB each." },
       { name: "brands", label: "Brands", kind: "refs", to: "brand", help: "Their logos appear on the project page." },
       { name: "summary", label: "Summary", kind: "long", required: true },
@@ -106,7 +106,7 @@ export const TYPES: readonly EntryType[] = [
     id: "tool", name: "Tools and skills", one: "paper", about: "The papers on the Tools page.",
     fields: [title, { name: "paper", label: "Paper", kind: "select", options: [{ value: "lined", label: "Lined" }, { value: "kraft", label: "Kraft" }, { value: "grid", label: "Grid" }, { value: "sticky", label: "Sticky note" }, { value: "news", label: "Newsprint" }] }, { name: "tools", label: "Tools", kind: "lines", help: "One per line." }],
   },
-  { id: "category", name: "Project categories", one: "category", about: "The filters above the work wall.", fields: [{ ...title, label: "Name" }] },
+  { id: "category", name: "Project categories", one: "category", about: "The parts of the Work and Creative pages, in this order.", addTo: "end", fields: [{ ...title, label: "Name" }, { name: "place", label: "Page", kind: "select", options: [{ value: "work", label: "Work (code and GitHub)" }, { value: "creative", label: "Creative" }] }, { name: "text", label: "What it’s about", kind: "long", help: "One or two lines under the title." }, { name: "image", label: "Picture for this part", kind: "image", help: "Shown on the Creative page." }] },
   {
     id: "hotspot", name: "Home scene", one: "object", about: "What each object by the Nile says and opens.", fixed: true,
     fields: [

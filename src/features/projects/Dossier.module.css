@@ -1,0 +1,9 @@
+.dossier { border-top: 4px solid var(--line); padding-top: 26px; scroll-margin-top: 90px; }
+.dossier + .dossier { margin-top: clamp(48px, 7vw, 90px); }
+.dossier header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 18px clamp(28px, 5vw, 80px); margin-bottom: 34px; }
+.dossier h3 { font-size: clamp(2rem, 3.6vw, 3.1rem); } .dossier h3 a { text-decoration: none; } .dossier h3 a:hover { color: var(--accent-text); }
+.kind { margin-top: 6px; font-weight: 600; color: var(--accent-text); }
+.brands { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.words { display: grid; gap: 18px; justify-items: start; align-content: start; } .words p { font-size: 1.0625rem; max-width: 44rem; white-space: pre-line; }
+@media (max-width: 820px) { .dossier header { grid-template-columns: minmax(0, 1fr); } }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }

@@ -3,6 +3,11 @@ export interface Shot {
   alt: string;
   width: number;
   height: number;
+  /** When the picture is a piece of work of its own: its name, what it is, and where to see it. */
+  title?: string;
+  text?: string;
+  href?: string;
+  label?: string;
 }
 
 /** A document people can open, such as a paper. */
@@ -17,6 +22,9 @@ export interface Clip {
   poster: string;
   width: number;
   height: number;
+  text?: string;
+  href?: string;
+  label?: string;
 }
 
 export interface ExternalLink {

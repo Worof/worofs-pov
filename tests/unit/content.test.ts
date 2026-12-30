@@ -6,7 +6,7 @@ import { parseMarkdown } from "@/cms/markdown";
 import { TYPES, typeOf } from "@/cms/schema";
 import entries from "@/content/entries.json";
 import { BUILT_IN } from "@/domain/page";
-import { filterProjects, parseFilter } from "@/features/projects/filter";
+import { categoryHref, parseFilter } from "@/features/projects/filter";
 import { AREAS } from "@/features/scene/hotspots";
 import { issueRepository, pageRepository, profileRepository, projectRepository, sceneRepository } from "@/repositories";
 
@@ -26,7 +26,7 @@ describe("the content that ships with the site", () => {
     expect(used.filter((src) => !existsSync(`public${src}`))).toEqual([]);
   });
   // Train to Hire has just begun: there is nothing to photograph yet.
-  it("shows a real image for every project", () => expect(projects.filter((p) => !p.shots.length && p.slug !== "train-to-hire").map((p) => p.slug)).toEqual([]));
+  it("shows a real image for every project", () => expect(projects.filter((p) => !p.shots.length && !p.videos.length && p.slug !== "train-to-hire").map((p) => p.slug)).toEqual([]));
   it("describes every project image", () => expect(projects.flatMap((p) => p.shots).filter((s) => !s.alt)).toEqual([]));
   it("sends every hotspot to a page that exists", () => {
     const pages = new Set([...menu.map((n) => n.href), ...issues.map((i) => `/pov/${i.slug}`)]);
@@ -47,13 +47,26 @@ describe("the content that ships with the site", () => {
 });
 
 describe("projects", () => {
-  it("filters by category and treats an unknown filter as everything", () => {
-    expect(filterProjects(projects, "data").every((p) => p.disciplines.includes("data"))).toBe(true);
+  it("treats an unknown filter as everything, and sends each category to its page", () => {
     expect(parseFilter("nonsense", categories)).toBe("all");
-    expect(filterProjects(projects, parseFilter(null, categories))).toHaveLength(projects.length);
+    expect(parseFilter(null, categories)).toBe("all");
+    expect(categoryHref(categories.find((c) => c.slug === "data")!)).toBe("/work?show=data");
+    expect(categoryHref(categories.find((c) => c.slug === "case-studies")!)).toBe("/creative#case-studies");
   });
-  it("wraps from the last project to the first", async () => {
-    expect((await projectRepository.neighbours(projects.at(-1)!.slug))?.next.slug).toBe(projects[0]!.slug);
+  it("keeps code and creative work apart, and leaves nothing out", async () => {
+    const [work, creative] = await Promise.all((["work", "creative"] as const).map(async (p) => (await projectRepository.groups(p)).flatMap((g) => g.projects)));
+    expect(new Set([...work!, ...creative!].map((p) => p.slug)).size).toBe(projects.length);
+    for (const list of [work!, creative!]) expect(new Set(list).size).toBe(list.length);
+    expect(work!.filter((p) => !p.links.some((l) => /github\.com/.test(l.href)) ).map((p) => p.slug)).toEqual(["realitysimsuit"]);
+    // The planner is code, and it was made with AI: the only one in both places.
+    expect(work!.map((p) => p.slug).filter((s) => creative!.some((p) => p.slug === s))).toEqual(["planner"]);
+  });
+  it("gives every picture that is a piece of client work its own link", () => {
+    for (const slug of ["kwefi", "gulf-arabic", "seo-writing", "youtube-audit", "muzdan"]) expect(projects.find((p) => p.slug === slug)!.shots.filter((s) => !s.href || !s.title || !s.text).map((s) => s.src)).toEqual([]);
+  });
+  it("wraps from the last project of a page to its first", async () => {
+    const work = (await projectRepository.groups("work")).flatMap((g) => g.projects);
+    expect((await projectRepository.neighbours(work.at(-1)!.slug))?.next.slug).toBe(work[0]!.slug);
     expect(await projectRepository.neighbours("missing")).toBeNull();
   });
   it("resolves brands to their logos", () => expect(projects.find((p) => p.slug === "kwefi")!.brands[0]!.logo?.src).toBe("/logos/kwefi.webp"));

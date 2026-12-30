@@ -5,3 +5,7 @@
 .filters small { font-size: 1.25rem; opacity: 0.8; margin-left: 4px; }
 .grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: clamp(40px, 5vw, 56px) 34px; }
 @media (max-width: 560px) { .filters { gap: 16px 14px; margin: 20px 4px 40px; } .filters button { font-size: 1.3rem; padding: 5px 11px 9px; min-height: 46px; } .filters small { font-size: 1.1rem; } }
+.group { border-top: 4px solid var(--line); padding-top: 24px; margin-bottom: clamp(64px, 9vw, 120px); }
+.group header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px clamp(28px, 5vw, 80px); align-items: baseline; margin-bottom: 34px; } .group h2 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); } .group header p { font-size: 1.0625rem; max-width: 42rem; }
+.group h3 { font-size: clamp(1.8rem, 2.5vw, 2.2rem); }
+@media (max-width: 820px) { .group header { grid-template-columns: minmax(0, 1fr); } }

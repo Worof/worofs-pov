@@ -8,6 +8,6 @@ import { builtInPage, metadataFor } from "@/repositories/page";
 export const generateMetadata = () => metadataFor("work");
 
 export default async function WorkPage() {
-  const [page, projects, categories] = await Promise.all([builtInPage("work"), projectRepository.all(), projectRepository.categories()]);
-  return <><Intro page={page} /><section className="wrap"><Suspense><ProjectWall projects={projects} categories={categories} /></Suspense></section><Sections page="work" /></>;
+  const [page, groups] = await Promise.all([builtInPage("work"), projectRepository.groups("work")]);
+  return <><Intro page={page} /><section className="wrap"><Suspense><ProjectWall groups={groups} /></Suspense></section><Sections page="work" /></>;
 }

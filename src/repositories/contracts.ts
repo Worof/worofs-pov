@@ -4,7 +4,7 @@ import type { Issue, Shelf } from "@/domain/issue";
 import type { Brand } from "@/domain/media";
 import type { NavItem, Section, SitePage } from "@/domain/page";
 import type { Certificate, Education, Interest, Photo, Role, Settings, ToolNote } from "@/domain/profile";
-import type { Category, Project } from "@/domain/project";
+import type { Category, Place, Project, ProjectGroup } from "@/domain/project";
 
 /** Where published entries come from: the database, the copy inside the site, or anything added later. */
 export interface ContentSource {
@@ -20,7 +20,7 @@ export interface ProjectReader {
 
 export interface ProjectFinder {
   featured(): Promise<readonly Project[]>;
-  byDiscipline(discipline: string): Promise<readonly Project[]>;
+  groups(place: Place): Promise<readonly ProjectGroup[]>;
   neighbours(slug: string): Promise<{ previous: Project; next: Project } | null>;
 }
 

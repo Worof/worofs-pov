@@ -32,7 +32,7 @@ test("every link in the menu goes where it says", async ({ page, isMobile }) => 
   }
 });
 
-for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/pov/chatgpt-industry-researcher", "/pov/tiktok-ai-customer-journey", "/pov/spotify-saktak-khadra", "/work/kwefi", "/work/apexstallion", "/about"]) {
+for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/pov/chatgpt-industry-researcher", "/pov/tiktok-ai-customer-journey", "/pov/spotify-saktak-khadra", "/work/kwefi", "/work/apexstallion", "/work/muzdan-films", "/work/youtube-audit", "/about"]) {
   test(`${path} loads without errors or sideways scrolling`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -63,8 +63,8 @@ for (const [width, height] of [[320, 568], [375, 667], [844, 390], [820, 1180], 
         const wide = document.documentElement.clientWidth;
         return [...document.querySelectorAll("h1, h2, h3, p, li, img, input, button, a.btn, main [aria-hidden] > i, main [aria-hidden] > b")].filter((el) => {
           const r = el.getBoundingClientRect();
-          // Strips move on purpose, phone screenshots scroll, and the painting is cropped by design.
-          return r.width > 1 && !el.closest('[class*="track"], [data-phones], [class*="world"], [class*="trap"]') && (r.left < -1 || r.right > wide + 1);
+          // Strips move on purpose, phone screenshots and sets of pieces scroll, and the painting is cropped by design.
+          return r.width > 1 && !el.closest('[class*="track"], [data-phones], [data-swipe], [class*="world"], [class*="trap"]') && (r.left < -1 || r.right > wide + 1);
         }).map((el) => `${el.tagName} ${el.textContent?.slice(0, 40)}`);
       });
       expect(cut, path).toEqual([]);

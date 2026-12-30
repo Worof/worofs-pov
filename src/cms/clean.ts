@@ -12,16 +12,22 @@ export function safeUrl(v: unknown): string {
   return /^[\w-]+(\.[\w-]+)+([/?#].*)?$/.test(url) ? `https://${url}` : "";
 }
 
+/** Only what was filled in, so a plain picture stays a plain picture. */
+function caption(v: Json, fields: readonly string[]) {
+  const href = safeUrl(v.href);
+  return { ...Object.fromEntries(fields.flatMap((k) => (text(v[k]).trim() ? [[k, text(v[k])]] : []))), ...(href && { href }) };
+}
+
 function image(v: unknown) {
   if (!isObject(v)) return undefined;
   const src = safeUrl(v.src), width = Number(v.width), height = Number(v.height);
-  return src && width > 0 && height > 0 ? { src, alt: text(v.alt), width, height } : undefined;
+  return src && width > 0 && height > 0 ? { src, alt: text(v.alt), width, height, ...caption(v, ["title", "text", "label"]) } : undefined;
 }
 
 function clip(v: unknown) {
   if (!isObject(v)) return undefined;
   const src = safeUrl(v.src), width = Number(v.width), height = Number(v.height);
-  return src && width > 0 && height > 0 ? { title: text(v.title), src, poster: safeUrl(v.poster), width, height } : undefined;
+  return src && width > 0 && height > 0 ? { title: text(v.title), src, poster: safeUrl(v.poster), width, height, ...caption(v, ["text", "label"]) } : undefined;
 }
 
 function value(field: Field, v: unknown): unknown {
