@@ -12,13 +12,15 @@ export interface Focus {
   effort: "minimal" | "low";
   /** The lightest model starts, not the strongest. */
   light: boolean;
+  /** Milliseconds a silent model gets before another one joins. An idea is worth a slightly longer wait for the strongest one. */
+  patience: number;
 }
 
-const PLAN: Record<Expert, Pick<Focus, "effort" | "light"> & { say: string }> = {
-  quick: { effort: "minimal", light: true, say: "This is a small question. Answer it in one or two sentences." },
-  hiring: { effort: "low", light: false, say: "This visitor is hiring. Say which part of her experience fits the role they named, with proof: a role, a project, a number from the facts. Say plainly what the facts don't show. If they haven't said what the role is, ask. Then offer an email or a call." },
-  work: { effort: "minimal", light: false, say: "This is about her work. Name the one or two closest projects or posts, what she did herself, and what came of it. If nothing below matches, say she hasn't shown that here, and name the nearest thing she has." },
-  idea: { effort: "low", light: false, say: "This visitor has an idea or a problem. Think it through before you answer: what is really in the way, which of her services fits, what she would look at first, and which project shows she can. Say that in their terms, about their case, not as a list of her services. Then ask one question if something important is missing, or write the email." },
+const PLAN: Record<Expert, Pick<Focus, "effort" | "light" | "patience"> & { say: string }> = {
+  quick: { effort: "minimal", light: true, patience: 1200, say: "This is a small question. Answer it in one or two sentences." },
+  hiring: { effort: "low", light: false, patience: 1500, say: "This visitor is hiring. Say which part of her experience fits the role they named, with proof: a role, a project, a number from the facts. Say plainly what the facts don't show. If they haven't said what the role is, ask. Then offer an email or a call." },
+  work: { effort: "minimal", light: false, patience: 1000, say: "This is about her work. Name the one or two closest projects or posts, what she did herself, and what came of it. If nothing below matches, say she hasn't shown that here, and name the nearest thing she has." },
+  idea: { effort: "low", light: false, patience: 2000, say: "This visitor has an idea or a problem. Think it through before you answer: what is really in the way, which of her services fits, what she would look at first, and which project shows she can. Say that in their terms, about their case, not as a list of her services. Then ask one question if something important is missing, or write the email." },
 };
 
 const visitor = (turns: readonly Turn[]) => turns.filter((t) => t.from === "visitor").map((t) => t.text);

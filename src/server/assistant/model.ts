@@ -9,8 +9,8 @@ export const canThink = () => Boolean(key());
 
 const ADDRESS = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 const MODELS = () => (process.env.GEMINI_MODELS || "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite").split(",").map((m) => m.trim()).filter(Boolean);
-/** Milliseconds: before a silent model gets company, before giving up, and how long a busy one is left alone. */
-const WAIT = 2000, LIMIT = 25_000, REST = 300_000;
+/** Milliseconds: before giving up, and how long a busy model is left alone. */
+const LIMIT = 25_000, REST = 300_000;
 const resting = new Map<string, number>();
 /** Models that turned "minimal" down. Google’s documents allow it, and its service hasn’t always. */
 const thinksMore = new Set<string>();
@@ -127,9 +127,10 @@ async function* listen(model: string, messages: readonly Message[], effort: Focu
 }
 
 /** The answer of whichever model speaks first. One that fails is followed by the next at once, and a silent one gets company. Throws when none can answer. */
-export async function* think(messages: readonly Message[], { effort, light }: Pick<Focus, "effort" | "light">, signal?: AbortSignal): AsyncGenerator<Said> {
+export async function* think(messages: readonly Message[], { effort, light, patience: wait }: Pick<Focus, "effort" | "light" | "patience">, signal?: AbortSignal): AsyncGenerator<Said> {
   const all = MODELS();
-  const line = (light ? all.reverse() : all).sort((a, b) => Number((resting.get(a) ?? 0) > Date.now()) - Number((resting.get(b) ?? 0) > Date.now()));
+  // The names go from the strongest to the lightest. The lightest is always the first or the second to be asked.
+  const line = (light ? all.reverse() : [...all.slice(0, 1), ...all.slice(1).reverse()]).sort((a, b) => Number((resting.get(a) ?? 0) > Date.now()) - Number((resting.get(b) ?? 0) > Date.now()));
   type Runner = { voice: AsyncGenerator<Said>; stop: AbortController };
   const running = new Map<Runner, Promise<{ who: Runner; first?: IteratorResult<Said>; error?: unknown }>>();
   const limit = AbortSignal.any([AbortSignal.timeout(LIMIT), ...(signal ? [signal] : [])]);
@@ -141,7 +142,7 @@ export async function* think(messages: readonly Message[], { effort, light }: Pi
   start();
   while (running.size) {
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const patience = line.length ? [new Promise<null>((r) => { timer = setTimeout(() => r(null), WAIT); })] : [];
+    const patience = line.length ? [new Promise<null>((r) => { timer = setTimeout(() => r(null), wait); })] : [];
     const news = await Promise.race([...running.values(), ...patience]);
     clearTimeout(timer);
     if (!news) { start(); continue; }

@@ -105,6 +105,24 @@ describe("the route", () => {
     expect(got.slice(-2)).toEqual([{ draft: { name: "", email: "", about: "Shop", message: "I need help" } }, { call: true }]);
     expect(JSON.stringify(got)).not.toContain("secret");
   });
+  it("lets the lightest model join when the strongest one stays silent, and takes the first to speak", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "secret"); vi.stubEnv("GEMINI_MODELS", "strongest,middle,lite");
+    const asked: string[] = [];
+    vi.stubGlobal("fetch", vi.fn((_: string, init: RequestInit) => {
+      const { model } = JSON.parse(String(init.body)) as { model: string };
+      asked.push(model);
+      return model.endsWith("lite") ? Promise.resolve(new Response(event({ content: `From ${model}` }))) : new Promise((_, no) => init.signal!.addEventListener("abort", () => no(new Error("stopped"))));
+    }));
+    expect(said(await pieces(await ask(question("Tell me about Hadota"))))).toBe("From lite");
+    expect(asked).toEqual(["strongest", "lite"]);
+  });
+  it("asks again with a little more thinking when a model turns the smallest amount down", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "secret"); vi.stubEnv("GEMINI_MODELS", "picky");
+    const efforts: string[] = [];
+    vi.stubGlobal("fetch", vi.fn((_: string, init: RequestInit) => { const { reasoning_effort } = JSON.parse(String(init.body)); efforts.push(reasoning_effort); return Promise.resolve(reasoning_effort === "minimal" ? new Response("no", { status: 400 }) : new Response(event({ content: "Fine" }))); }));
+    expect(said(await pieces(await ask(question("Where did she study?"))))).toBe("Fine");
+    expect(efforts).toEqual(["minimal", "low"]);
+  });
   it("falls back to the rules when no model answers", async () => {
     vi.stubEnv("GEMINI_API_KEY", "secret");
     vi.stubGlobal("fetch", google(500, 500, 500));

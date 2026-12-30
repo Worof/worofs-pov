@@ -18,5 +18,6 @@
 | R12 | Link to the newsletter sign-up form at Brevo | `features/newsletter`, Studio → Site details |
 | R12b | List her certifications as badges she can edit | `/about`, Studio → Certifications |
 | R13 | Be free to host, with a custom domain possible | `deployment.md` |
-
-**Out of scope for now:** a contact form (email link instead), an Arabic version of the interface.
+| R14 | Read in English and in Arabic, right to left, with a switch in the header | `src/i18n`, `/ar` |
+| R15 | Say how people can work with her, and let them write or book a call | `/services`, `features/contact` |
+| R16 | Answer visitors’ questions about her from the site’s own content, never invent, and help them write to her or book | `features/assistant`, `server/assistant`, ADR 5 |

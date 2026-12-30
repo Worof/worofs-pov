@@ -5,7 +5,9 @@ src/domain        what a project, an issue and a profile are (types only)
 src/cms           what can be edited: field kinds, schemas, safe reading, Markdown
 src/content       the copy of the content that ships with the site
 src/repositories  how pages ask for content (contracts, sources, composition root)
-src/features      studio, scene, projects, character, light, page transition
+src/features      studio, scene, projects, assistant, contact, character, light, page transition
+src/server        what only the server may do: mail, the database, the assistant’s brain
+src/i18n          both languages: addresses, words, translations
 src/components    shared layout and small UI pieces
 src/app           routes; they compose features and hold no logic
 ```
@@ -27,3 +29,15 @@ A WebGL shader shifts pixels by one to three pixels, guided by `public/scene/mot
 `features/transition/pixel-iris.ts` draws the page change in square blocks.
 Without WebGL, or with reduced motion, the still painting stays.
 The title is live text. The row of sprites below it is an inventory: each object fills its slot once the visitor has looked at it.
+
+## The assistant
+
+`features/assistant` is the chat; `server/assistant` is what stands behind it. One question goes through these files, in order:
+
+- `plain.ts` answers a hello or "book a call" at once, and everything else when no model can.
+- `knowledge.ts` reads what is published, and finds the pages and lines closest to a question. `concepts.ts` holds words that mean the same ("kids" and "children", in both languages).
+- `focus.ts` picks one of four experts (quick, hiring, work, idea), the facts it sees, and how long it may think.
+- `model.ts` asks Gemini. A silent model gets company, and the first to speak answers.
+- `links.ts` turns a link to a page that doesn’t exist into plain words.
+
+The assistant can’t send anything. It fills in a card, and the visitor presses Send.
