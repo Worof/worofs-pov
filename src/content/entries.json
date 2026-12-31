@@ -2180,26 +2180,35 @@
     "position": 190,
     "status": "published",
     "data": {
-      "title": "Python Automation Toolkit",
-      "kind": "A command line for small chores",
+      "title": "Auto Toolkit",
+      "kind": "Sixteen everyday desktop tools in one app",
       "year": "2023 to 2026",
       "disciplines": [
         "systems"
       ],
-      "summary": "Sorts files, finds duplicates, renames in bulk, scans ports, resizes images and turns PDFs into audio, all from one command.",
-      "question": "What if the Downloads folder tidied itself, and you could undo it?",
+      "summary": "Tidies folders, backs up and searches files, converts images, works with PDFs and merges spreadsheets. It’s free, it works offline, and you never have to type a command.",
+      "question": "I’d been automating my own boring desktop work since 2023. What if anyone could do the same, without being a developer?",
       "did": [
-        "Eight commands with dry-run and undo",
-        "Kept the base install light, with heavy features as extras",
-        "Tests in CI"
+        "Wrote the first scripts in December 2023, one for each chore I was tired of",
+        "Joined them into one command line, with a preview and an undo",
+        "Turned it into a Windows app with 16 tools, in Arabic and English",
+        "Kept only tools that help with everyday desktop work, whatever your job is",
+        "Made it careful: Organize shows every move first, and Undo remembers the last 50 runs"
       ],
-      "outcome": "An installable command-line package, started as a student and still maintained.",
+      "outcome": "Version 1.5.0 is out as a free Windows download: 16 tools, 252 file types it knows how to sort, and 188 automatic tests.",
       "stack": [
         "Python",
-        "CLI",
-        "CI"
+        "CustomTkinter",
+        "Pillow",
+        "pypdf",
+        "Windows OCR",
+        "GitHub Actions"
       ],
       "links": [
+        {
+          "label": "Download for Windows",
+          "href": "https://github.com/Worof/Python-Automation-Toolkit/releases/latest/download/AutoToolkit-Setup.exe"
+        },
         {
           "label": "Code on GitHub",
           "href": "https://github.com/Worof/Python-Automation-Toolkit"
@@ -2207,14 +2216,54 @@
       ],
       "shots": [
         {
-          "src": "/work/automation-toolkit-run.webp",
-          "alt": "Terminal output: a dry run sorting a downloads folder, then a search for duplicates",
+          "src": "/work/auto-toolkit-organize.webp",
+          "alt": "Auto Toolkit’s Organize page: a list of files on the desktop, and the folder each one will go to",
           "width": 1400,
-          "height": 887
+          "height": 959
+        },
+        {
+          "src": "/work/auto-toolkit-arabic.webp",
+          "alt": "The same page in Arabic and dark mode, with the whole layout flipped",
+          "width": 1400,
+          "height": 959
+        },
+        {
+          "src": "/work/auto-toolkit-pdf.webp",
+          "alt": "PDF tools: three PDFs in order, ready to be merged into one",
+          "width": 1400,
+          "height": 959
+        },
+        {
+          "src": "/work/auto-toolkit-find.webp",
+          "alt": "Find in files: three documents that mention an invoice",
+          "width": 1400,
+          "height": 959
         }
       ],
       "featured": false,
-      "brands": []
+      "brands": [],
+      "story": [
+        {
+          "title": "13 December 2023, 1:17 in the morning",
+          "text": "That’s when I made the first commit. We didn’t have all this hype about AI tools and agents yet. If I wanted something done for me, I had to automate it myself.\n\nI did it with Python. It was the tool that impressed me most back then, and I picked it over C, C++ and C# to create everything I could.\n\nBy Christmas I had a script that organized my files, one that resized images, one that read PDFs out loud, and one that reminded me to drink water."
+        },
+        {
+          "title": "A tool for geeks like me",
+          "text": "The scripts became one simple command line. You typed a command, it showed you what it was about to do, and you could undo it.\n\n![Terminal output: a dry run sorting a downloads folder, then a search for duplicates](/work/automation-toolkit-run.webp)\n\nI liked it. But look at it. Mostly developers would ever open that, or tech geeks like me :3"
+        },
+        {
+          "title": "Then I wanted it to help anyone",
+          "text": "The boring load of desktop work isn’t a developer problem. The accountant with twelve spreadsheets has it. So does the student with a scanned PDF, the shop owner with 200 product photos, and whoever can’t see their wallpaper any more.\n\nSo in December 2026 it became an app you download, install and click:\n\n- **Files:** organize, auto-tidy, rename, duplicates, disk space, backup, find in files\n- **Images:** convert, resize, add a logo and compress, copy the text out of a picture\n- **Documents:** PDF tools, merge tables, PDF to audio\n- **Advanced:** port check and web requests, for the geeks. I didn’t forget us."
+        },
+        {
+          "title": "Your files stay yours",
+          "text": "Many of these jobs usually mean uploading a private file to a website you’ve never heard of. Here, nothing leaves the computer. Only the web request, and checking another computer’s ports, use a network at all.\n\nIt’s careful too. Organize writes down each run before it moves the first file, so even a power cut can be undone. Extra copies go to the Recycle Bin, and a backup keeps the older versions."
+        },
+        {
+          "title": "Three years, two ways of building",
+          "text": "In 2023 I typed every line myself. In 2026 I decided what it should do and who it’s for, and directed an AI to help me build it. It’s still Python underneath.\n\nThe app and the command line share the same code, so a fix in one is a fix in both. Before a release goes out, GitHub installs the app on a Windows machine and uses every tool, in both languages. The [README](https://github.com/Worof/Python-Automation-Toolkit#readme) has the user guide and the architecture."
+        }
+      ]
     }
   },
   {
