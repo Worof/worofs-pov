@@ -3,6 +3,7 @@ import { Intro } from "@/components/ui/Intro";
 import { ContactSheet } from "@/features/projects/ContactSheet";
 import { Dossier } from "@/features/projects/Dossier";
 import { Parts } from "@/features/sections/Parts";
+import { ShutterLink } from "@/features/transition/ShutterLink";
 import type { Lang } from "@/i18n/lang";
 import { words } from "@/i18n/words";
 import { content } from "@/repositories";
@@ -20,7 +21,7 @@ export default async function CreativePage({ params }: Props) {
   const parts = [...groups.map(({ category: c }) => ({ slug: c.slug, title: c.title })), ...(photos.length ? [{ slug: "photos", title: t.photographs }] : [])];
   return (
     <>
-      <Intro page={page} />
+      <Intro page={page}><p><ShutterLink className="btn" href="/gallery">{t.goGallery}</ShutterLink></p></Intro>
       <Parts page={page} lang={lang} own={{
       contents: parts.length > 1 && <nav className={`wrap ${styles.parts}`} aria-label={t.onThisPage}>{parts.map((p) => <a key={p.slug} href={`#${p.slug}`}>{p.title}</a>)}</nav>,
       campaigns: <div id="campaigns">

@@ -21,6 +21,12 @@ Projects, blog posts, blog sections, pages, sections on any page, photos, videos
 - **Unsaved work** stays in the browser if the tab closes.
 - **Download a copy** saves everything as `entries.json`. Replace `src/content/entries.json` with it now and then, so the copy inside the site stays recent. Uploaded images stay in Supabase Storage.
 
+## The gallery
+
+The **Play the walk** button on the home scene is in **Studio → Hero → Play button**. Empty it and the button goes.
+
+The pictures people walk past are in **Studio → Gallery pictures**: a picture, a title, one line, and the page that tells its story. Drag them into the order you want. The title and the line under it are in **Pages → Gallery**. The wall grows and shrinks with the number of pictures; around twenty is a good walk.
+
 ## The assistant
 
 The robot in the corner of every page answers visitors, writes an email to you with them, and offers a call. Its name, first words, ready-made questions and an off switch are in **Studio → The design → Assistant**. It knows everything that is published, so there is nothing to teach it. For what the site doesn’t say (full-time work, remote, relocating), add a line under **Extra facts**; otherwise it says it doesn’t know.

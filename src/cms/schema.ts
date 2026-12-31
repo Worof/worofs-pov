@@ -114,6 +114,15 @@ export const TYPES: readonly EntryType[] = [
   },
   { id: "photo", name: "Photos", one: "photo", about: "Your contact sheet on the Creative page.", addTo: "start", fields: [title, { name: "image", label: "Photo", kind: "image", required: true }] },
   {
+    id: "exhibit", name: "Gallery pictures", one: "picture", about: "The pictures on the wall of the Gallery page. People walk past them in this order.",
+    fields: [
+      title,
+      { name: "image", label: "Picture", kind: "image", required: true },
+      { name: "note", label: "One line about it", kind: "long", help: "Keep it short. It is read while walking." },
+      { name: "href", label: "Where its story is", kind: "url", help: "A page here, such as /work/hadota, or a full address." },
+    ],
+  },
+  {
     id: "role", name: "Experience", one: "role", about: "The timeline on the About page.",
     fields: [title, { name: "place", label: "Where", kind: "text", required: true }, { name: "when", label: "When", kind: "text" }, { name: "brand", label: "Brand", kind: "ref", to: "brand", help: "Adds the logo." }, { name: "did", label: "What you did", kind: "long" }],
   },
@@ -169,6 +178,7 @@ export const TYPES: readonly EntryType[] = [
       { name: "tagline", label: "Line under it", kind: "text" },
       { name: "start", label: "Button", kind: "text", help: "Leave it empty for no button." },
       { name: "startHref", label: "The button opens", kind: "url", help: "Empty: the rest of the page, with sound on." },
+      { name: "play", label: "Play button", kind: "text", help: "It takes people on the walk past your pictures. Leave it empty for no button." },
       { name: "image", label: "Another picture instead of the painting", kind: "image", help: "Best at 2500 × 1400 or larger. The painting’s own movement (river, scarf, steam) belongs to the painting, so a new picture stands still. Remove it to get the painting back." },
       { name: "noBag", label: "Hide the row of small icons", kind: "toggle" },
       { name: "noBirds", label: "Hide the birds", kind: "toggle" },

@@ -1,3 +1,4 @@
+import type { Exhibit } from "@/domain/exhibit";
 import type { Entry } from "@/cms/fields";
 import type { AssistantSettings } from "@/domain/assistant";
 import type { Hotspot } from "@/domain/hotspot";
@@ -42,6 +43,7 @@ export interface ProfileReader {
   certificates(): Promise<readonly Certificate[]>;
   interests(): Promise<readonly Interest[]>;
   tools(): Promise<readonly ToolNote[]>;
+  exhibits(): Promise<readonly Exhibit[]>;
   photos(): Promise<readonly Photo[]>;
   brands(): Promise<readonly Brand[]>;
 }

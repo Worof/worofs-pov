@@ -33,7 +33,7 @@ test("every link in the menu goes where it says", async ({ page, isMobile }) => 
   }
 });
 
-for (const path of ["/", "/work", "/work/hadota", "/creative", "/tools", "/life", "/pov", "/pov/market-before-product", "/pov/chatgpt-industry-researcher", "/pov/tiktok-ai-customer-journey", "/pov/spotify-saktak-khadra", "/work/kwefi", "/work/apexstallion", "/work/muzdan-films", "/work/youtube-audit", "/about", "/services", "/ar", "/ar/about", "/ar/services", "/ar/work", "/ar/creative", "/ar/life", "/ar/tools", "/ar/pov", "/ar/work/muzdan-films", "/ar/work/hadota"]) {
+for (const path of ["/", "/work", "/work/hadota", "/creative", "/gallery", "/ar/gallery", "/tools", "/life", "/pov", "/pov/market-before-product", "/pov/chatgpt-industry-researcher", "/pov/tiktok-ai-customer-journey", "/pov/spotify-saktak-khadra", "/work/kwefi", "/work/apexstallion", "/work/muzdan-films", "/work/youtube-audit", "/about", "/services", "/ar", "/ar/about", "/ar/services", "/ar/work", "/ar/creative", "/ar/life", "/ar/tools", "/ar/pov", "/ar/work/muzdan-films", "/ar/work/hadota"]) {
   test(`${path} loads without errors or sideways scrolling`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -58,7 +58,7 @@ for (const [width, height] of [[320, 568], [375, 667], [844, 390], [820, 1180], 
   test(`nothing is cut off or overlapping at ${width} × ${height}`, async ({ browser, isMobile }) => {
     test.skip(isMobile, "sets its own sizes");
     const page = await (await browser.newContext({ viewport: { width, height }, hasTouch: width < 1000 })).newPage();
-    for (const path of ["/", "/about", "/work", "/work/gulf-arabic", "/creative", "/life", "/tools", "/pov", "/pov/ai-wont-fix-your-workflow", "/work/kwefi", "/work/apexstallion", "/services", "/ar", "/ar/about", "/ar/services", "/ar/work", "/ar/creative", "/ar/tools", "/ar/work/muzdan-films"]) {
+    for (const path of ["/", "/about", "/work", "/work/gulf-arabic", "/creative", "/gallery", "/life", "/tools", "/pov", "/pov/ai-wont-fix-your-workflow", "/work/kwefi", "/work/apexstallion", "/services", "/ar", "/ar/about", "/ar/services", "/ar/work", "/ar/creative", "/ar/tools", "/ar/work/muzdan-films"]) {
       await page.goto(path);
       const cut = await page.evaluate(() => {
         const wide = document.documentElement.clientWidth;
@@ -280,4 +280,59 @@ test("the assistant speaks Arabic, and gives the question back when something fa
   await page.unroute("**/api/assistant");
   await page.keyboard.press("Enter");
   await expect(chat.getByRole("link", { name: "كاتبة إعلانية" })).toHaveAttribute("href", "/ar/services#copywriter");
+});
+
+test("the gallery: walking, looking closer, and the list", async ({ page }) => {
+  await page.goto("/gallery");
+  await expect(page.locator("[data-ready]")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Walk the Corniche with me" })).toBeVisible();
+  await page.getByRole("button", { name: "Next picture" }).click();
+  await expect(page.getByRole("heading", { name: "Fisherman in the mist" })).toBeVisible();
+  await page.getByRole("slider", { name: "Your place on the walk" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("heading", { name: "An exoskeleton that runs" })).toBeVisible();
+  await page.getByRole("button", { name: "Look closer", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Step back" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Look closer", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "List" }).click();
+  await expect(page.getByRole("listitem").filter({ has: page.getByRole("img") }).filter({ has: page.getByRole("heading", { level: 2 }) })).toHaveCount(18);
+  await page.getByRole("button", { name: "Walk", exact: true }).click();
+  await expect(page.locator("[data-ready]")).toBeVisible();
+  await page.getByRole("button", { name: "Next picture" }).click();
+  await page.getByRole("link", { name: "See the story" }).click();
+  await expect(page).toHaveURL(/\/creative#photos$/);
+});
+
+test("Play on the home scene opens the walk, and everything in it can be found", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /Press start/ })).toBeVisible();
+  await page.getByRole("link", { name: "Play the walk" }).click();
+  await expect(page).toHaveURL(/\/gallery$/);
+  await expect(page.locator("[data-ready]")).toBeVisible();
+  const game = page.getByRole("group", { name: "Things to try" });
+  await game.getByRole("button", { name: "Pet the cat" }).click();
+  await expect(game.getByRole("button", { name: "Pet the cat (done)" })).toBeVisible();
+  await game.getByRole("button", { name: "Send off a felucca" }).click();
+  await game.getByRole("button", { name: "Switch a lamp" }).click();
+  for (const title of ["Fisherman in the mist", "An exoskeleton that runs"]) {
+    await page.getByRole("button", { name: "Next picture" }).click();
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+    await page.getByRole("button", { name: "Look closer", exact: true }).click();
+    await page.getByRole("button", { name: "Step back" }).click();
+  }
+  await page.getByRole("button", { name: "Next picture" }).click();
+  await expect(page.getByRole("heading", { name: "An exoskeleton that runs" })).toBeHidden();
+  await page.getByRole("button", { name: "Look closer", exact: true }).click();
+  await page.getByRole("button", { name: "Step back" }).click();
+  await expect(game.getByRole("button", { name: "Look closer at three pictures (done)" })).toBeVisible();
+  await game.getByRole("button", { name: "Walk to the end" }).click();
+  await expect(game.getByRole("status", { includeHidden: true })).toHaveText("All found!", { timeout: 15_000 });
+});
+
+test("the gallery is a list where the walk can’t be drawn", async ({ page }) => {
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  await page.goto("/gallery");
+  await expect(page.getByRole("link", { name: "My acrylic painting" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "List" })).toHaveCount(0);
 });

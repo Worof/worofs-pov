@@ -11,6 +11,7 @@ My portfolio, built like a small game by the Nile. It shows my work in marketing
 | | |
 | --- | --- |
 | **The home scene** | One painting. The river, the scarf and the steam move. Point at an object to see what’s behind it. |
+| **The gallery** | A walk along the Corniche in 3D, past my pictures. A cat leads the way. |
 | **The assistant** | Answers questions about my work, listens to an idea, and helps you write to me or book a call. |
 | **37 projects** | Code on one page, creative work on another. Each has its own story, pictures and links. |
 | **6 services** | Each one says how I do it, step by step, and which projects show it. |
@@ -49,6 +50,12 @@ flowchart LR
 - **No dead end.** If Google is busy, fixed rules answer from the same content.
 
 How I check it: 40 questions in English and Egyptian Arabic, each with the expert and the pages it should reach. The first version found a right page for 21 of the 30 that need one. This one finds all 30. On 24 new questions it hadn’t seen, it found the page for 18 of 20 and the expert for 20 of 24 before I fixed the rest.
+
+## The gallery
+
+![Walking along the Nile past the pictures, then looking closer at one](docs/readme/gallery.gif)
+
+**Play the walk** on the home scene takes you in. Scroll or drag to walk, and try five small things on the way: pet the cat, send off a felucca, switch a lamp, look closer at three pictures, reach the end. The scenery is drawn in code, in big pixels, and turns to evening with the rest of the site. The pictures are the real ones. If a device can’t draw it, the same pictures are a list.
 
 ## Two languages
 
@@ -89,6 +96,7 @@ flowchart TB
 | Part | Made with |
 | --- | --- |
 | Pages | Next.js (App Router), React, TypeScript, CSS Modules, Motion |
+| The gallery | three.js, with scenery drawn in code |
 | The moving painting | WebGL, and hand-drawn 12 × 12 pixel icons |
 | Content and studio | Supabase: Postgres with row-level security, sign-in, storage |
 | Assistant | Google Gemini, with fixed rules around it and behind it |
@@ -97,7 +105,7 @@ flowchart TB
 
 ```
 src/app           routes
-src/features      the scene, the studio, the assistant, projects, certificates…
+src/features      the scene, the gallery, the studio, the assistant, projects, certificates…
 src/server        mail, database, the assistant’s brain
 src/repositories  how pages ask for content
 src/cms           what can be edited, and how it is kept safe

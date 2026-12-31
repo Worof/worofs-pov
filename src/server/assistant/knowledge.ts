@@ -43,7 +43,7 @@ async function read(lang: Lang) {
     ...me.notes.map((n): Doc => ({ kind: "note", title: "", href: "/about", brief: n, text: n })),
   ];
   const outside = [settings.booking, settings.linkedin, settings.github, settings.instagram, settings.blog, settings.newsletterLink, `mailto:${settings.email}`];
-  const links = new Set([...docs.map((d) => d.href), "/", "/about", "/services", "/work", "/creative", "/life", "/tools", "/pov", ...outside].filter(Boolean).map(tidy));
+  const links = new Set([...docs.map((d) => d.href), "/", "/about", "/services", "/work", "/creative", "/gallery", "/life", "/tools", "/pov", ...outside].filter(Boolean).map(tidy));
   /** What she chose to show first on the home page. */
   const first = all.filter((p) => p.featured).slice(0, 3).flatMap((p) => docs.filter((d) => d.href === `/work/${p.slug}`));
   return { settings, me, docs, links, first };

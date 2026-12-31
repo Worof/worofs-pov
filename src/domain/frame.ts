@@ -19,6 +19,8 @@ export interface Hero {
   intro: string;
   start: string;
   startHref: string;
+  /** The button that opens the walk. Empty for none. */
+  play: string;
   image?: Shot;
   noBag: boolean;
   noBirds: boolean;

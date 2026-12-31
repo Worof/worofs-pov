@@ -137,7 +137,10 @@ export function NileScene({ hero, hotspots }: { hero: Hero; hotspots: readonly H
         </div>}
         <p className="sr">{hero.intro}</p>
       </div>
-      {hero.start && (hero.startHref ? <ShutterLink className={styles.down} href={hero.startHref}>{hero.start}</ShutterLink> : <a className={styles.down} href="#more" data-sound="none" aria-label={hero.start === "Press start" || hero.start === "ابدأ اللعب" ? t.pressStartHint : undefined} onClick={() => { setSound(true); play("start"); }}>{hero.start}</a>)}
+      <div className={styles.go}>
+        {hero.play && <ShutterLink className={`${styles.down} ${styles.play}`} href="/gallery" data-sound="none" onClick={() => { setSound(true); play("start"); }}>{hero.play}</ShutterLink>}
+        {hero.start && (hero.startHref ? <ShutterLink className={styles.down} href={hero.startHref}>{hero.start}</ShutterLink> : <a className={styles.down} href="#more" data-sound="none" aria-label={hero.start === "Press start" || hero.start === "ابدأ اللعب" ? t.pressStartHint : undefined} onClick={() => { setSound(true); play("start"); }}>{hero.start}</a>)}
+      </div>
 
       <AnimatePresence>
         {frame && active && (

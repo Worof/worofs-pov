@@ -4,6 +4,7 @@ import { SUPABASE_KEY, SUPABASE_URL, cmsReady } from "@/cms/env";
 import type { Entry } from "@/cms/fields";
 import bundle from "@/content/entries.json";
 import { site } from "@/content/site";
+import type { Exhibit } from "@/domain/exhibit";
 import type { FooterBar, HeaderBar, Hero, Look } from "@/domain/frame";
 import type { AssistantSettings } from "@/domain/assistant";
 import { BUILT_IN, type NavItem, type Section, type SitePage } from "@/domain/page";
@@ -82,6 +83,7 @@ function open(lang: Lang): Content {
       },
       interests: () => library.list<Interest>("interest"),
       tools: () => library.list<ToolNote>("tool"),
+      exhibits: async () => { const own = await library.list<Exhibit>("exhibit"); return own.length ? own : fallback.list<Exhibit>("exhibit"); },
       photos: () => library.list<Photo>("photo"),
       brands: async () => [...(await library.brands()).values()].filter((b) => !b.offStrip),
     },

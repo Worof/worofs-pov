@@ -37,9 +37,11 @@
 .lang { order: 3; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 8px; font: 600 1.0625rem/1 var(--body); text-decoration: none; } .lang[lang="en"] { font: 400 1.4rem/1 var(--ui); } .lang:hover { color: var(--accent-text); }
 .lang span + span { display: none; }
 @media (min-width: 1241px) { .nav a[data-home] { display: none; } } /* the name on the left already leads home */
-@media (min-width: 1241px) and (max-width: 1420px) { .nav a:not(.icon) { font-size: 1.38rem; padding-inline: 21px 5px; } .nav a:not(.icon)::before { inset-inline-start: 5px; top: 11px; } }
+@media (min-width: 1241px) and (max-width: 1540px) { .nav a:not(.icon) { font-size: 1.38rem; padding-inline: 21px 5px; } .nav a:not(.icon)::before { inset-inline-start: 5px; top: 11px; } }
 @media (max-width: 1240px) { .lang span:not(:last-child) { display: none; } .lang span + span { display: inline; } .lang { order: 0; flex: none; min-width: 48px; height: 48px; background: var(--raise); box-shadow: var(--frame); } .icon.sound { margin-inline: auto 0; } .header { gap: 14px; } }
 @media (max-width: 400px) { .header { gap: 11px; } .lang { padding: 0 6px; } .icon.sound { width: 44px; } }
 @media (min-width: 1241px) { .header[data-home]:not([data-scrolled]) :is(.lang, .sound) { margin-top: 7px; } }
 @media (min-width: 1241px) { .nav a { white-space: nowrap; } }
-@media (min-width: 1241px) and (max-width: 1340px) { .nav a:not(.icon) { font-size: 1.32rem; padding-inline: 17px 2px; } .nav a:not(.icon)::before { inset-inline-start: 2px; } }
+@media (min-width: 1241px) and (max-width: 1400px) { .nav a:not(.icon) { font-size: 1.32rem; padding-inline: 17px 2px; } .nav a:not(.icon)::before { inset-inline-start: 2px; } }
+@media (min-width: 1241px) and (max-width: 1310px) { .header { padding-inline: 34px; } }
+@media (max-width: 380px) { .header { gap: 9px; padding-inline: 12px; } .mark { font-size: 1.35rem; } .burger { padding: 0 9px; font-size: 1.25rem; } .icon.sound { width: 40px; flex: none; } .lang { min-width: 42px; padding: 0 4px; } }

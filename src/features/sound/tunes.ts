@@ -20,6 +20,7 @@ export const TUNES = {
   type: { wave: "square", volume: 0.018, notes: [[210, 0, 0.02]] },
   day: { wave: "triangle", volume: 0.13, notes: [[392, 0, 0.09], [494, 0.09, 0.09], [659, 0.18, 0.2]] },
   night: { wave: "triangle", volume: 0.13, notes: [[659, 0, 0.09], [494, 0.09, 0.09], [330, 0.18, 0.26]] },
+  meow: { wave: "triangle", volume: 0.13, notes: [[520, 0, 0.1, 880], [880, 0.1, 0.28, 430]] },
   shutter: { wave: "noise", volume: 0.09, notes: [[2400, 0, 0.035], [1500, 0.07, 0.05]] },
   lift: { wave: "square", volume: 0.045, notes: [[260, 0, 0.09, 520]] },
   drop: { wave: "square", volume: 0.045, notes: [[300, 0, 0.1, 90]] },

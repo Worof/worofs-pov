@@ -44,6 +44,10 @@ const EN = {
     subject: "About: {t}",
   },
   "Message pop-up": { writeText: "Two lines are enough. Tell me what you’re working on, or what’s bothering you.", yourName: "Your name", yourEmail: "Your email", yourMessage: "Your message", send: "Send", sending: "Sending…", writePromise: "I use your email only to answer you.", sentTitle: "It’s on its way", sentText: "Thank you. I read every message myself, and I’ll answer to the email you left.", sendFailed: "It didn’t send. Try again, or write to" },
+  Gallery: {
+    galleryHint: "Scroll or drag to walk. Click a picture to look closer, and try the cat, the lamps and the boats.", galleryGame: "Things to try", taskDone: "done", petCat: "Pet the cat", sendBoat: "Send off a felucca", turnLamp: "Switch a lamp", lookThree: "Look closer at three pictures", reachEnd: "Walk to the end", galleryWalk: "Walk", galleryList: "List", lookCloser: "Look closer", stepBack: "Step back", seeStory: "See the story",
+    galleryPlace: "Your place on the walk", galleryNext: "Next picture", galleryBefore: "Previous picture", goGallery: "Take the walk",
+  },
   Assistant: {
     askPlaceholder: "Ask, or tell it your idea", askSend: "Send", askThinking: "Looking through my work…", askNew: "Start again", askYou: "You",
     askSmall: "This is an assistant, not me. It can get things wrong, so check with me on anything important.", askGoogle: "Google’s Gemini writes the answers, so keep private details out.",
@@ -94,6 +98,8 @@ const AR: Record<ArabicKey, string> = {
   contactTitle: "لا تعرف أيّها يناسبك؟", contactText: "معظم الناس كذلك. اكتب ما يشغلك في سطرين، وسأخبرك بما أظن أنه يحتاج إليه، حتى لو لم أكن أنا.", copyEmail: "انسخ بريدي", copied: "نُسخ!", onLinkedin: "راسلني على لينكدإن", book: "احجز مكالمة 45 دقيقة",
   subject: "بخصوص: {t}",
   writeText: "سطران يكفيان. احكِ لي عمّا تعمل عليه، أو عمّا يشغلك.", yourName: "اسمك", yourEmail: "بريدك الإلكتروني", yourMessage: "رسالتك", send: "أرسل", sending: "جارٍ الإرسال…", writePromise: "أستخدم بريدك للرد عليك فقط.", sentTitle: "رسالتك في الطريق", sentText: "شكرًا لك. أقرأ كل رسالة بنفسي، وسأردّ على البريد الذي تركته.", sendFailed: "لم تُرسَل. حاول مرة أخرى، أو اكتب إلى",
+  galleryHint: "مرّر أو اسحب لتمشي. اضغط على أي صورة لتقترب، وجرّب القطة والمصابيح والمراكب.", galleryGame: "أشياء تجرّبها", taskDone: "تم", petCat: "ربّت على القطة", sendBoat: "أطلق فلوكة", turnLamp: "شغّل مصباحًا أو أطفئه", lookThree: "اقترب من ثلاث صور", reachEnd: "امشِ حتى النهاية", galleryWalk: "تمشية", galleryList: "قائمة", lookCloser: "اقترب", stepBack: "ارجع خطوة", seeStory: "شاهد الحكاية",
+  galleryPlace: "مكانك على الكورنيش", galleryNext: "الصورة التالية", galleryBefore: "الصورة السابقة", goGallery: "ابدأ التمشية",
   askPlaceholder: "اسأل، أو احكِ له فكرتك", askSend: "أرسل", askThinking: "يبحث في أعمالي…", askNew: "ابدأ من جديد", askYou: "أنت",
   askSmall: "هذا مساعد، ولستُ أنا. قد يخطئ، فاسألني عن أي أمر مهم.", askGoogle: "الإجابات يكتبها Gemini من جوجل، فلا تكتب تفاصيل خاصة.",
   askFailed: "لم تصل رسالتك. حاول مرة أخرى، أو راسلني.", askTooMany: "أسئلة كثيرة في دقيقة واحدة. انتظر قليلًا، أو راسلني.",

@@ -70,6 +70,10 @@
           "hidden": false
         },
         {
+          "id": "section:corniche",
+          "hidden": false
+        },
+        {
           "id": "hire",
           "hidden": false
         },
@@ -3981,6 +3985,312 @@
     }
   },
   {
+    "type": "exhibit",
+    "slug": "the-painting",
+    "position": 10,
+    "status": "published",
+    "data": {
+      "title": "My acrylic painting",
+      "image": {
+        "src": "/work/painting-1.webp",
+        "alt": "A dark figure with a flower for a head sits on a wall between lit windows, under a red sun",
+        "width": 900,
+        "height": 1200
+      },
+      "note": "I painted him in acrylic. Later I directed Claude, frame by frame, until he got up and flew.",
+      "href": "/work/painting"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "fisherman",
+    "position": 20,
+    "status": "published",
+    "data": {
+      "title": "Fisherman in the mist",
+      "image": {
+        "src": "/photos/fisherman-in-the-mist.webp",
+        "alt": "A fisherman standing in a small boat, almost lost in fog",
+        "width": 640,
+        "height": 640
+      },
+      "note": "He was there before the light was.",
+      "href": "/creative#photos"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "running-in-wood",
+    "position": 30,
+    "status": "published",
+    "data": {
+      "title": "An exoskeleton that runs",
+      "image": {
+        "src": "/work/simsuit-running.webp",
+        "alt": "A man in a VR headset leans into a run, with the wooden spine of the exoskeleton along his back",
+        "width": 992,
+        "height": 1200
+      },
+      "note": "My graduation project: a wooden spine, a VR headset, and motors that push back.",
+      "href": "/work/realitysimsuit"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "what-we-wear",
+    "position": 40,
+    "status": "published",
+    "data": {
+      "title": "What We Wear, What We Carry",
+      "image": {
+        "src": "/work/essay-what-we-wear.webp",
+        "alt": "Essay cover: a sculpted hand wearing bracelets, in a gold arch on black marble",
+        "width": 760,
+        "height": 1145
+      },
+      "note": "An essay on jewellery and identity in modern Egypt.",
+      "href": "/work/sugarfreetalks"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "one-piece",
+    "position": 50,
+    "status": "published",
+    "data": {
+      "title": "One piece, held still",
+      "image": {
+        "src": "/work/films-strip-1.webp",
+        "alt": "A gold bird necklace on a stand, framed as a strip of film",
+        "width": 540,
+        "height": 960
+      },
+      "note": "The first second of a teaser for Muzdan x Dar Fatem. Still enough to want.",
+      "href": "/work/muzdan-films"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "iron-bridge",
+    "position": 60,
+    "status": "published",
+    "data": {
+      "title": "Iron bridge",
+      "image": {
+        "src": "/photos/iron-bridge.webp",
+        "alt": "An iron truss bridge over the Nile, a wooden boat moored in the reeds",
+        "width": 640,
+        "height": 640
+      },
+      "note": "The bridge at the end of the day, and a boat that wasn’t in a hurry.",
+      "href": "/creative#photos"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "not-ready",
+    "position": 70,
+    "status": "published",
+    "data": {
+      "title": "لسة مش جاهز؟",
+      "image": {
+        "src": "/work/samir-ali-billboard.webp",
+        "alt": "A billboard split in black and white above a busy Cairo street",
+        "width": 771,
+        "height": 551
+      },
+      "note": "A back-to-school billboard. No client, no brief. The black half asks, the white half answers.",
+      "href": "/work/not-ready-yet"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "stitched-in",
+    "position": 80,
+    "status": "published",
+    "data": {
+      "title": "Stitched In",
+      "image": {
+        "src": "/work/essay-stitched-in.webp",
+        "alt": "Essay cover: three ancient Egyptian figures in green, on a pink background",
+        "width": 480,
+        "height": 483
+      },
+      "note": "What Egyptian local brands say about who we are.",
+      "href": "/work/sugarfreetalks"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "spa-day",
+    "position": 90,
+    "status": "published",
+    "data": {
+      "title": "A spa day for a spoiled cat",
+      "image": {
+        "src": "/work/gulf-muntajat-spa.webp",
+        "alt": "A cat resting with cucumber slices on its eyes, beside a bag of cat food",
+        "width": 640,
+        "height": 640
+      },
+      "note": "Concept and copy for the Gulf market. The cat approved it.",
+      "href": "/work/gulf-arabic"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "the-breakwater",
+    "position": 100,
+    "status": "published",
+    "data": {
+      "title": "Cat on the breakwater",
+      "image": {
+        "src": "/photos/cat-on-the-breakwater.webp",
+        "alt": "An orange and white cat sitting on concrete breakwater blocks by the sea",
+        "width": 640,
+        "height": 640
+      },
+      "note": "Nobody briefed this one. Nobody could have.",
+      "href": "/creative#photos"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "then-and-now",
+    "position": 110,
+    "status": "published",
+    "data": {
+      "title": "Then and now",
+      "image": {
+        "src": "/work/apexstallion-then-now.webp",
+        "alt": "Two men side by side, one in an archive look and one in a modern office",
+        "width": 740,
+        "height": 740
+      },
+      "note": "A documentary-style film about two generations of men. I wrote it, then I ran the room.",
+      "href": "/work/apexstallion"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "two-beans",
+    "position": 120,
+    "status": "published",
+    "data": {
+      "title": "Two beans in love",
+      "image": {
+        "src": "/work/ghumrah-reel.webp",
+        "alt": "Two coffee bean characters with a small heart between them, on yellow",
+        "width": 560,
+        "height": 983
+      },
+      "note": "From a reel for Ghumrah, my coffee brand on paper.",
+      "href": "/work/ghumrah"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "hadota-home",
+    "position": 130,
+    "status": "published",
+    "data": {
+      "title": "Hadota",
+      "image": {
+        "src": "/work/hadota-today.webp",
+        "alt": "The Hadota app suggesting the coffee of the day in Egyptian Arabic",
+        "width": 540,
+        "height": 960
+      },
+      "note": "A barista who lives in an app, speaks Egyptian, and has opinions about your coffee.",
+      "href": "/work/hadota"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "red-evening",
+    "position": 140,
+    "status": "published",
+    "data": {
+      "title": "Red evening",
+      "image": {
+        "src": "/photos/red-evening.webp",
+        "alt": "A red sunset over the river under dark clouds and leaves",
+        "width": 640,
+        "height": 640
+      },
+      "note": "Two minutes later it was gone.",
+      "href": "/creative#photos"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "lunora",
+    "position": 150,
+    "status": "published",
+    "data": {
+      "title": "A page that sells a hair dryer",
+      "image": {
+        "src": "/work/kwefi-lunora.webp",
+        "alt": "The Lunora product page, with a white hair dryer and its headline",
+        "width": 1180,
+        "height": 789
+      },
+      "note": "One of the 200+ brands I worked on at Kwefi.",
+      "href": "/work/kwefi"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "between-stations",
+    "position": 160,
+    "status": "published",
+    "data": {
+      "title": "Between Stations",
+      "image": {
+        "src": "/work/essay-between-stations.webp",
+        "alt": "Poem cover: an empty metro platform at night",
+        "width": 870,
+        "height": 870
+      },
+      "note": "A poem about the stretch between who you were and who you’re becoming.",
+      "href": "/work/sugarfreetalks"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "coffee-2022",
+    "position": 170,
+    "status": "published",
+    "data": {
+      "title": "Where the coffee began",
+      "image": {
+        "src": "/work/homemade-coffee-hero.webp",
+        "alt": "Landing page with a drawn pour-over and the line Make your favourite coffee at home now",
+        "width": 1200,
+        "height": 563
+      },
+      "note": "A landing page from 2022. The coffee theme never really left after this one.",
+      "href": "/work/homemade-coffee"
+    }
+  },
+  {
+    "type": "exhibit",
+    "slug": "river-tree",
+    "position": 180,
+    "status": "published",
+    "data": {
+      "title": "River under the tree",
+      "image": {
+        "src": "/photos/river-under-the-tree.webp",
+        "alt": "Late sun on the river, framed by hanging leaves",
+        "width": 640,
+        "height": 640
+      },
+      "note": "The end of the walk. The river goes on.",
+      "href": "/life"
+    }
+  },
+  {
     "type": "role",
     "slug": "computer-and-control-systems-engineering-kafr-el-sheikh-university",
     "position": 10,
@@ -5458,6 +5768,18 @@
     }
   },
   {
+    "type": "page",
+    "slug": "gallery",
+    "position": 45,
+    "status": "published",
+    "data": {
+      "title": "Walk the Corniche with me",
+      "intro": "The things I made, on a wall by the Nile. Take your time, the river isn’t going anywhere.",
+      "menuLabel": "Gallery",
+      "description": "A walk along the Nile past the work of Worof Ahmed: paintings, films, photographs, campaigns and essays."
+    }
+  },
+  {
     "type": "header",
     "slug": "site",
     "position": 10,
@@ -5485,6 +5807,10 @@
         {
           "label": "Creative",
           "href": "/creative"
+        },
+        {
+          "label": "Gallery",
+          "href": "/gallery"
         },
         {
           "label": "Life",
@@ -5515,7 +5841,8 @@
       "title": "Worof’s POV",
       "tagline": "Marketing, AI, engineering, and everything in between.",
       "start": "Press start",
-      "intro": "I’m Worof Ahmed, an Egyptian engineer who writes, leads creative teams and builds AI. I’m everything, and everything in between. Point at my things to look around."
+      "intro": "I’m Worof Ahmed, an Egyptian engineer who writes, leads creative teams and builds AI. I’m everything, and everything in between. Point at my things to look around.",
+      "play": "Play the walk"
     }
   },
   {
@@ -5851,6 +6178,28 @@
       ],
       "linkLabel": "Watch it with sound",
       "linkHref": "/work/painting"
+    }
+  },
+  {
+    "type": "section",
+    "slug": "corniche",
+    "position": 30,
+    "status": "published",
+    "data": {
+      "page": "home",
+      "title": "Got two minutes? Let’s walk.",
+      "layout": "image-left",
+      "body": "I hung some of my work on a wall by the Nile: a painting, two films, a wooden skeleton, and a cat at the spa. Another cat will show you the way.",
+      "images": [
+        {
+          "src": "/work/gallery-walk.webp",
+          "alt": "A promenade by the Nile at sunset, with pictures hanging along a curved stone wall and an orange cat on the railing",
+          "width": 1400,
+          "height": 880
+        }
+      ],
+      "linkLabel": "Take the walk",
+      "linkHref": "/gallery"
     }
   }
 ]

@@ -81,7 +81,7 @@ ${index(docs, "post")}
 Life
 ${index(docs, "interest")}
 
-Other pages: /about (experience, education, certificates), /services, /work, /creative, /tools, /life, /pov (blog)
+Other pages: /about (experience, education, certificates), /services, /work, /creative, /gallery (her pictures on a wall by the Nile, to walk past), /tools, /life, /pov (blog)
 Contact: ${[s.email, s.linkedin && `[LinkedIn](${s.linkedin})`, s.github && `[GitHub](${s.github})`].filter(Boolean).join(", ")}
 
 For this question

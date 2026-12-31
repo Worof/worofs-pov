@@ -21,3 +21,4 @@
 | R14 | Read in English and in Arabic, right to left, with a switch in the header | `src/i18n`, `/ar` |
 | R15 | Say how people can work with her, and let them write or book a call | `/services`, `features/contact` |
 | R16 | Answer visitors’ questions about her from the site’s own content, never invent, and help them write to her or book | `features/assistant`, `server/assistant`, ADR 5 |
+| R17 | Let visitors walk past her work along the Nile in 3D, with small things to find on the way, and see the same pictures as a list | `/gallery`, `features/gallery`, ADR 6 |
