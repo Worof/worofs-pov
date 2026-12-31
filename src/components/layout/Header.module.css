@@ -42,6 +42,7 @@
 @media (max-width: 400px) { .header { gap: 11px; } .lang { padding: 0 6px; } .icon.sound { width: 44px; } }
 @media (min-width: 1241px) { .header[data-home]:not([data-scrolled]) :is(.lang, .sound) { margin-top: 7px; } }
 @media (min-width: 1241px) { .nav a { white-space: nowrap; } }
-@media (min-width: 1241px) and (max-width: 1400px) { .nav a:not(.icon) { font-size: 1.32rem; padding-inline: 17px 2px; } .nav a:not(.icon)::before { inset-inline-start: 2px; } }
+@media (min-width: 1241px) and (max-width: 1470px) { .nav a:not(.icon) { font-size: 1.32rem; padding-inline: 17px 2px; } .nav a:not(.icon)::before { inset-inline-start: 2px; } }
 @media (min-width: 1241px) and (max-width: 1310px) { .header { padding-inline: 34px; } }
 @media (max-width: 380px) { .header { gap: 9px; padding-inline: 12px; } .mark { font-size: 1.35rem; } .burger { padding: 0 9px; font-size: 1.25rem; } .icon.sound { width: 40px; flex: none; } .lang { min-width: 42px; padding: 0 4px; } }
+@media (min-width: 1241px) { .icon { flex: none; } }
