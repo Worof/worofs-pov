@@ -1560,10 +1560,6 @@
         {
           "title": "Then I made it easier to understand",
           "text": "I felt the first version was hard for some people. There were six places to log things, and only one of them changed the score. The stars followed the prayers, the number followed the tasks, and the goals were just boxes to tick.\n\nSo in the second version, everything follows the day:\n\n- **The day** is 100 points, shared among your tasks by how much they matter.\n- **The week, the month and the year** are the average of their days.\n- **The goals** move by themselves when you do the task behind them.\n\nThe home page changed too. What’s left today comes first, and new people can start from a ready set of tasks."
-        },
-        {
-          "title": "لماذا هي مهمة؟",
-          "text": "لأن الشهر لا يضيع مرة واحدة، بل يضيع يومًا بعد يوم دون أن ننتبه. المفكرة تجعل كل يوم مرئيًا: الصلاة والأذكار والقرآن والمهام في صفحة واحدة. تسجّل يومك مرة واحدة، ومنه تُحسب نتيجة الأسبوع والشهر والسنة وتتقدم أهدافك، ثم تقرير يخبرك بما ثبتَّ عليه وما يحتاج إلى مراجعة. وهي للجميع: كل شخص يختار مهامه ويعدّلها كما يناسبه."
         }
       ]
     }
