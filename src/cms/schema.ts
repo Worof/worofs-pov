@@ -120,6 +120,31 @@ export const TYPES: readonly EntryType[] = [
       { name: "image", label: "Picture", kind: "image", required: true },
       { name: "note", label: "One line about it", kind: "long", help: "Keep it short. It is read while walking." },
       { name: "href", label: "Where its story is", kind: "url", help: "A page here, such as /work/hadota, or a full address." },
+      { name: "stop", label: "Stop it hangs at", kind: "ref", to: "stop", help: "Empty: the stop of its project’s category." },
+    ],
+  },
+  {
+    id: "stop", name: "Gallery stops", one: "stop", about: "The stops of the walk, in order. Each has a sign, something to touch, and pictures. A stop with a category hangs that category’s projects by itself.", addTo: "end",
+    fields: [
+      title,
+      { name: "text", label: "A line or two about it", kind: "long", help: "Empty: the category’s own words." },
+      { name: "thing", label: "What stands there", kind: "select", options: choices([["boat", "The boat, for the ride"], ["easel", "Easel that plays a clip"], ["arcade", "Arcade machine"], ["robots", "Three robots"], ["guesser", "Guessing machine"], ["chart", "Chart on a board"], ["computer", "Old computer"], ["headset", "VR headset"], ["megaphone", "Megaphone"], ["telescope", "Telescope"], ["flip", "Billboard that flips"], ["coffee", "Coffee cart"], ["typewriter", "Typewriter"], ["camera", "Camera that makes postcards"], ["news", "Newspaper stand, with your last posts"], ["toolbox", "Toolbox"], ["phone", "Phone, to reach you"]]) },
+      { name: "category", label: "Category", kind: "ref", to: "category", help: "Its projects hang here, up to four." },
+      { name: "says", label: "What it answers", kind: "lines", help: "One line each time someone touches it." },
+      { name: "clip", label: "Clip for the easel", kind: "url", help: "A short silent video, such as /video/painting-clip.mp4." },
+      { name: "href", label: "Link", kind: "url" },
+      { name: "linkLabel", label: "Words on the link", kind: "text" },
+    ],
+  },
+  {
+    id: "chapter", name: "Boat ride", one: "part of the story", about: "Your story, told on the boat. Each part has its own small island.", addTo: "end",
+    fields: [
+      title,
+      { name: "when", label: "When", kind: "text" },
+      { name: "text", label: "What happened", kind: "long", required: true, help: "Two or three short sentences." },
+      { name: "drawing", label: "What stands on the island", kind: "select", options: choices([["home", "House and pigeon tower"], ["campus", "University"], ["solar", "Solar panels"], ["letters", "Board with letters"], ["megaphone", "Megaphone"], ["shop", "Shop"], ["robots", "Robots"], ["jewel", "Jewellery"], ["coffee", "Coffee cart"], ["light", "Lighthouse"]]) },
+      { name: "href", label: "Link", kind: "url" },
+      { name: "linkLabel", label: "Words on the link", kind: "text" },
     ],
   },
   {

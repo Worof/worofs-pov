@@ -1,4 +1,4 @@
-import type { Exhibit } from "@/domain/exhibit";
+import type { Chapter, Exhibit, Stop } from "@/domain/exhibit";
 import type { Entry } from "@/cms/fields";
 import type { AssistantSettings } from "@/domain/assistant";
 import type { Hotspot } from "@/domain/hotspot";
@@ -44,6 +44,9 @@ export interface ProfileReader {
   interests(): Promise<readonly Interest[]>;
   tools(): Promise<readonly ToolNote[]>;
   exhibits(): Promise<readonly Exhibit[]>;
+  /** The stops of the walk, and the story told on the boat. */
+  stops(): Promise<readonly Stop[]>;
+  chapters(): Promise<readonly Chapter[]>;
   photos(): Promise<readonly Photo[]>;
   brands(): Promise<readonly Brand[]>;
 }

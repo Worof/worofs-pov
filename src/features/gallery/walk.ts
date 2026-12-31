@@ -45,6 +45,19 @@ export function looking(index: number, size: { w: number; h: number; y: number }
   return { at: point(s, WALL - Math.min(back + 0.1, WALL - RAIL + 1.5), size.y, side), to: point(s, WALL, size.y, side) };
 }
 
+/** How far out on the river the boat sails, how far apart its islands are, and how far ahead the next one waits. */
+export const SAIL = WALL - 27;
+export const LEG = 21;
+export const AHEAD = 13;
+/** Where you sit in the boat, `index` islands into the story, once it has left the stop at `dock`. */
+export function sailing(index: number, dock: number, aspect: number, side: Side = 1): Pose {
+  const narrow = portrait(aspect), s = dock + index * LEG, a = s / WALL, yaw = narrow ? 0.3 : 0.12, at = point(s, SAIL, 0.55, side);
+  const on = [-side * Math.sin(a), -Math.cos(a)] as const, out = [side * Math.cos(a), -Math.sin(a)] as const;
+  return { at, to: [at[0] + (on[0] * Math.cos(yaw) + out[0] * Math.sin(yaw)) * 10, narrow ? 0.1 : 0.9, at[2] + (on[1] * Math.cos(yaw) + out[1] * Math.sin(yaw)) * 10] };
+}
+/** The middle of island number `index`. */
+export const islandAt = (index: number, dock: number, side: Side = 1) => point(dock + index * LEG + AHEAD, SAIL + 5.4, 0, side);
+
 /** How far the page is scrolled, as a picture number, and back. */
-export const indexAt = (scrolled: number, length: number, count: number) => (length > 0 ? clamp(scrolled / length, 0, 1) * (count - 1) : 0);
+export const indexAt = (scrolled: number, length: number, count: number) => (length > 0 ? clamp(scrolled / length, 0, 1) * Math.max(0, count - 1) : 0);
 export const scrollFor = (index: number, length: number, count: number) => (count > 1 ? (clamp(index, 0, count - 1) / (count - 1)) * length : 0);

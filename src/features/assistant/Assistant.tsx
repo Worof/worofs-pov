@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PixelIcon } from "@/components/ui/PixelIcon";
 import type { AssistantSettings } from "@/domain/assistant";
 import { play } from "@/features/sound/sound";
@@ -17,9 +17,13 @@ export interface AssistantProps {
   thinks: boolean;
 }
 
+/** Opens the conversation from anywhere on the page. */
+export const ASK = "ask-worofs-assistant";
+
 export function Assistant(props: AssistantProps) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => { const ask = () => { setOpen(true); play("open"); }; addEventListener(ASK, ask); return () => removeEventListener(ASK, ask); }, []);
   // The button is hidden while the chat is open, so it can only take the focus back once it has returned.
   const close = () => { setOpen(false); play("back"); requestAnimationFrame(() => button.current?.focus({ preventScroll: true })); };
   return (

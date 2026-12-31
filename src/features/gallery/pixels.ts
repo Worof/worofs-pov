@@ -15,14 +15,14 @@ export function dice(seed: number) {
   return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 }
 
-type Pen = CanvasRenderingContext2D;
+export type Pen = CanvasRenderingContext2D;
 export function sheet(w: number, h: number, draw: (c: Pen) => void): HTMLCanvasElement {
   const el = document.createElement("canvas");
   el.width = w; el.height = h;
   draw(el.getContext("2d")!);
   return el;
 }
-const box = (c: Pen, color: string, x: number, y: number, w: number, h: number) => { c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+export const box = (c: Pen, color: string, x: number, y: number, w: number, h: number) => { c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
 
 export const sky = (m: Mood) => sheet(256, 128, (c) => {
   const roll = dice(7), band = 128 / m.sky.length;
@@ -126,3 +126,6 @@ export const cat = (frame: CatFrame, m: Mood) => sheet(17, 14, (c) => {
   const colors: Record<string, string> = { "#": m.night ? "#0b1626" : "#3a2318", o: m.night ? "#c47a45" : "#e9924f", w: m.night ? "#cdd5de" : "#fffaf0" };
   CAT[frame].forEach((row, y) => [...row].forEach((ch, x) => { if (colors[ch]) box(c, colors[ch], x, y, 1, 1); }));
 });
+
+/** Bounces over whatever can be touched. */
+export const arrow = () => sheet(11, 11, (c) => { for (let y = 0; y < 9; y++) { const w = y < 3 ? 11 : 11 - (y - 2) * 2 + 1; if (w > 0) box(c, "#101f31", 5.5 - w / 2, y, w, 1); } for (let y = 1; y < 6; y++) { const w = y < 3 ? 9 : 9 - (y - 2) * 2; if (w > 0) box(c, "#ffc94d", 5.5 - w / 2, y, w, 1); } });

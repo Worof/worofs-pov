@@ -4,7 +4,7 @@ import { SUPABASE_KEY, SUPABASE_URL, cmsReady } from "@/cms/env";
 import type { Entry } from "@/cms/fields";
 import bundle from "@/content/entries.json";
 import { site } from "@/content/site";
-import type { Exhibit } from "@/domain/exhibit";
+import type { Chapter, Exhibit, Stop } from "@/domain/exhibit";
 import type { FooterBar, HeaderBar, Hero, Look } from "@/domain/frame";
 import type { AssistantSettings } from "@/domain/assistant";
 import { BUILT_IN, type NavItem, type Section, type SitePage } from "@/domain/page";
@@ -46,6 +46,8 @@ function open(lang: Lang): Content {
   const projects = new Projects(library);
   /** The one entry of a type, or the one that ships with the site until she has saved her own. */
   const only = async <T extends object>(type: string) => (await library.list<T>(type))[0] ?? (await fallback.list<T>(type))[0]!;
+  /** All of a type, or those that ship with the site until she has some of her own. */
+  const many = async <T extends object>(type: string) => { const own = await library.list<T>(type); return own.length ? own : fallback.list<T>(type); };
   const rewrites = async () => (await only<{ texts: Record<Lang, Rewrites> }>("words")).texts[lang];
   /** Links that lead somewhere: /newsletter becomes the sign-up form, and a page that isn’t published any more drops out. */
   const working = async (links: readonly NavItem[]) => {
@@ -83,7 +85,9 @@ function open(lang: Lang): Content {
       },
       interests: () => library.list<Interest>("interest"),
       tools: () => library.list<ToolNote>("tool"),
-      exhibits: async () => { const own = await library.list<Exhibit>("exhibit"); return own.length ? own : fallback.list<Exhibit>("exhibit"); },
+      exhibits: () => many<Exhibit>("exhibit"),
+      stops: () => many<Stop>("stop"),
+      chapters: () => many<Chapter>("chapter"),
       photos: () => library.list<Photo>("photo"),
       brands: async () => [...(await library.brands()).values()].filter((b) => !b.offStrip),
     },

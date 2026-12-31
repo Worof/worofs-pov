@@ -36,7 +36,7 @@ export const PARTS: Record<string, readonly Part[]> = {
   services: [{ id: "service", label: "Services", edit: "service" }, { id: "steps", label: "How it goes", edit: "settings" }, { id: "write", label: "Contact box", edit: "words" }],
   work: [{ id: "projects", label: "Projects", edit: "project" }],
   creative: [{ id: "contents", label: "Links to each part", edit: "category" }, { id: "campaigns", label: "Creative projects", edit: "project" }, { id: "photos", label: "Your photographs", edit: "photo" }],
-  gallery: [{ id: "walk", label: "The walk", edit: "exhibit" }],
+  gallery: [{ id: "walk", label: "The walk", edit: "stop" }],
   life: [{ id: "interests", label: "Life and hobbies", edit: "interest" }],
   tools: [{ id: "desk", label: "The papers", edit: "tool" }],
   pov: [{ id: "shelves", label: "Blog sections and posts", edit: "shelf" }],
