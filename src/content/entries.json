@@ -1485,14 +1485,14 @@
     "position": 100,
     "status": "published",
     "data": {
-      "title": "مفكرة الشهر",
+      "title": "Madar | مَدار",
       "kind": "An Arabic planner for prayers, reading and daily goals, made with AI",
       "year": "2026",
       "disciplines": [
         "engineering",
         "made-with-ai"
       ],
-      "summary": "Prayers, azkar, Quran and daily tasks in one page, on Hijri and Gregorian calendars. You log your day once, and one score out of 100 feeds the week, the month, the year and your goals. I designed it and directed AI to build it.\n\nWhy it matters: a good month is not one big decision, it’s thirty small ones that are easy to forget. The planner makes each of them visible, and shows where they’re taking you.",
+      "summary": "Madar means orbit: days turn into a month, then a year. Prayers, azkar, Quran and daily tasks in one page, on Hijri and Gregorian calendars. You log your day once, and one score out of 100 feeds the week, the month, the year and your goals. I designed it and directed AI to build it.\n\nWhy it matters: a good month is not one big decision, it’s thirty small ones that are easy to forget. The planner makes each of them visible, and shows where they’re taking you.",
       "question": "Most planners treat an Arabic month as a translation. What if it was the starting point?",
       "did": [
         "Calculated prayer times for 31 cities",
@@ -1544,7 +1544,7 @@
           "height": 1266
         },
         {
-          "src": "/work/planner-pdf.webp",
+          "src": "/work/planner-reports.webp",
           "alt": "Choosing a daily, weekly, monthly, yearly or custom report, with a preview of the PDF",
           "width": 585,
           "height": 1266
