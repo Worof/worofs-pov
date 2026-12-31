@@ -1492,13 +1492,15 @@
         "engineering",
         "made-with-ai"
       ],
-      "summary": "Prayers, azkar, Quran and daily tasks in one page, on Hijri and Gregorian calendars, with a score that shows how the month is going. I designed it and directed AI to build it.\n\nWhy it matters: a good month is not one big decision, it’s thirty small ones that are easy to forget. The planner makes each of them visible. You log the day, the star fills, and at the end of the month a report tells you what held, what slipped and what to review.",
+      "summary": "Prayers, azkar, Quran and daily tasks in one page, on Hijri and Gregorian calendars. You log your day once, and one score out of 100 feeds the week, the month, the year and your goals. I designed it and directed AI to build it.\n\nWhy it matters: a good month is not one big decision, it’s thirty small ones that are easy to forget. The planner makes each of them visible, and shows where they’re taking you.",
       "question": "Most planners treat an Arabic month as a translation. What if it was the starting point?",
       "did": [
         "Calculated prayer times for 31 cities",
-        "Drew each day as an eight-pointed star that fills as its prayers are logged",
+        "Connected the day, week, month, year and goals in one score, so nothing is logged twice",
+        "Drew each day as an eight-pointed star, coloured by its score",
+        "Gave each of the five prayers its own azkar and counters",
+        "Added PDF reports for a day, a week, a month, a year or any dates",
         "Made it work offline and install to the home screen",
-        "Wrote a month report with streaks, trends and what to review",
         "Kept every task editable, so each person plans their own month and not mine"
       ],
       "outcome": "Live, free to use, and built without a framework.",
@@ -1514,26 +1516,36 @@
           "href": "https://worof.github.io/planner/"
         },
         {
+          "label": "Try it with sample data",
+          "href": "https://worof.github.io/planner/#demo"
+        },
+        {
           "label": "Code on GitHub",
           "href": "https://github.com/Worof/Worof.github.io"
         }
       ],
       "shots": [
         {
-          "src": "/work/planner-home.webp",
-          "alt": "Planner home with prayer times and today’s score",
+          "src": "/work/planner-today.webp",
+          "alt": "The Today screen: a score of 33 out of 100, the week, and the tasks left",
           "width": 585,
           "height": 1266
         },
         {
-          "src": "/work/planner-calendar.webp",
-          "alt": "Month grid of eight-pointed stars",
+          "src": "/work/planner-month.webp",
+          "alt": "A month of eight-pointed stars, coloured by each day’s score",
           "width": 585,
           "height": 1266
         },
         {
-          "src": "/work/planner-report.webp",
-          "alt": "Month report with points and streaks",
+          "src": "/work/planner-goals.webp",
+          "alt": "Goals with progress bars, and a mark for where you should be today",
+          "width": 585,
+          "height": 1266
+        },
+        {
+          "src": "/work/planner-pdf.webp",
+          "alt": "Choosing a daily, weekly, monthly, yearly or custom report, with a preview of the PDF",
           "width": 585,
           "height": 1266
         }
@@ -1543,11 +1555,15 @@
       "story": [
         {
           "title": "Why it matters",
-          "text": "- **It starts from an Arabic month.** Prayer times, Hijri dates and right-to-left pages are the base, not a translation added later.\n- **It keeps you honest, gently.** A daily score and a star that fills are harder to ignore than a list, and kinder than guilt.\n- **It ends with an answer.** The month report shows points, streaks and trends, so the next month starts from what really happened.\n- **It belongs to whoever opens it.** Tasks can be added and changed, it works offline, and it is free."
+          "text": "- **It starts from an Arabic month.** Prayer times, Hijri dates and right-to-left pages are the base, not a translation added later.\n- **It keeps you honest, gently.** A daily score and a star that fills are harder to ignore than a list, and kinder than guilt. If you’re ill or travelling, a rest day doesn’t count against you.\n- **It ends with an answer.** The report shows what held, what slipped and what to review, so the next month starts from what really happened.\n- **It belongs to whoever opens it.** You choose your own tasks, it works offline, it’s free, and what you log stays on your device."
+        },
+        {
+          "title": "Then I made it easier to understand",
+          "text": "I felt the first version was hard for some people. There were six places to log things, and only one of them changed the score. The stars followed the prayers, the number followed the tasks, and the goals were just boxes to tick.\n\nSo in the second version, everything follows the day:\n\n- **The day** is 100 points, shared among your tasks by how much they matter.\n- **The week, the month and the year** are the average of their days.\n- **The goals** move by themselves when you do the task behind them.\n\nThe home page changed too. What’s left today comes first, and new people can start from a ready set of tasks."
         },
         {
           "title": "لماذا هي مهمة؟",
-          "text": "لأن الشهر لا يضيع مرة واحدة، بل يضيع يومًا بعد يوم دون أن ننتبه. المفكرة تجعل كل يوم مرئيًا: الصلاة والأذكار والقرآن والمهام في صفحة واحدة، ونقاط تتجمع حتى نهاية الشهر، ثم تقرير يخبرك بما ثبتَّ عليه وما يحتاج إلى مراجعة. وهي للجميع: كل شخص يضيف مهامه ويعدّلها كما يناسبه."
+          "text": "لأن الشهر لا يضيع مرة واحدة، بل يضيع يومًا بعد يوم دون أن ننتبه. المفكرة تجعل كل يوم مرئيًا: الصلاة والأذكار والقرآن والمهام في صفحة واحدة. تسجّل يومك مرة واحدة، ومنه تُحسب نتيجة الأسبوع والشهر والسنة وتتقدم أهدافك، ثم تقرير يخبرك بما ثبتَّ عليه وما يحتاج إلى مراجعة. وهي للجميع: كل شخص يختار مهامه ويعدّلها كما يناسبه."
         }
       ]
     }
